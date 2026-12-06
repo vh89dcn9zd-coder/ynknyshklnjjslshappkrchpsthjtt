@@ -9,11 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: ความเงียบที่ตึงเครียด ทุกคนจ้องตากันแล้วรอจังหวะ ร่วมมือกันโดยไม่พูดสักคำ
-IDEA: เส้นคลื่นชีพจรที่ทุกคนต้องเต้นตรงจังหวะเดียวกัน
-PICTURE: ไพ่ตัวเลขลับตัวใหญ่ในมือของเรา แตะเมื่อวางลงโต๊ะ พร้อมหัวใจและลูกแก้วที่เหลือ
-COLOUR and TYPE: น้ำเงินดำยามดึก ไพ่ขาว เขียวมิ้นต์ ชมพูหัวใจ / Mitr + IBM Plex Sans Thai
-LAYOUT: ตั้งค่า (ย่อได้) → แถบด่าน หัวใจ ลูกแก้ว → ไพ่ในมือ → ปุ่มเหตุการณ์ → ตรวจลำดับ
+VOICE: วงเพื่อนหัวเราะกับตัวอย่างพิลึก ๆ แล้วเถียงกันว่าใครควรมาก่อน
+IDEA: ไม้บรรทัดวัดใจ 1–100 กับการ์ดหัวข้อที่ทำให้ทุกคนต้องอธิบายเลขลับด้วยของจริง
+PICTURE: การ์ดหัวข้อมีปลายซ้าย 1 ปลายขวา 100 ซองเลขลับ และแถวการ์ดที่นั่งให้ลากเรียง
+COLOUR and TYPE: ท้องฟ้ายามค่ำสีม่วงคราม ไลแลคเป็นสีหลัก ชมพูกับมิ้นต์บอกผิด/ถูก / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า → สถานะหัวใจ/รอบ → เลือกหัวข้อ 1 ใน 3 → ซองเลขลับ → ขั้นตอนพูด → กระดานเรียง → เฉลย
 */
 :root{--fs:1;color-scheme:dark;--bg:#0f1420;--panel:#171e2e;--line:#283349;--paper:#f7f4ec;--ink:#151924;--mint:#4fd1b5;--pink:#ff6b8b;--violet:#9aa7ff;--gold:#ffd36b;--muted:#a7b1c6}
 *{box-sizing:border-box;min-width:0}
@@ -21,71 +21,88 @@ body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#1f3350 0,var(--
 .wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
-h1 span{color:var(--mint)}
+h1 span{color:var(--violet)}
 .sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
 h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+h2 small{font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
 #setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
-#setp summary b{color:var(--mint)}
+#setp summary b{color:var(--gold)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#dfe5f2}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#e5e9f3}
 .f.full{grid-column:1/-1}
 input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0b101a;color:var(--paper);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
 .btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#222c42;color:var(--paper);cursor:pointer;transition:transform .1s}
 .btn:active{transform:scale(.97)}
-.btn.go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-.btn.bad{background:var(--pink);border-color:var(--pink);color:#2a0b14}
-.btn.orb{background:var(--violet);border-color:var(--violet);color:var(--ink)}
+.btn.go{background:var(--violet);border-color:var(--violet);color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .btn.sm{min-height:44px;padding:6px 12px}
-.btn:disabled{opacity:.4;cursor:default}
-.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #3c4a66;border-radius:12px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.env:focus-visible,.topic:focus-visible,.chip:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:calc(15px*var(--fs))}
+.toggle input{width:22px;height:22px;min-height:22px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #3a4766;border-radius:12px}
 .check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
 .check small{color:var(--muted)}
-.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stage{font:600 calc(clamp(22px,5vw,30px)*var(--fs)) Mitr}
-.stage small{display:block;font:400 calc(14px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
-.res{display:flex;gap:8px;flex-wrap:wrap}
-.counter{display:flex;align-items:center;gap:4px;background:#0b101a;border:1px solid var(--line);border-radius:999px;padding:3px}
-.counter span{font:600 calc(16px*var(--fs)) Mitr;padding:0 8px;white-space:nowrap}
-.counter button{width:34px;height:34px;border-radius:50%;border:0;background:#222c42;color:var(--paper);font:600 18px Mitr;cursor:pointer}
-.dir{display:inline-block;font:600 calc(14px*var(--fs)) Mitr;border-radius:999px;padding:3px 12px;background:#20314a;color:var(--mint);margin-bottom:12px}
-.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:10px}
-.card{position:relative;aspect-ratio:3/4;border-radius:16px;border:0;background:var(--paper);color:var(--ink);font:600 calc(clamp(36px,10vw,52px)*var(--fs))/1 Mitr;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 0 #c9c3b3,0 14px 24px -12px #000;transition:transform .15s,opacity .15s}
-.card small{position:absolute;bottom:8px;font:600 calc(11px*var(--fs)) Mitr;color:#8a8576}
-.card.next{outline:3px solid var(--mint);outline-offset:3px}
-.card.played{opacity:.25;transform:translateY(6px);box-shadow:none}
-.card.played::after{content:"วางแล้ว";position:absolute;top:8px;font:600 calc(12px*var(--fs)) Mitr;color:#5a5a5a}
-.hidden{display:grid;place-items:center;text-align:center;min-height:180px;border-radius:16px;background:repeating-linear-gradient(135deg,#1c2538 0 16px,#222c42 16px 32px);cursor:pointer;padding:18px}
-.hidden b{display:block;font:600 calc(19px*var(--fs)) Mitr}
-.msg{min-height:1.5em;text-align:center;font:600 calc(15px*var(--fs)) Mitr;margin:12px 0 0;color:var(--gold)}
-.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.acts .wide{grid-column:1/-1}
-.orbbox{margin-top:12px;border-radius:14px;background:#1f2550;border:1px solid #4b56a8;padding:12px 14px;text-align:center}
-.orbbox b{font:600 calc(22px*var(--fs)) Mitr;color:var(--gold)}
-.reveal{margin-top:12px;border-radius:14px;background:#0b101a;border:1px solid var(--line);padding:12px 14px}
-.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.seq span{font:600 calc(14px*var(--fs)) Mitr;background:#222c42;border-radius:8px;padding:3px 8px}
-.seq span em{font-style:normal;color:var(--muted);font-size:.8em;margin-left:4px}
-.seq span.me{background:var(--mint);color:var(--ink)}.seq span.me em{color:#1d5a4c}
-.over{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font:600 calc(20px*var(--fs)) Mitr;background:#4a1626}
+.status{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.status span{background:#0b101a;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font:600 calc(14px*var(--fs)) Mitr}
+.status .hearts{letter-spacing:2px}
+.topics{display:grid;gap:8px}
+.topic{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:left;background:#0b101a;border:2px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--paper);cursor:pointer;font:inherit}
+.topic .te{font-size:calc(30px*var(--fs));grid-row:span 2}
+.topic b{font:600 calc(17px*var(--fs))/1.3 Mitr}
+.topic small{color:var(--muted);font-size:calc(13px*var(--fs))}
+.topic.on{border-color:var(--violet);background:#1f2747;box-shadow:0 0 0 3px #9aa7ff33}
+.scale{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-top:10px;font-size:calc(13px*var(--fs))}
+.scale .bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--violet),var(--pink))}
+.scale span{font:600 calc(13px*var(--fs)) Mitr;max-width:16ch}
+.scale span:last-child{text-align:right}
+.chaos{margin-top:10px;background:#3a2a10;border:1.5px dashed var(--gold);border-radius:14px;padding:8px 12px;font-size:calc(14px*var(--fs))}
+.chaos b{color:var(--gold)}
+.env{border-radius:18px;background:repeating-linear-gradient(135deg,#e9e6f7 0 18px,#f5f3fb 18px 36px);color:var(--ink);min-height:150px;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;user-select:none}
+.env.open{background:var(--paper)}
+.env .stamp{font:600 calc(17px*var(--fs)) Mitr;color:#5b46c9;border:3px solid #5b46c9;border-radius:8px;padding:3px 12px;transform:rotate(-5deg);display:inline-block;margin-bottom:8px}
+.env .nums{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.env .num{font:600 calc(clamp(48px,14vw,72px)*var(--fs))/1 Mitr;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 18px;min-width:2.2em}
+.env .tip{font-size:calc(14px*var(--fs));color:#4a4f60;max-width:44ch;margin:6px auto 0}
+.env .hint{font-size:calc(13px*var(--fs));color:#7a7f90;margin-top:6px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#0b101a;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:calc(15px*var(--fs))}
+.steps li b.n{width:28px;height:28px;border-radius:50%;background:var(--violet);color:var(--ink);display:grid;place-items:center;font:600 14px Mitr}
+.pool,.line{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;align-items:center}
+.line{background:#0b101a;border:2px dashed var(--line);border-radius:14px;padding:8px;margin:8px 0}
+.line:empty::before{content:"แตะการ์ดด้านล่างตามลำดับที่ทีมตกลง (เลขน้อย → มาก)";color:var(--muted);font-size:calc(13px*var(--fs));padding:4px 6px}
+.line.rev:empty::before{content:"แตะการ์ดด้านล่างตามลำดับที่ทีมตกลง (เลขมาก → น้อย)"}
+.chip{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:56px;padding:6px 10px;border-radius:14px;border:2px solid var(--c);background:#0b101a;color:var(--paper);cursor:pointer;font:600 calc(14px*var(--fs)) Mitr}
+.chip small{font:400 calc(11px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.chip .pos{font-size:calc(11px*var(--fs));color:var(--c)}
+.chip .val{font-size:calc(22px*var(--fs));line-height:1}
+.chip.ok{background:#14382f;border-color:var(--mint)}
+.chip.bad{background:#3f1622;border-color:var(--pink)}
+.res{margin-top:12px;border-radius:16px;padding:14px;text-align:center;font:600 calc(19px*var(--fs)) Mitr;animation:pop .3s ease}
+.res.ok{background:linear-gradient(135deg,#4fd1b5,#9aa7ff);color:var(--ink)}
+.res.bad{background:#3f1622}
+.res.over{background:#3a2a10}
+.res small{display:block;font:400 calc(14px*var(--fs)) "IBM Plex Sans Thai"}
+.note{font-size:calc(13px*var(--fs));color:var(--muted);margin:8px 0 0}
 .modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
 .modal.show{display:grid;justify-items:center;align-items:start}
-.mbox{width:100%;max-width:560px;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox{width:100%;max-width:580px;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
 .mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
 .mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
 .mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #e2ddd0;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
-.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#2a8f7a;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
-.box{background:#e6f6f2;border:1.5px dashed #2a8f7a;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#4b3fb0;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff6dc;border:1.5px dashed #c9962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
 .box p{margin:0 0 6px}.box p:last-child{margin:0}
-.box.warn{background:#fff1e6;border-color:#d9822b}
+.box.alt{background:#e6f6f1;border-color:#2b8a73}
+.box.no{background:#ffecef;border-color:#d0566f}
 .mbox .close{width:100%;margin-top:16px}
-.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5262;cursor:pointer}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5162;cursor:pointer}
 .mbox label input{width:20px;height:20px;min-height:20px}
-.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#080b12;border:1px solid var(--line);border-radius:999px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#090d16;border:1px solid var(--line);border-radius:999px}
 .fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--paper);cursor:pointer}
 .fsz button:disabled{opacity:.35}
 .fsz #fsv{min-width:62px;font-size:15px}
@@ -119,45 +136,54 @@ h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(154,167,255,.55)}
 /* ---- generated light mode ---- */
 html.light{color-scheme:light;--bg:#eaedf5;--panel:#e5e9f2;--line:#dbe0eb;--paper:#372e16;--ink:#151924;--mint:#4fd1b5;--pink:#ff6b8b;--violet:#9aa7ff;--gold:#ffd36b;--muted:#39445b}
 html.light body{background:radial-gradient(760px 440px at 50% -8%,#d7e1f0 0,#eaedf5 62%);color:#372e16}
-html.light h1 span{color:#259c83}
+html.light h1 span{color:#00107a}
 html.light .sub{color:#39445b}
+html.light h2 small{color:#39445b}
 html.light .panel{background:#e5e9f2;border:1px solid #dbe0eb}
-html.light #setp summary b{color:#259c83}
-html.light .f label{color:#192540}
+html.light #setp summary b{color:#966900}
+html.light .f label{color:#1a233a}
 html.light input,html.light select{border:1.5px solid #dbe0eb;background:#ecf0f7;color:#372e16}
 html.light .btn{border:1.5px solid #dbe0eb;background:#dee3ee;color:#372e16}
-html.light .btn.go{background:#4fd1b5;border-color:#4fd1b5;color:#151924}
-html.light .btn.bad{background:#ff6b8b;border-color:#ff6b8b;color:#2a0b14}
-html.light .btn.orb{background:#9aa7ff;border-color:#9aa7ff;color:#151924}
-html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .card:focus-visible{outline:3px solid #ffd36b}
-html.light .check{border:1.5px dashed #d0d7e3}
+html.light .btn.go{background:#9aa7ff;border-color:#9aa7ff;color:#151924}
+html.light .btn.gold{background:#ffd36b;border-color:#ffd36b;color:#151924}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .env:focus-visible,html.light .topic:focus-visible,html.light .chip:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #d0d6e4}
 html.light .check small{color:#39445b}
-html.light .stage small{color:#39445b}
-html.light .counter{background:#ecf0f7;border:1px solid #dbe0eb}
-html.light .counter button{border:0;background:#dee3ee;color:#372e16}
-html.light .dir{background:#dae2ef;color:#259c83}
-html.light .card{border:0;background:#f7f4ec;color:#151924}
-html.light .card small{color:#696559}
-html.light .card.next{outline:3px solid #4fd1b5}
-html.light .card.played::after{color:#5a5a5a}
-html.light .hidden{background:repeating-linear-gradient(135deg,#e1e6f0 0 16px,#dee3ee 16px 32px)}
-html.light .msg{color:#966900}
-html.light .orbbox{background:#d7daf0;border:1px solid #4b56a8}
-html.light .orbbox b{color:#966900}
-html.light .reveal{background:#ecf0f7;border:1px solid #dbe0eb}
-html.light .seq span{background:#dee3ee}
-html.light .seq span em{color:#39445b}
-html.light .seq span.me{background:#4fd1b5;color:#151924}
-html.light .seq span.me em{color:#1d5a4c}
-html.light .over{background:#f4d9e1}
+html.light .status span{background:#ecf0f7;border:1px solid #dbe0eb}
+html.light .topic{background:#ecf0f7;border:2px solid #dbe0eb;color:#372e16}
+html.light .topic small{color:#39445b}
+html.light .topic.on{border-color:#9aa7ff;background:#dbdfef}
+html.light .scale .bar{background:linear-gradient(90deg,#4fd1b5,#9aa7ff,#ff6b8b)}
+html.light .chaos{background:#f6eddf;border:1.5px dashed #ffd36b}
+html.light .chaos b{color:#966900}
+html.light .env{background:repeating-linear-gradient(135deg,#e9e6f7 0 18px,#f5f3fb 18px 36px);color:#151924}
+html.light .env.open{background:#f7f4ec}
+html.light .env .stamp{color:#3b2999;border:3px solid #5b46c9}
+html.light .env .num{background:#fff;border:3px solid #e9ecf2}
+html.light .env .tip{color:#4a4f60}
+html.light .env .hint{color:#585c6a}
+html.light .steps li{background:#ecf0f7;border:1px solid #dbe0eb}
+html.light .steps li b.n{background:#9aa7ff;color:#151924}
+html.light .line{background:#ecf0f7;border:2px dashed #dbe0eb}
+html.light .line:empty::before{color:#39445b}
+html.light .chip{border:2px solid var(--c);background:#ecf0f7;color:#372e16}
+html.light .chip small{color:#39445b}
+html.light .chip .pos{color:var(--c)}
+html.light .chip.ok{background:#e0f4ef;border-color:#4fd1b5}
+html.light .chip.bad{background:#f3dee4;border-color:#ff6b8b}
+html.light .res.ok{background:linear-gradient(135deg,#4fd1b5,#9aa7ff);color:#151924}
+html.light .res.bad{background:#f3dee4}
+html.light .res.over{background:#f6eddf}
+html.light .note{color:#39445b}
 html.light .modal{background:#000b}
 html.light .mbox{background:#f7f4ec;color:#151924}
 html.light .mbox ol li{background:#fff;border:1.5px solid #e2ddd0}
-html.light .mbox ol li b.n{background:#bfece3;color:#1f1f1f}
-html.light .box{background:#e6f6f2;border:1.5px dashed #bfece3}
-html.light .box.warn{background:#fff1e6;border-color:#d9822b}
-html.light .mbox label{color:#4d5262}
-html.light .fsz{background:#eff2f8;border:1px solid #dbe0eb}
+html.light .mbox ol li b.n{background:#4b3fb0;color:#1f1f1f}
+html.light .box{background:#fff6dc;border:1.5px dashed #c9962c}
+html.light .box.alt{background:#e6f6f1;border-color:#c1ece1}
+html.light .box.no{background:#ffecef;border-color:#d0566f}
+html.light .mbox label{color:#4d5162}
+html.light .fsz{background:#eef1f8;border:1px solid #dbe0eb}
 html.light .fsz button{border:0;background:transparent;color:#372e16}
 html.light body{background:radial-gradient(1.5px 1.5px at 10% 20%,#fffa,transparent),radial-gradient(1px 1px at 30% 60%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fffa,transparent),radial-gradient(1px 1px at 75% 45%,#fff9,transparent),radial-gradient(1.5px 1.5px at 90% 80%,#fffa,transparent),radial-gradient(1px 1px at 20% 90%,#fff9,transparent),radial-gradient(760px 440px at 50% -8%,#cdd5eb 0,#eaedf5 62%) !important}
 html.light .th-rib{background:#9aa7ff;color:#151924}
@@ -182,11 +208,11 @@ document.addEventListener('DOMContentLoaded',__thmLabel)})();
     <div>
       <div class="th-rib">✨ ใจเราตรงกันไหม?</div>
 <h1>🤫 เลขลับ<span>เรียงใจ</span></h1>
-      <p class="sub">เกมร่วมมือ 2–8 คน วางเลขลับในมือให้เรียงกันทั้งวง โดยห้ามพูด ห้ามใบ้ อาศัยจังหวะใจล้วน ๆ</p>
+      <p class="sub">2–8 คน (ร่วมมือ) ทุกคนได้เลขลับ 1–100 แล้วอธิบายเลขตัวเองด้วย “ตัวอย่าง” ตามหัวข้อ เช่น ความเผ็ด ความน่ากลัว จากนั้นช่วยกันเรียงลำดับให้ถูกทั้งวง</p>
     </div>
-    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+    <button class="btn gold" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
   </header>
-  <div class="th-hero" aria-hidden="true"><span>🌙</span><span>🔢</span><span>💫</span><span>🤫</span><span>⭐</span></div>
+  <div class="th-hero" aria-hidden="true"><span>🌶️</span><span>🐯</span><span>🤫</span><span>💯</span><span>🎤</span></div>
 
 
   <details class="panel" id="setp" open>
@@ -195,47 +221,44 @@ document.addEventListener('DOMContentLoaded',__thmLabel)})();
       <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น SHHH42"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
       <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
       <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
-      <div class="f"><label for="range">ช่วงตัวเลข</label><select id="range"><option value="60">1–60 · อุ่นเครื่อง</option><option value="100" selected>1–100 · มาตรฐาน</option><option value="150">1–150 · ใจต้องนิ่ง</option></select></div>
-      <div class="f"><label for="dir">ทิศการเรียง</label><select id="dir"><option value="up">🔼 น้อยไปมาก</option><option value="down">🔽 มากไปน้อย</option><option value="alt">🔀 สลับทุกด่าน</option></select></div>
+      <div class="f"><label for="pack">หมวดหัวข้อ</label><select id="pack"><option value="mix">🎯 ผสม</option><option value="gen">🌏 ชีวิตทั่วไป</option><option value="med">🩺 สายแพทย์</option></select></div>
       <div class="f"><label for="hearts">หัวใจเริ่มต้น</label><select id="hearts"><option value="5">❤️ 5 ดวง · สบาย ๆ</option><option value="3" selected>❤️ 3 ดวง · มาตรฐาน</option><option value="2">❤️ 2 ดวง · โหด</option></select></div>
       <div class="f"><label for="game">เกมที่</label><div class="step"><button class="btn sm" id="gMinus" aria-label="เกมก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="เกมถัดไป">+</button></div></div>
+      <div class="f"><label for="round">รอบที่</label><div class="step"><button class="btn sm" id="rMinus" aria-label="รอบก่อนหน้า">−</button><input id="round" inputmode="numeric" value="1"><button class="btn sm" id="rPlus" aria-label="รอบถัดไป">+</button></div></div>
+      <div class="f full"><label class="toggle"><input type="checkbox" id="chaos"> 🌀 โหมดป่วน: ทุกรอบสุ่มกติกากวน ๆ เช่น “ห้ามพูด ต้องทำท่าทาง” หรือ “เรียงจากมากไปน้อย”</label></div>
     </div>
     <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
   </details>
 
-  <section class="panel" id="play"></section>
+  <div id="main"></div>
 </div>
 
 <div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
   <div class="mbox">
     <h2 id="helpT">📖 วิธีเล่น เลขลับเรียงใจ</h2>
-    <h3>🔧 เตรียมตัว</h3>
+    <h3>🎯 เป้าหมาย (ทั้งวงเป็นทีมเดียวกัน)</h3>
+    <div class="box"><p>ทุกคนได้ <b>เลขลับ 1–100</b> ห้ามบอกเลขตรง ๆ แต่ต้อง <b>อธิบายด้วยตัวอย่าง</b> ตามหัวข้อของรอบ แล้วช่วยกัน <b>เรียงลำดับ</b> ให้ถูกทั้งวง ผ่านให้ได้หลายรอบที่สุดก่อนหัวใจหมด</p></div>
+    <h3>🔁 แต่ละรอบ</h3>
     <ol>
-      <li><b class="n">1</b><span>ทุกคนเปิดหน้านี้บนมือถือตัวเอง ตั้งค่าห้องให้ตรงกัน เช็ก <b>อีโมจิยืนยัน</b> แล้วเลือก <b>เลขที่นั่งไม่ซ้ำกัน</b></span></li>
-      <li><b class="n">2</b><span>แต่ละด่าน ทุกคนจะได้ <b>เลขลับ</b> ในมือ ไม่ซ้ำกับใครในวง ห้ามบอก ห้ามให้ใครเห็น</span></li>
-      <li><b class="n">3</b><span>ให้ <b>ที่นั่ง 1</b> เป็นคนกดนับหัวใจและลูกแก้ว (เครื่องอื่นกดตามได้ แต่ยึดเครื่องที่นั่ง 1 เป็นหลัก)</span></li>
+      <li><b class="n">1</b><span><b>เลือกหัวข้อ 1 ใน 3</b> ช่วยกันโหวต แล้วทุกคนแตะหัวข้อเดียวกันในเครื่องตัวเอง หัวข้อจะบอกว่า 1 คืออะไร 100 คืออะไร เช่น ความเผ็ด: 1 = ไม่เผ็ดเลย · 100 = เผ็ดจนน้ำตาไหล</span></li>
+      <li><b class="n">2</b><span><b>แตะซองดูเลขลับ</b> ของตัวเอง (ทุกคนเลขไม่ซ้ำกัน)</span></li>
+      <li><b class="n">3</b><span><b>ผลัดกันพูดตัวอย่าง</b> คนละ 1 อย่างที่สื่อว่าเลขเราอยู่ระดับไหน เช่น ได้เลข 90 ในหัวข้อความเผ็ด อาจพูดว่า “ส้มตำพริก 20 เม็ด”</span></li>
+      <li><b class="n">4</b><span><b>คุยกันจัดลำดับ</b> ถามจี้ได้ เช่น “ของเธอเผ็ดกว่าต้มยำไหม” เปลี่ยนตัวอย่างใหม่ได้ถ้าเพื่อนงง</span></li>
+      <li><b class="n">5</b><span>ให้คนหนึ่งเป็น <b>คนเรียง</b> (แนะนำที่นั่ง 1) แตะการ์ดที่นั่งตามลำดับที่ทีมตกลง แล้วกด <b>👀 เปิดเลขเฉลย</b> ทุกเครื่องคำนวณเลขของทุกคนได้ จึงตรวจได้ทันที</span></li>
+      <li><b class="n">6</b><span><b>วางผิดกี่ใบ เสียหัวใจเท่านั้น</b> (นับใบที่ต้องย้ายน้อยที่สุดให้ลำดับถูก) <b>เรียงถูกหมด ได้ ❤️ คืน 1 ดวง</b> หัวใจหมด = จบเกม</span></li>
     </ol>
-    <h3>🤫 วิธีเล่นแต่ละด่าน</h3>
-    <ol>
-      <li><b class="n">1</b><span>ทุกคนวางมือลงบนโต๊ะพร้อมกันเพื่อเริ่ม จากนั้น <b>ห้ามพูด ห้ามใบ้ ห้ามทำสัญญาณ</b> ใด ๆ</span></li>
-      <li><b class="n">2</b><span>ใครคิดว่าเลขในมือตัวเอง <b>น้อยที่สุดในวง</b> (หรือมากที่สุด ถ้าเรียงมากไปน้อย) ให้พูดเลขนั้นออกเสียงแล้ว <b>แตะไพ่</b> ใบนั้นในมือถือ ไม่มีการผลัดตา ใครพร้อมก็วางได้เลย</span></li>
-      <li><b class="n">3</b><span>ถ้ามีคนวางแล้ว แต่ยังมีคนถือเลขที่ควรมาก่อน ให้กด <b>😱 วางผิดจังหวะ</b> เสียหัวใจ 1 ดวง ทุกคนที่ถือเลขซึ่งควรวางก่อนหน้า แตะทิ้งเลขเหล่านั้น แล้วเล่นต่อ</span></li>
-      <li><b class="n">4</b><span>วางครบทุกใบในวงแล้วกด <b>✅ ผ่านด่าน</b> ด่านต่อไปจะได้เลขเพิ่มขึ้นเรื่อย ๆ</span></li>
-      <li><b class="n">5</b><span>หัวใจหมด = จบเกม กด <b>เกมใหม่</b> แล้วลุ้นทำสถิติด่านให้ไกลกว่าเดิม</span></li>
-    </ol>
-    <h3>🔮 ลูกแก้วกับรางวัล</h3>
-    <div class="box">
-      <p>• <b>🔮 ลูกแก้ว</b>: เริ่มเกมมี 1 ลูก ใช้เมื่อทั้งวงพยักหน้ายอมรับว่าตันจริง ๆ แล้วทุกคนดูจอตัวเอง จะบอกว่าเลขถัดไปของเราอยู่ <b>ช่วงต้น ช่วงกลาง หรือช่วงท้าย</b> ทุกคนพูดช่วงของตัวเองออกเสียงหนึ่งครั้ง (ห้ามบอกเลขจริง)</p>
-      <p>• ผ่านด่านที่ 3, 6, 9… ได้ <b>❤️ เพิ่ม 1 ดวง</b> · ผ่านด่านที่ 4, 8, 12… ได้ <b>🔮 เพิ่ม 1 ลูก</b></p>
-      <p>• กด <b>🔍 ตรวจลำดับ</b> หลังจบด่าน เพื่อดูเลขของทุกคนเรียงกัน ใช้ตัดสินตอนเถียงกันว่าใครวางผิด</p>
+    <div class="box no"><p>🚫 <b>ห้าม:</b> พูดตัวเลข หรือคำที่บอกเลขตรง ๆ เช่น “เกือบร้อย” “ครึ่ง ๆ” “ต่ำสุดแล้ว” หรือ “อยู่ใกล้ 30”</p></div>
+    <h3>📈 ยิ่งเล่นยิ่งยาก</h3>
+    <div class="box alt"><p>ตั้งแต่ <b>รอบ 4</b> ถ้าเล่นไม่เกิน 4 คน ทุกคนจะได้ <b>เลข 2 ใบ</b> ต้องพูดตัวอย่าง 2 อย่าง (ใบละอย่าง) และเรียงการ์ดทุกใบรวมกัน</p></div>
+    <h3>🌀 โหมดป่วน (เปิดได้ในตั้งค่า)</h3>
+    <div class="box"><p>ทุกรอบสุ่มกติกาพิเศษ เช่น “ห้ามพูด ต้องใบ้ด้วยท่าทาง” “ตัวอย่างต้องเป็นของในบ้าน” “พูดได้ไม่เกิน 3 คำ” หรือ “รอบนี้เรียงจากมากไปน้อย”</p></div>
+    <h3>🎬 ตัวอย่าง (3 คน · หัวข้อ ความเผ็ด)</h3>
+    <div class="box alt">
+      <p>เอได้ 12 พูดว่า “ข้าวต้มเปล่า” · บีได้ 58 พูดว่า “ต้มยำน้ำข้น” · ซีได้ 91 พูดว่า “ส้มตำพริก 20 เม็ด”</p>
+      <p>ทีมเรียง เอ → บี → ซี แล้วเปิดเฉลย: 12 → 58 → 91 ✅ ถูกหมด ได้หัวใจคืน 1 ดวง!</p>
+      <p>ถ้าบีได้ 35 แต่พูดว่า “แกงเขียวหวาน” แล้วซีได้ 40 พูดว่า “ผัดกะเพรา” ทีมต้องเถียงกันว่าอะไรเผ็ดกว่า นี่แหละความสนุก 😆</p>
     </div>
-    <h3>🎬 ตัวอย่าง (3 คน เรียงน้อยไปมาก)</h3>
-    <div class="box warn">
-      <p>ด่าน 1: เอได้ <b>12</b> บีได้ <b>47</b> ซีได้ <b>51</b></p>
-      <p>ทุกคนเงียบ... สามวินาทีผ่านไป เอวาง <b>12</b> ✅ ต่อมาบีกับซีจ้องตากันนานมาก บีตัดสินใจวาง <b>47</b> ✅ ซีวาง <b>51</b> ✅ ผ่านด่าน!</p>
-      <p>ด่าน 2: ถ้าซีใจร้อนวาง <b>30</b> ทั้งที่บีถือ <b>28</b> อยู่ → กด 😱 เสียหัวใจ 1 ดวง บีทิ้ง <b>28</b> แล้วเล่นต่อ</p>
-    </div>
-    <button class="btn go close" id="helpClose">เข้าใจแล้ว เงียบได้ 🤫</button>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เริ่มเล่น 🤫</button>
     <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
   </div>
 </div>
@@ -248,105 +271,165 @@ document.addEventListener('DOMContentLoaded',__thmLabel)})();
 </div>
 <script>
 {
+const GEN=[
+["🌶️","ความเผ็ดของอาหาร","ไม่เผ็ดเลย","เผ็ดจนน้ำตาไหล"],["🐯","ความน่ากลัวของสัตว์","น่ารักไม่มีพิษภัย","เจอแล้ววิ่งสุดชีวิต"],["💰","ราคาของที่ซื้อได้","ไม่กี่บาท","ขายบ้านยังไม่พอ"],["😴","ความน่าเบื่อของกิจกรรม","สนุกสุด ๆ","หลับคาที่"],
+["🍰","ความหวานของขนม/เครื่องดื่ม","จืดสนิท","หวานจนเบาหวานถามหา"],["🦸","พลังพิเศษที่อยากได้","ไร้ประโยชน์","เทพเจ้ายังอิจฉา"],["🏙️","ขนาดของสิ่งของ","เล็กจิ๋ว","ใหญ่กว่าตึก"],["🎬","ความดังของหนัง/ซีรีส์/เพลง","ไม่มีใครรู้จัก","ทั้งประเทศรู้จัก"],
+["😳","ความน่าอายของเหตุการณ์","ชิล ๆ","อยากมุดดินหนี"],["🐌","ความเร็ว","ช้ามาก","เร็วกว่าแสง"],["🎁","ของขวัญวันเกิด ความน่าดีใจ","อยากเอาไปคืน","ดีใจจนกรี๊ด"],["🍜","ของกินที่อยากกินตอนตีสอง","ไม่อยากเลย","ยอมฝ่าฝนไปซื้อ"],
+["🧳","สถานที่เที่ยว ความอยากไป","ไม่ไปแน่นอน","อยากไปพรุ่งนี้เลย"],["🎤","เพลงคาราโอเกะ ความมันส์","ทั้งห้องเงียบ","ทั้งห้องลุกเต้น"],["🧟","ของที่พกไปตอนซอมบี้บุก","ตายตั้งแต่ฉากแรก","รอดจนจบภาค"],["📱","แอปในมือถือ ความจำเป็น","ลบได้ไม่เสียดาย","ขาดไม่ได้"],
+["🐶","สัตว์เลี้ยง ความดูแลยาก","ง่ายมาก","ต้องลาออกจากงานมาเลี้ยง"],["🤢","อาหาร ความแหวะ","อร่อยมาก","ให้ล้านก็ไม่กิน"],["🧠","ความยากของทักษะ","ใครก็ทำได้","อัจฉริยะยังร้องไห้"],["👻","ความหลอนของสถานที่","สว่างอบอุ่น","ไม่กล้าไปคนเดียว"],
+["🏆","ความเท่ของอาชีพ","ธรรมดามาก","เท่ระดับฮีโร่"],["🥶","ความหนาว","อุ่นสบาย","แข็งเป็นน้ำแข็ง"],["🔥","ความร้อน","เย็นฉ่ำ","ละลายแล้ว"],["💪","ความแข็งแรงของสัตว์","อ่อนแอมาก","ยกรถได้"],
+["🧹","งานบ้าน ความไม่อยากทำ","ทำได้ทั้งวัน","หนีออกจากบ้าน"],["🛀","สิ่งที่ทำแล้วหายเครียด","ไม่ช่วยเลย","หายเครียดทันที"],["💔","เหตุผลที่บอกเลิก ความแย่","ฟังขึ้น","แย่ที่สุดในโลก"],["🚗","ยานพาหนะ ความหรูหรา","ประหยัดสุด","มหาเศรษฐีใช้"],
+["🦄","สิ่งแปลก ๆ ความน่าจะมีจริง","มีจริงแน่นอน","เป็นไปไม่ได้เลย"],["🎢","กิจกรรม ความหวาดเสียว","ปลอดภัยมาก","ต้องเขียนพินัยกรรมก่อน"],["📚","สิ่งที่ต้องอ่าน ความยาว","อ่านจบใน 1 นาที","อ่านทั้งชีวิตไม่จบ"],["🥇","ความสำเร็จ ความภูมิใจ","เรื่องเล็ก","เล่าให้หลานฟัง"],
+["⏳","สิ่งที่ยอมรอได้ ระยะเวลา","รอไม่ได้แม้วินาทีเดียว","รอได้เป็นปี"],["🍕","ท็อปปิ้งพิซซ่า ความน่ากิน","ไม่ควรมีบนโลก","อร่อยที่สุด"],["🎮","งานอดิเรก ความติด","เล่นแป๊บเดียวเบื่อ","ลืมกินข้าว"],["😂","สถานการณ์ ความตลก","ฝืดสนิท","ขำจนท้องแข็ง"],
+["🏝️","ของที่พกไปเกาะร้าง ความมีประโยชน์","ไร้ประโยชน์","รอดเพราะมันเลย"],["🎓","การสอบ ความยาก","ข้อสอบแจกคะแนน","ทั้งห้องร้องไห้"],["😤","สิ่งที่ทำให้หงุดหงิด","ไม่รู้สึกอะไร","อยากกรี๊ด"],["🧸","ความน่ารัก","ไม่น่ารักเลย","น่ารักจนใจละลาย"],
+["🦷","ความเจ็บ","ไม่เจ็บเลย","เจ็บจนเห็นดาว"],["🐘","น้ำหนัก","เบาหวิว","หนักเป็นตัน"],["📢","ความดังของเสียง","เงียบกริบ","หูแตก"],["⚠️","ความอันตราย","ปลอดภัย 100%","อย่าแตะ!"],
+["👔","ชุด ความเป็นทางการ","ชุดนอน","ชุดเข้าพิธีใหญ่"],["☕","ของกิน/ดื่ม ความตื่นตัวหลังกิน","ง่วงกว่าเดิม","ตาค้างทั้งคืน"],["🏠","ที่อยู่อาศัย ความหรู","ห้องเช่าเล็ก ๆ","คฤหาสน์"],["🍳","เมนูทำอาหาร ความยาก","ต้มมาม่า","เชฟระดับโลกยังยาก"],
+["🐱","ความเอาแต่ใจ","ว่าง่ายสุด ๆ","เป็นเจ้านายของบ้าน"],["⏰","ข้ออ้างตอนมาสาย ความน่าเชื่อ","ใครก็ไม่เชื่อ","อาจารย์ยังเชื่อ"],["🛍️","ของที่อยากได้ตอนนี้","ไม่ได้ก็ได้","อยากได้จนนอนไม่หลับ"],["🎉","งานปาร์ตี้ ความวุ่นวาย","นั่งจิบชา","เพื่อนบ้านมาเคาะประตู"],
+["🧛","สิ่งน่ากลัวในหนังสยองขวัญ","ไม่น่ากลัวเลย","ฝันร้ายไปอีกเดือน"],["🍉","ความสดชื่น","ร้อนกว่าเดิม","สดชื่นทั้งตัว"],["🌍","ความไกลของสถานที่","ข้างบ้าน","อีกฟากจักรวาล"],["🎨","สิ่งที่วาด ความยาก","วงกลม","ภาพเหมือนจริง"],
+["🏃","กิจกรรม ความเหนื่อย","นอนเล่น","หอบจนพูดไม่ออก"],["🤑","วิธีหาเงิน ความรวยเร็ว","ได้วันละบาท","รวยข้ามคืน"],["🙈","ความลับ ระดับความลับ","บอกได้เลย","พาไปลงหลุม"],["🧃","ของสมัยเด็ก ความคิดถึง","ลืมไปแล้ว","คิดถึงจนน้ำตาซึม"],
+["🦖","ความเก่าแก่","เพิ่งมีเมื่อวาน","ยุคไดโนเสาร์"],["🎯","สิ่งที่ต้องใช้ความแม่นยำ","มั่ว ๆ ก็ได้","พลาดมิลเดียวพัง"],["🐝","สัตว์/แมลง ความน่ารำคาญ","ไม่รำคาญเลย","หนีไปทั้งบ้าน"],["🎄","เทศกาล ความสนุก","ธรรมดา","รอทั้งปี"],
+["💡","ความฉลาดของสัตว์","ไม่คิดอะไรเลย","ฉลาดกว่าคน"],["🧊","ความแข็งแรงทนทานของสิ่งของ","เปราะบาง","ทุบไม่แตก"],["🏖️","วันหยุด ความชิล","วุ่นวายสุด ๆ","ชิลจนลืมโลก"],["🌸","กลิ่น ความหอม","เหม็นสุด","หอมจนอยากสูดทั้งวัน"],
+["👶","สิ่งของ/กิจกรรม เหมาะกับวัยไหน","เด็กเล็ก","ผู้สูงวัย"],["🎻","เครื่องดนตรี ความยาก","ตีกลองเล่น","ฝึก 20 ปี"],["🦈","สิ่งที่เจอในทะเล ความอันตราย","ปลาทอง","ไม่กล้าลงน้ำอีก"],["📺","สิ่งที่ดูซ้ำได้","ดูครั้งเดียวพอ","ดูซ้ำร้อยรอบ"],
+["🧩","ปริศนา/เกม ความยาก","เด็ก 3 ขวบทำได้","ไม่มีใครทำได้"],["🍦","อาหาร ความเลอะตอนกิน","สะอาดเรียบร้อย","เลอะทั้งตัว"],["🗻","ความสูง","เตี้ยติดดิน","ทะลุเมฆ"],["🎭","เรื่องราว ความดราม่า","ชิล","ร้องไห้ทั้งโรงหนัง"],
+["💘","คุณสมบัติแฟน ความดึงดูดใจ","ไม่สนใจ","ตกหลุมรักทันที"],["🛌","ที่นอน ความหลับสบาย","หลับไม่ลง","หลับทันทีที่หัวถึง"],["🐢","อายุยืนของสิ่งมีชีวิต/สิ่งของ","ไม่กี่วัน","เป็นพันปี"],["🍔","อาหาร ความอิ่ม","ยังหิวอยู่","อิ่มจนเดินไม่ไหว"],
+["🕺","ท่าเต้น ความยาก","ใครก็ทำได้","นักเต้นอาชีพ"],["📦","สิ่งของ ความยากในการซ่อน","ซ่อนง่ายมาก","ซ่อนไม่ได้เลย"],["🚨","เหตุฉุกเฉิน ความร้ายแรง","เรื่องเล็ก","ต้องเรียกทุกหน่วย"],["💬","คำพูดที่ได้ยินแล้วใจฟู","ไม่รู้สึกอะไร","ใจฟูทั้งวัน"],
+["🧀","อาหาร ความแรงของกลิ่น","ไม่มีกลิ่น","กลิ่นตามไปถึงบ้าน"],["🦉","งานอดิเรก ความแปลก","ใคร ๆ ก็ทำ","ไม่เคยได้ยินมาก่อน"],["🎒","ของที่ลืมแล้วซวย","ไม่เป็นไร","ชีวิตพังทั้งวัน"],["🚀","ความไฮเทค","โบราณ","อนาคต 100 ปี"],
+["🐟","อาหาร ความคาว","ไม่คาวเลย","คาวจนต้องกลั้นหายใจ"],["🙏","สถานการณ์ ความยากในการขอโทษ","ง่ายมาก","ยากกว่าสอบ"]];
+const MED=[
+["🩺","หัตถการ ความเจ็บสำหรับคนไข้","ไม่รู้สึก","ร้องลั่นวอร์ด"],["💊","ยา ความขม","หวานเหมือนลูกอม","ขมจนหน้าเบี้ยว"],["🏥","เวร ความยุ่ง","นั่งเล่นทั้งคืน","ไม่ได้นั่งเลย"],["📖","หัวข้อเรียน ความยาก","อ่านรอบเดียวเข้าใจ","อ่านสิบรอบยังงง"],
+["🧫","เชื้อโรค ความอันตราย","แทบไม่ก่อโรค","ต้องใส่ชุดป้องกันเต็มยศ"],["🫀","อวัยวะ ความจำเป็นต่อชีวิต","ไม่มีก็อยู่ได้","ขาดไม่ได้แม้วินาทีเดียว"],["🚑","อาการ ความด่วน","รอได้","ต้องรักษาเดี๋ยวนี้"],["☕","สิ่งที่ช่วยให้รอดเวรดึก","ไม่ช่วยเลย","ชุบชีวิต"],
+["🧑‍⚕️","สถานการณ์ตอนราวด์ ความน่ากลัว","ชิลมาก","ขาสั่น"],["🧬","โรค ความหายาก","เจอทุกวัน","ทั้งชีวิตเจอครั้งเดียว"],["🦴","สิ่งที่ต้องท่องจำ ความยาก","จำได้เลย","จำไม่ได้สักที"],["💉","อุปกรณ์การแพทย์ ความน่ากลัว","ไม่กลัวเลย","เห็นแล้วจะเป็นลม"],
+["🤧","อาการป่วย ความทรมาน","แทบไม่รู้สึก","ทำอะไรไม่ได้เลย"],["📝","ข้อสอบหัวข้อนี้ ความยาก","แจกคะแนน","ทั้งชั้นร้องไห้"],["🧠","กลไกในร่างกาย ความซับซ้อน","ง่ายมาก","วาดแผนภาพสามหน้า"],["🥼","แผนก/วอร์ด ความเหนื่อย","ชิล","เหนื่อยจนลืมกินข้าว"],
+["🍱","อาหารในโรงพยาบาล/โรงอาหาร ความอร่อย","กินเพราะจำเป็น","อร่อยกว่าข้างนอก"],["😷","สถานการณ์ ความเสี่ยงติดเชื้อ","ปลอดภัย","เสี่ยงสุด ๆ"],["🩸","เคส ความน่าตื่นเต้น","ธรรมดา","เล่าได้ทั้งชีวิต"],["💤","ช่วงชีวิตนักศึกษาแพทย์ ความอดนอน","นอนเต็มอิ่ม","ไม่ได้นอนสามวัน"],
+["🧪","ผลแล็บ ความผิดปกติ","ปกติดี","ต้องโทรตามทันที"],["🫁","ทักษะการตรวจร่างกาย ความยาก","ทำได้ตั้งแต่ปีหนึ่ง","ฝึกสิบปี"],["🏃","สถานการณ์ ความรีบ","เดินชิล ๆ","วิ่งแข่งลิฟต์"],["📟","ข้อความ/เสียงตอนเวร ความตกใจ","ไม่สะดุ้ง","หัวใจแทบหยุดเต้น"],
+["🩹","การดูแลตัวเองที่บ้าน ความยาก","ง่ายมาก","ต้องมีคนช่วยตลอด"],["🗣️","การซักประวัติ ความยาก","เล่าครบในนาทีเดียว","ซักชั่วโมงยังไม่ได้"],["🎓","ความสำเร็จสายแพทย์ ความภูมิใจ","เรื่องเล็ก","เล่าให้หลานฟัง"],["🦠","โรคติดต่อ ความเร็วในการแพร่","แทบไม่ติด","ติดทั้งเมือง"],
+["🍎","อาหาร ความดีต่อสุขภาพ","ทำลายสุขภาพ","หมอแนะนำ"],["🥱","คาบเรียน ความน่าง่วง","ตาสว่าง","หลับคาโต๊ะ"]];
+const CHAOS=[
+{t:"🙊 ห้ามพูด! ใบ้ตัวอย่างด้วยท่าทางอย่างเดียว"},{t:"🏠 ตัวอย่างต้องเป็นของที่มีในบ้าน"},{t:"✂️ พูดตัวอย่างได้ไม่เกิน 3 คำ"},{t:"🍽️ ตัวอย่างต้องเป็นของกินเท่านั้น (ถึงหัวข้อจะไม่เกี่ยวก็ตาม)"},
+{t:"🔃 รอบนี้เรียงจาก มากไปน้อย!",rev:true},{t:"🇬🇧 พูดตัวอย่างเป็นภาษาอังกฤษ"},{t:"📰 พูดด้วยน้ำเสียงนักข่าวรายงานข่าวด่วน"},{t:"🎬 ตัวอย่างต้องมาจากหนัง การ์ตูน หรือซีรีส์"},
+{t:"🤐 พูดตัวอย่างได้ครั้งเดียว ห้ามอธิบายเพิ่ม ห้ามเปลี่ยน"},{t:"⏱️ ทุกคนพูดตัวอย่างพร้อมกันตอนนับ 3"},{t:"👥 ตัวอย่างต้องเป็นสิ่งที่ทุกคนในวงรู้จัก"},{t:"🎵 ร้องหรือฮัมตัวอย่างเป็นทำนองเพลง"},
+{t:"🐾 ตัวอย่างต้องเป็นสัตว์เท่านั้น"},{t:"🔁 รอบนี้เรียงจาก มากไปน้อย และพูดได้ไม่เกิน 3 คำ!",rev:true}];
+const SEATC=['#9aa7ff','#4fd1b5','#ff6b8b','#ffd36b','#7cc4ff','#c98bff','#ff9f5a','#a6e06b'];
 const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
 const $=s=>document.querySelector(s);
 function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
 function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={code:'',players:4,seat:1,range:100,dir:'up',hearts:3,game:1};
-try{Object.assign(S,JSON.parse(localStorage.getItem('syn-set')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('syn-set',JSON.stringify(S))}catch(e){}};
+const S={code:'',players:4,seat:1,pack:'mix',hearts:3,game:1,round:1,chaos:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('syn2-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('syn2-set',JSON.stringify(S))}catch(e){}};
 const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
 const ready=()=>norm(S.code).length>=3;
-const base=()=>`${norm(S.code)}|${S.players}|${S.range}|${S.dir}|${S.hearts}|g${S.game}`;
-const skey=()=>'syn-g|'+base()+'|s'+S.seat;
-function fresh(){return {stage:1,hearts:S.hearts,orbs:1,played:[],best:0,over:false,orbShown:false,reveal:false,msg:''}}
-let G=fresh(),shown=false;
-function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s)G=Object.assign(fresh(),s)}catch(e){}}
-function store(){try{localStorage.setItem(skey(),JSON.stringify(G))}catch(e){}}
-const perPlayer=st=>Math.max(1,Math.min(1+Math.floor((st-1)/2),Math.floor(S.range/S.players)));
-const dirOf=st=>S.dir==='alt'?(st%2?'up':'down'):S.dir;
-function deal(st){
-  const k=perPlayer(st),pool=shuffle(Array.from({length:S.range},(_,i)=>i+1),rng(base()+'|stage'+st));
-  const hands={};for(let p=1;p<=S.players;p++)hands[p]=pool.slice((p-1)*k,p*k).sort((a,b)=>a-b);
-  return {k,hands};
+const gkey=()=>`syn2|${norm(S.code)}|${S.players}|${S.pack}|h${S.hearts}|${S.chaos?'c':''}|g${S.game}`;
+const POOL=()=>S.pack==='gen'?GEN:S.pack==='med'?MED:[...GEN,...MED];
+const perPlayer=()=>S.players<=4&&S.round>=4?2:1;
+function deal(){ // numbers for every card, identical on all phones
+  const r=rng(`${norm(S.code)}|${S.players}|g${S.game}|r${S.round}|nums`),k=perPlayer();
+  const nums=shuffle([...Array(100)].map((_,i)=>i+1),r).slice(0,S.players*k);
+  const cards=[];for(let p=1;p<=S.players;p++)for(let j=0;j<k;j++)cards.push({id:`${p}-${j}`,seat:p,j,v:nums[(p-1)*k+j]});
+  return {k,cards};
 }
-function zone(n){const t=S.range/3;return n<=t?'ช่วงต้น 🌅':n<=2*t?'ช่วงกลาง ☀️':'ช่วงท้าย 🌙'}
-function render(){
-  $('#code').value=S.code;$('#players').value=S.players;$('#range').value=S.range;$('#dir').value=S.dir;$('#hearts').value=S.hearts;$('#game').value=S.game;
-  const P=$('#play');
-  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';P.innerHTML='<div class="hidden"><div><b>ใส่รหัสแก๊งก่อน</b>อย่างน้อย 3 ตัวอักษร ทุกเครื่องใช้รหัสเดียวกัน หรือกด 🎲 สุ่ม แล้วบอกเพื่อน</div></div>';return}
-  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');
-  $('#fp').textContent=fp;
-  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกมที่ ${S.game} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
-  const D=deal(G.stage),mine=D.hands[S.seat],d=dirOf(G.stage);
-  const order=d==='up'?mine.slice():mine.slice().reverse();
-  const left=order.filter(n=>!G.played.includes(n));
-  const nextN=left[0];
-  let hand;
-  if(G.over)hand='';
-  else if(!shown)hand=`<div class="hidden" id="showHand" role="button" tabindex="0"><div><b>🃏 แตะเพื่อดูเลขลับในมือ</b>ด่าน ${G.stage} · คุณมี ${D.k} ใบ · อย่าให้ใครเห็นจอ</div></div>`;
-  else hand=`<div class="hand">${order.map(n=>`<button class="card ${G.played.includes(n)?'played':''} ${n===nextN?'next':''}" data-n="${n}" aria-label="เลข ${n}">${n}<small>${G.played.includes(n)?'':'แตะเมื่อวาง'}</small></button>`).join('')}</div>`;
-  const all=Object.entries(D.hands).flatMap(([p,ns])=>ns.map(n=>({n,p:+p}))).sort((a,b)=>d==='up'?a.n-b.n:b.n-a.n);
-  P.innerHTML=`<div class="hud"><div class="stage">ด่าน ${G.stage}<small>ทุกคนถือคนละ ${D.k} ใบ · รวมทั้งวง ${D.k*S.players} ใบ${G.best?` · สถิติเกมนี้ ด่าน ${G.best}`:''}</small></div>
-    <div class="res"><div class="counter"><button data-c="h-" aria-label="ลดหัวใจ">−</button><span>❤️ ${G.hearts}</span><button data-c="h+" aria-label="เพิ่มหัวใจ">+</button></div><div class="counter"><button data-c="o-" aria-label="ลดลูกแก้ว">−</button><span>🔮 ${G.orbs}</span><button data-c="o+" aria-label="เพิ่มลูกแก้ว">+</button></div></div></div>
-    <span class="dir">${d==='up'?'🔼 ด่านนี้เรียงจากน้อยไปมาก':'🔽 ด่านนี้เรียงจากมากไปน้อย'}</span>
-    ${hand}
-    ${shown&&!G.over?`<p class="sub" style="text-align:center;margin-top:10px">ไพ่ที่มีกรอบเขียวคือใบถัดไปของคุณ · เหลือในมือ ${left.length} ใบ <button class="btn sm" id="hideHand" style="margin-left:6px">🙈 ซ่อน</button></p>`:''}
-    ${G.orbShown&&!G.over?`<div class="orbbox">🔮 ลูกแก้วบอกว่าเลขถัดไปของคุณอยู่<br><b>${nextN?zone(nextN):'ไม่มีแล้ว วางครบ ✨'}</b><br><small>พูดช่วงของตัวเองออกเสียงหนึ่งครั้ง ห้ามบอกเลข</small></div>`:''}
-    <p class="msg">${esc(G.msg)}</p>
-    ${G.over?`<div class="over">💔 หัวใจหมดแล้ว ไปได้ถึงด่าน ${G.stage}</div>`:''}
-    <div class="acts">
-      ${G.over?`<button class="btn go wide" id="newGame">🔁 เกมใหม่ (เลขชุดใหม่ทั้งหมด)</button>`:
-      `<button class="btn bad" id="oops">😱 วางผิดจังหวะ</button><button class="btn orb" id="orb" ${G.orbs<1?'disabled':''}>🔮 ใช้ลูกแก้ว</button><button class="btn go wide" id="clear">✅ ผ่านด่าน ${G.stage}</button>`}
-      <button class="btn" id="check">${G.reveal?'🙈 ซ่อนลำดับ':'🔍 ตรวจลำดับด่านนี้'}</button><button class="btn" id="restart">↺ เริ่มเกมนี้ใหม่</button>
-    </div>
-    ${G.reveal?`<div class="reveal"><b>เลขทั้งวงในด่าน ${G.stage}</b> (เรียงตามลำดับที่ถูกต้อง)<div class="seq">${all.map(x=>`<span class="${x.p===S.seat?'me':''}">${x.n}<em>ที่นั่ง ${x.p}</em></span>`).join('')}</div></div>`:''}`;
+function topics(){
+  const P=POOL(),pos=((S.game-1)*20+(S.round-1))*3,out=[];
+  for(let j=0;j<3;j++){const n=pos+j,cyc=Math.floor(n/P.length);const order=shuffle(P.map((_,i)=>i),rng(`${norm(S.code)}|${S.pack}|topics${cyc?'|c'+cyc:''}`));out.push(P[order[n%P.length]])}
+  return out;
 }
-let armR=0,armC=0;
-$('#play').addEventListener('click',e=>{
-  if(!ready())return;
-  if(e.target.closest('#showHand')){shown=true;render();return}
-  const c=e.target.closest('[data-n]');if(c){const n=+c.dataset.n;G.played.includes(n)?G.played=G.played.filter(x=>x!==n):G.played.push(n);store();render();return}
-  const ct=e.target.closest('[data-c]');if(ct){const v=ct.dataset.c;if(v==='h-')G.hearts=Math.max(0,G.hearts-1);if(v==='h+')G.hearts++;if(v==='o-')G.orbs=Math.max(0,G.orbs-1);if(v==='o+')G.orbs++;G.over=G.hearts<=0;store();render();return}
-  const id=e.target.closest('button')?.id;
-  if(id==='hideHand'){shown=false;render()}
-  if(id==='oops'){G.hearts=Math.max(0,G.hearts-1);G.msg=G.hearts?`💔 เสียหัวใจ 1 ดวง ใครถือเลขที่ควรวางก่อน แตะทิ้งแล้วเล่นต่อ`:'';G.over=G.hearts<=0;if(G.over)G.best=Math.max(G.best,G.stage-1);store();render()}
-  if(id==='orb'){if(G.orbs<1)return;G.orbs--;G.orbShown=true;G.msg='🔮 ใช้ลูกแก้วแล้ว ทุกคนบอกช่วงของเลขถัดไปตัวเอง';store();render()}
-  if(id==='clear'){const now=Date.now();if(now-armC>3000){armC=now;G.msg=`แตะ “ผ่านด่าน” อีกครั้งเพื่อยืนยัน (ทุกเครื่องต้องกด)`;render();return}armC=0;
-    const st=G.stage;let rew=[];if(st%3===0){G.hearts++;rew.push('❤️ +1')}if(st%4===0){G.orbs++;rew.push('🔮 +1')}
-    G.best=Math.max(G.best,st);G.stage++;G.played=[];G.orbShown=false;G.reveal=false;shown=false;G.msg=`🎉 ผ่านด่าน ${st}!${rew.length?' ได้รางวัล '+rew.join(' '):''} ด่านต่อไปถือคนละ ${perPlayer(G.stage)} ใบ`;store();render()}
-  if(id==='check'){G.reveal=!G.reveal;store();render()}
-  if(id==='restart'){const now=Date.now();if(now-armR>3000){armR=now;G.msg='แตะ “เริ่มเกมนี้ใหม่” อีกครั้งเพื่อยืนยัน';render();return}armR=0;G=fresh();shown=false;store();render()}
-  if(id==='newGame'){S.game++;save();load();shown=false;render()}
-});
-$('#play').addEventListener('keydown',e=>{if(e.target.id==='showHand'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();shown=true;render()}});
+function chaosNow(){if(!S.chaos)return null;const r=rng(`${norm(S.code)}|g${S.game}|r${S.round}|chaos`);return CHAOS[Math.floor(r()*CHAOS.length)]}
+function fresh(){return {hearts:S.hearts,round:1,best:0,picked:{},line:{},revealed:{},log:[],over:false}}
+let G=fresh(),open=false,hideT=null,armed='';
+function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(gkey())||'null');if(s)G=Object.assign(fresh(),s)}catch(e){}}
+function store(){try{localStorage.setItem(gkey(),JSON.stringify(G))}catch(e){}}
+function lis(a,rev){const t=[];for(const x0 of a){const x=rev?-x0:x0;let lo=0,hi=t.length;while(lo<hi){const m=(lo+hi)>>1;t[m]<x?lo=m+1:hi=m}t[lo]=x}return t.length}
+function fillSel(){$('#players').innerHTML=Array.from({length:7},(_,i)=>i+2).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
 function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
-$('#players').innerHTML=Array.from({length:7},(_,i)=>i+2).map(n=>`<option value="${n}">${n} คน</option>`).join('');
-const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();load();shown=false;render()};
+const heartStr=()=>'❤️'.repeat(Math.max(0,G.hearts))+'🖤'.repeat(Math.max(0,S.hearts+2-Math.max(0,G.hearts)));
+function chipHTML(c,k,state,pos){const lab=k>1?`ที่นั่ง ${c.seat} · ใบ ${c.j+1}`:`ที่นั่ง ${c.seat}`;return `<button class="chip ${state||''}" style="--c:${SEATC[(c.seat-1)%8]}" data-c="${c.id}" aria-label="${lab}">${pos?`<span class="pos">ลำดับ ${pos}</span>`:''}${state?`<span class="val">${c.v}</span>`:''}<span>${lab}</span></button>`}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#pack').value=S.pack;$('#hearts').value=S.hearts;$('#game').value=S.game;$('#round').value=S.round;$('#chaos').checked=S.chaos;
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#main').innerHTML='<section class="panel"><p class="note" style="margin:0">ใส่รหัสแก๊งก่อน (อย่างน้อย 3 ตัวอักษร)</p></section>';return}
+  const fr=rng(`${gkey()}|r${S.round}|fp`),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกม ${S.game} รอบ ${S.round} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  const D=deal(),T=topics(),ch=chaosNow(),rev=!!(ch&&ch.rev),R=String(S.round);
+  const pick=G.picked[R],line=G.line[R]||[],done=G.revealed[R];
+  const mine=D.cards.filter(c=>c.seat===S.seat);
+  let h=`<section class="panel"><div class="status"><span class="hearts" aria-label="หัวใจเหลือ ${G.hearts} ดวง">${heartStr()}</span><span>🎯 รอบ ${S.round}</span><span>🃏 คนละ ${D.k} ใบ</span>${G.best?`<span>🏅 สถิติ ${G.best} รอบ</span>`:''}</div>
+    <p class="note">ให้ <b>ที่นั่ง 1</b> เป็นคนนับหัวใจหลัก ถ้าเครื่องอื่นไม่ตรงก็ยึดเครื่องที่นั่ง 1</p></section>`;
+  h+=`<section class="panel"><h2>🗂️ เลือกหัวข้อ 1 ใน 3 <small>(โหวตกัน แล้วทุกคนแตะหัวข้อเดียวกัน)</small></h2><div class="topics">${T.map((t,i)=>`<button class="topic ${pick===i?'on':''}" data-t="${i}" aria-pressed="${pick===i}"><span class="te">${t[0]}</span><b>${esc(t[1])}</b><small>1 = ${esc(t[2])} · 100 = ${esc(t[3])}</small></button>`).join('')}</div>
+    ${pick!=null?`<div class="scale"><span>1 · ${esc(T[pick][2])}</span><div class="bar"></div><span>100 · ${esc(T[pick][3])}</span></div>`:''}
+    ${ch?`<div class="chaos">🌀 <b>กติกาป่วนรอบนี้:</b> ${esc(ch.t)}</div>`:''}</section>`;
+  h+=`<section class="panel"><h2>🔒 เลขลับของคุณ</h2><div class="env ${open?'open':''}" id="env" role="button" tabindex="0" aria-live="polite">${open?`<div><div class="nums">${mine.map(c=>`<span class="num">${c.v}</span>`).join('')}</div><div class="tip">${pick!=null?`หัวข้อ “${esc(T[pick][1])}”: คิดตัวอย่างที่อยู่ระดับ ${mine.map(c=>c.v).join(' และ ')} จาก 100`:'เลือกหัวข้อก่อน แล้วคิดตัวอย่างที่สื่อระดับเลขของคุณ'}</div><div class="hint">ห้ามพูดตัวเลข · แตะอีกครั้งเพื่อปิด</div></div>`:`<div><span class="stamp">SECRET</span><div style="font:600 calc(17px*var(--fs)) Mitr">👆 แตะเพื่อดูเลขลับ</div><div class="hint">รอบ ${S.round} · ที่นั่ง ${S.seat} · อย่าให้ใครเห็นจอ</div></div>`}</div></section>`;
+  h+=`<section class="panel"><h2>🗣️ ขั้นตอนรอบนี้</h2><ol class="steps">
+    <li><b class="n">1</b><span>ผลัดกันพูด <b>ตัวอย่าง</b>${D.k>1?' ใบละ 1 อย่าง':' คนละ 1 อย่าง'} ที่สื่อว่าเลขเราอยู่ระดับไหน${rev?' (รอบนี้เรียงมาก → น้อย!)':''}</span></li>
+    <li><b class="n">2</b><span>คุยกันจัดลำดับ ถามจี้ได้ เช่น “ของเธอน่าจะสูงกว่าของฉันไหม” เปลี่ยนตัวอย่างได้ถ้าเพื่อนงง <b>ห้ามพูดตัวเลข</b></span></li>
+    <li><b class="n">3</b><span>คนเรียงแตะการ์ดตามลำดับที่ตกลง แล้วกด <b>👀 เปิดเลขเฉลย</b></span></li></ol></section>`;
+  const placed=line.map(id=>D.cards.find(c=>c.id===id)).filter(Boolean),pool=D.cards.filter(c=>!line.includes(c.id));
+  let res='';
+  if(done){
+    const vals=placed.map(c=>c.v),miss=placed.length-lis(vals,rev);
+    const sorted=placed.map(c=>c.v).slice().sort((a,b)=>rev?b-a:a-b);
+    h+=`<section class="panel"><h2>📏 ลำดับของทีม · เฉลย</h2><div class="line ${rev?'rev':''}">${placed.map((c,i)=>chipHTML(c,D.k,c.v===sorted[i]?'ok':'bad',i+1)).join('')}</div>
+      <p class="note">ลำดับที่ถูก: ${sorted.join(' → ')}</p>`;
+    res=G.over?`<div class="res over">💔 หัวใจหมดแล้ว! จบเกม<small>ทีมผ่านมาได้ ${Math.max(0,S.round-1)} รอบ · กด “เกมใหม่” เพื่อเล่นอีกครั้ง</small></div>`
+      :miss===0?`<div class="res ok">🎉 เรียงถูกหมด! ใจตรงกันสุด ๆ<small>ได้ ❤️ คืน 1 ดวง</small></div>`
+      :`<div class="res bad">😱 ผิดไป ${miss} ใบ<small>เสียหัวใจ ${miss} ดวง</small></div>`;
+    h+=res+`<div class="row" style="margin-top:12px">${G.over?'<button class="btn gold" id="newGame">🔁 เกมใหม่</button>':'<button class="btn go" id="nextR">รอบถัดไป →</button>'}</div></section>`;
+  }else{
+    h+=`<section class="panel"><h2>📏 กระดานเรียง <small>(ใช้เครื่องเดียวพอ)</small></h2><div class="line ${rev?'rev':''}" id="line">${placed.map((c,i)=>chipHTML(c,D.k,'',i+1)).join('')}</div>
+      <div class="pool" id="pool">${pool.map(c=>chipHTML(c,D.k)).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="undo" ${line.length?'':'disabled'}>↶ ถอยหนึ่งใบ</button><button class="btn go" id="reveal" ${pool.length?'disabled':''}>${armed==='rv'?'ทุกคนตกลงแล้วใช่ไหม? แตะอีกครั้ง':'👀 เปิดเลขเฉลย'}</button></div>
+      <p class="note">แตะการ์ดในแถวบนเพื่อเอาออก · ${pool.length?`เหลืออีก ${pool.length} ใบ`:'ครบแล้ว พร้อมเฉลย!'}</p></section>`;
+  }
+  if(G.log.length)h+=`<section class="panel"><h2>📒 บันทึกเกมนี้</h2>${G.log.slice().reverse().map(x=>`<div class="note" style="margin:2px 0">${esc(x)}</div>`).join('')}</section>`;
+  $('#main').innerHTML=h;
+}
+$('#main').addEventListener('click',e=>{
+  if(!ready())return;const R=String(S.round);
+  const t=e.target.closest('[data-t]');if(t){G.picked[R]=+t.dataset.t;store();render();return}
+  if(e.target.closest('#env')){toggle();return}
+  const c=e.target.closest('[data-c]');
+  if(c&&!G.revealed[R]){const id=c.dataset.c,line=G.line[R]||[];G.line[R]=line.includes(id)?line.filter(x=>x!==id):[...line,id];store();render();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='undo'){(G.line[R]||[]).pop();store();render();return}
+  if(b.id==='reveal'){if(armed!=='rv'){armed='rv';render();setTimeout(()=>{if(armed==='rv'){armed='';render()}},3500);return}armed='';
+    const D=deal(),ch=chaosNow(),rev=!!(ch&&ch.rev),vals=(G.line[R]||[]).map(id=>D.cards.find(c=>c.id===id).v),miss=vals.length-lis(vals,rev);
+    G.revealed[R]=true;
+    if(miss===0)G.hearts=Math.min(S.hearts+2,G.hearts+1);else G.hearts-=miss;
+    const T=topics(),p=G.picked[R];
+    G.log.push(`รอบ ${S.round}${p!=null?` · ${T[p][1]}`:''}: ${miss===0?'ถูกหมด ❤️+1':`ผิด ${miss} ใบ`} → หัวใจ ${Math.max(0,G.hearts)}`);
+    if(G.hearts<=0){G.over=true;G.best=Math.max(G.best,S.round-1)}else G.best=Math.max(G.best,S.round);
+    store();render();return}
+  if(b.id==='nextR'){open=false;S.round++;save();render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(b.id==='newGame'){open=false;S.game++;S.round=1;save();load();render();window.scrollTo({top:0,behavior:'smooth'})}
+});
+$('#main').addEventListener('keydown',e=>{if(e.target.id==='env'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}});
+function toggle(){open=!open;clearTimeout(hideT);if(open)hideT=setTimeout(()=>{open=false;render()},15000);render()}
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();if(['code','players','pack','hearts','chaos'].includes(k))S.round=1;save();load();open=false;armed='';render()};
 $('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
 $('#players').onchange=e=>set('players',+e.target.value);
 $('#seat').onchange=e=>set('seat',+e.target.value);
-$('#range').onchange=e=>set('range',+e.target.value);
-$('#dir').onchange=e=>set('dir',e.target.value);
+$('#pack').onchange=e=>set('pack',e.target.value);
 $('#hearts').onchange=e=>set('hearts',+e.target.value);
-$('#game').onchange=e=>set('game',Math.max(1,parseInt(e.target.value)||1));
-$('#gMinus').onclick=()=>set('game',Math.max(1,S.game-1));
-$('#gPlus').onclick=()=>set('game',S.game+1);
-$('#newCode').onclick=()=>{const w=['SHHH','QUIET','CALM','ZEN','LOTUS','PANDA','OTTER','MOON'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+$('#chaos').onchange=e=>set('chaos',e.target.checked);
+$('#game').onchange=e=>{S.round=1;set('game',Math.max(1,parseInt(e.target.value)||1))};
+$('#gMinus').onclick=()=>{S.round=1;set('game',Math.max(1,S.game-1))};
+$('#gPlus').onclick=()=>{S.round=1;set('game',S.game+1)};
+$('#round').onchange=e=>set('round',Math.max(1,parseInt(e.target.value)||1));
+$('#rMinus').onclick=()=>set('round',Math.max(1,S.round-1));
+$('#rPlus').onclick=()=>set('round',S.round+1);
+$('#newCode').onclick=()=>{const w=['SHHH','SYNC','MIND','HEART','STAR','MOON','ORBIT','CALM'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
 const help=$('#help');
 function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
-function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('syn-skip','1'):localStorage.removeItem('syn-skip')}catch(e){}}
-$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('syn-skip')==='1'}catch(e){}showHelp()};
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('syn2-skip','1'):localStorage.removeItem('syn2-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('syn2-skip')==='1'}catch(e){}showHelp()};
 $('#helpClose').onclick=hideHelp;
 help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
 let fs=100;try{fs=+localStorage.getItem('syn-fs')||100}catch(e){}
 function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('syn-fs',fs)}catch(e){}}
 $('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
-seatOpts();setFs(fs);load();render();if(ready())$('#setp').open=false;
-let skip=false;try{skip=localStorage.getItem('syn-skip')==='1'}catch(e){}
+fillSel();setFs(fs);load();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('syn2-skip')==='1'}catch(e){}
 if(!skip)showHelp();
 }
 </script>
