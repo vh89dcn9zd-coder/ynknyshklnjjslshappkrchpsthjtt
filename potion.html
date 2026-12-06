@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สูตรยาลับ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ตลาดนักปรุงยาในหอคอยเวทมนตร์ ต่อรองแลกของกันวุ่นวาย มีพ่อมดดำแฝงตัว
+IDEA: สมุดสูตรยาลับกับชั้นวางขวดวัตถุดิบ 8 ชนิด
+PICTURE: การ์ดสูตรยาที่ซ่อนอยู่ ชั้นวัตถุดิบในมือพร้อมจำนวน และหม้อปรุงยาที่เปล่งแสงเมื่อครบ
+COLOUR and TYPE: เขียวขวดยาเข้ม ครีมกระดาษเก่า ชมพูเวทมนตร์ ทองแสงปรุง / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า (ย่อได้) → นาฬิการอบ → สูตรลับ → วัตถุดิบในมือ → จั่วตลาด → ปรุงยา → คะแนน
+*/
+:root{--fs:1;color-scheme:dark;--bg:#14211f;--panel:#1c2e2b;--line:#33504b;--cream:#f6eedc;--ink:#1d1a14;--pink:#ff7ab6;--gold:#ffd166;--mint:#6be3c4;--muted:#b4c9c4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#2d4f49 0,var(--bg) 62%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--pink)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#e4efec}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0e1817;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#264340;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#2a0b1c}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.env:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #4b6f69;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.toggle{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:calc(15px*var(--fs))}
+.toggle input{width:22px;height:22px;min-height:22px}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clock{font:600 calc(clamp(44px,12vw,68px)*var(--fs))/1 Mitr;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--pink)}
+.env{border-radius:18px;background:repeating-linear-gradient(135deg,#ece2c8 0 18px,#f5ecd6 18px 36px);color:var(--ink);min-height:150px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer;user-select:none}
+.env.open{background:var(--cream)}
+.env .stamp{font:600 calc(17px*var(--fs)) Mitr;color:#9b2c6a;border:3px solid #9b2c6a;border-radius:8px;padding:3px 12px;transform:rotate(-5deg);display:inline-block;margin-bottom:8px}
+.env .big{font:600 calc(clamp(20px,5vw,26px)*var(--fs))/1.3 Mitr;margin:4px 0}
+.env .rec{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+.env .rec span{background:#fff;border:2px solid #d8c9a5;border-radius:12px;padding:6px 10px;font:600 calc(15px*var(--fs)) Mitr}
+.env .tip{font-size:calc(14px*var(--fs));color:#5a4a34;max-width:42ch;margin:6px auto 0}
+.env .hint{font-size:calc(13px*var(--fs));color:#8a7a5c;margin-top:6px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.ing{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;background:#0e1817;border:1.5px solid var(--line);border-radius:14px;padding:10px}
+.ing.need{border-color:var(--gold);box-shadow:inset 0 0 0 1px #ffd16655}
+.ing .e{font-size:calc(30px*var(--fs));grid-row:span 2}
+.ing .n{font:600 calc(14px*var(--fs))/1.2 Mitr}
+.ing .c{display:flex;align-items:center;gap:6px}
+.ing .c b{font:600 calc(22px*var(--fs)) Mitr;min-width:26px;text-align:center}
+.ing .c button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#264340;color:var(--cream);font:600 18px Mitr;cursor:pointer}
+.ing .c button:disabled{opacity:.3}
+.note{font-size:calc(13px*var(--fs));color:var(--muted);margin:8px 0 0}
+.brew{margin-top:12px;border-radius:18px;padding:18px;text-align:center;animation:pop .3s ease}
+.brew.ok{background:linear-gradient(135deg,#ffd166,#ff9ccd);color:var(--ink)}
+.brew.no{background:#3a2630}
+.brew b{display:block;font:600 calc(26px*var(--fs)) Mitr}
+.score{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:8px}
+.score div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0e1817;border:1px solid var(--line);border-radius:12px;padding:6px 8px;font:600 calc(14px*var(--fs)) Mitr}
+.score div.me{border-color:var(--gold)}
+.score button{width:32px;height:32px;border-radius:8px;border:0;background:#264340;color:var(--cream);font:600 16px Mitr;cursor:pointer}
+.ans{margin-top:12px;border-radius:14px;background:#0e1817;border:1px solid var(--line);padding:12px 14px;font-size:calc(14px*var(--fs))}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:560px;background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #e6d9bb;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#9b2c6a;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff3dc;border:1.5px dashed #c9962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e4f6f1;border-color:#2b8a73}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5048;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#0a1211;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(circle at 18% 82%,rgba(255,122,182,.14),transparent 38%),radial-gradient(circle at 86% 28%,rgba(107,227,196,.14),transparent 38%),radial-gradient(760px 440px at 50% -8%,#2d4f49 0,#14211f 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-rise 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#ff7ab6;color:#2a0b1c;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(255,122,182,.5)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#ff7ab633,#2d4f49);border:2px solid #ff7ab688;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#ebf3f1;--panel:#e6f0ee;--line:#d9e7e4;--cream:#473611;--ink:#1d1a14;--pink:#ff7ab6;--gold:#ffd166;--mint:#6be3c4;--muted:#39514c}
+html.light body{background:radial-gradient(760px 440px at 50% -8%,#d9e9e6 0,#ebf3f1 62%);color:#473611}
+html.light h1 span{color:#8d0040}
+html.light .sub{color:#39514c}
+html.light .panel{background:#e6f0ee;border:1px solid #d9e7e4}
+html.light #setp summary b{color:#996b00}
+html.light .f label{color:#203731}
+html.light input,html.light select{border:1.5px solid #d9e7e4;background:#eef5f4;color:#473611}
+html.light .btn{border:1.5px solid #d9e7e4;background:#ddecea;color:#473611}
+html.light .btn.go{background:#ffd166;border-color:#ffd166;color:#1d1a14}
+html.light .btn.pink{background:#ff7ab6;border-color:#ff7ab6;color:#2a0b1c}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .env:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #cddddb}
+html.light .check small{color:#39514c}
+html.light .clock.low{color:#8d0040}
+html.light .env{background:repeating-linear-gradient(135deg,#ece2c8 0 18px,#f5ecd6 18px 36px);color:#1d1a14}
+html.light .env.open{background:#f6eedc}
+html.light .env .stamp{color:#9b2c6a;border:3px solid #ebbbd6}
+html.light .env .rec span{background:#fff;border:2px solid #d8c9a5}
+html.light .env .tip{color:#5a4a34}
+html.light .env .hint{color:#8a7a5c}
+html.light .ing{background:#eef5f4;border:1.5px solid #d9e7e4}
+html.light .ing.need{border-color:#ffd166}
+html.light .ing .c button{border:1px solid #d9e7e4;background:#ddecea;color:#473611}
+html.light .note{color:#39514c}
+html.light .brew.ok{background:linear-gradient(135deg,#ffd166,#ff9ccd);color:#1d1a14}
+html.light .brew.no{background:#ece1e6}
+html.light .score div{background:#eef5f4;border:1px solid #d9e7e4}
+html.light .score div.me{border-color:#ffd166}
+html.light .score button{border:0;background:#ddecea;color:#473611}
+html.light .ans{background:#eef5f4;border:1px solid #d9e7e4}
+html.light .modal{background:#000b}
+html.light .mbox{background:#f6eedc;color:#1d1a14}
+html.light .mbox ol li{background:#fff;border:1.5px solid #e6d9bb}
+html.light .mbox ol li b.n{background:#ebbbd6;color:#1f1f1f}
+html.light .box{background:#fff3dc;border:1.5px dashed #c9962c}
+html.light .box.alt{background:#e4f6f1;border-color:#c1ece1}
+html.light .mbox label{color:#4d5048}
+html.light .fsz{background:#f0f7f6;border:1px solid #d9e7e4}
+html.light .fsz button{border:0;background:transparent;color:#473611}
+html.light body{background:radial-gradient(circle at 18% 82%,rgba(255,122,182,.14),transparent 38%),radial-gradient(circle at 86% 28%,rgba(107,227,196,.14),transparent 38%),radial-gradient(760px 440px at 50% -8%,#d9e9e6 0,#ebf3f1 62%) !important}
+html.light .th-rib{background:#ff7ab6;color:#2a0b1c}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-hero{background:linear-gradient(135deg,#ff7ab633,#d9e9e6);border:2px solid #ff7ab688}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:6%;bottom:-8%;animation-duration:9s;animation-delay:0.0s;animation-timing-function:linear">🫧</span><span style="left:18%;bottom:-8%;animation-duration:12s;animation-delay:1.3s;animation-timing-function:linear">✨</span><span style="left:30%;bottom:-8%;animation-duration:15s;animation-delay:2.6s;animation-timing-function:linear">🫧</span><span style="left:42%;bottom:-8%;animation-duration:9s;animation-delay:3.9s;animation-timing-function:linear">🔮</span><span style="left:54%;bottom:-8%;animation-duration:12s;animation-delay:5.2s;animation-timing-function:linear">🫧</span><span style="left:66%;bottom:-8%;animation-duration:15s;animation-delay:6.5s;animation-timing-function:linear">🍄</span><span style="left:78%;bottom:-8%;animation-duration:9s;animation-delay:7.8s;animation-timing-function:linear">🫧</span><span style="left:90%;bottom:-8%;animation-duration:12s;animation-delay:9.1s;animation-timing-function:linear">🌙</span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">✦ หอคอยนักปรุงยา ✦</div>
+<h1>🧪 สูตรยา<span>ลับ</span></h1>
+      <p class="sub">3–8 คน ทุกคนมีสูตรยาลับ ต้องเจรจาแลกวัตถุดิบกันให้ครบก่อนหมดเวลา ระวังพ่อมดดำที่แฝงตัวมาป่วน</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🧪</span><span>🍄</span><span>🔮</span><span>🐸</span><span>🔥</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น MAGIC7"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="mins">เวลาต่อรอบ</label><select id="mins"><option value="6">6 นาที</option><option value="8" selected>8 นาที</option><option value="10">10 นาที</option></select></div>
+      <div class="f"><label for="round">รอบที่</label><div class="step"><button class="btn sm" id="rMinus" aria-label="รอบก่อนหน้า">−</button><input id="round" inputmode="numeric" value="1"><button class="btn sm" id="rPlus" aria-label="รอบถัดไป">+</button></div></div>
+      <div class="f full"><label class="toggle"><input type="checkbox" id="wiz" checked> 🧙 มีพ่อมดดำแฝงตัว (แนะนำเมื่อเล่น 4 คนขึ้นไป)</label></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <section class="panel"><div class="timer"><div><div class="clock" id="clock">08:00</div><small id="tnote" class="note"></small></div><div class="row"><button class="btn go" id="tStart">▶ เริ่มรอบ</button><button class="btn" id="tReset">↺</button></div></div></section>
+  <section class="panel"><h2>📜 สูตรลับของคุณ</h2><div class="env" id="env" role="button" tabindex="0" aria-live="polite"></div></section>
+  <section class="panel"><h2>🧺 วัตถุดิบในมือ</h2><div class="shelf" id="shelf"></div><p class="note">แลกกันแบบ 1 ต่อ 1 เท่านั้น ตกลงกันได้แล้ว <b>ทั้งสองคนกดในมือถือตัวเองพร้อมกัน</b>: คนให้กด − คนรับกด +</p></section>
+  <section class="panel"><h2>🛒 ตลาดมืด</h2><div class="row"><button class="btn pink" id="draw">🛒 จั่ววัตถุดิบจากตลาด</button></div><p class="note" id="drawNote"></p></section>
+  <section class="panel"><h2>⚗️ หม้อปรุงยา</h2><button class="btn go" id="brew" style="width:100%">⚗️ ปรุงยา! (ตรวจว่าครบสูตรไหม)</button><div id="brewRes"></div></section>
+  <section class="panel"><h2>🏆 คะแนนสะสม <small style="font:400 13px 'IBM Plex Sans Thai';color:var(--muted)">(ให้ที่นั่ง 1 เป็นคนจด)</small></h2><div class="score" id="score"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="reveal">👀 เฉลยรอบนี้</button><button class="btn go" id="next">รอบถัดไป →</button></div><div id="ans"></div></section>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น สูตรยาลับ</h2>
+    <h3>🎯 เป้าหมาย</h3>
+    <div class="box"><p>ทุกคนมี <b>สูตรยาลับ</b> ต้องใช้วัตถุดิบ 4 ชนิด แต่วัตถุดิบกระจายอยู่ในมือทุกคน ต้อง <b>เจรจาแลก</b> ให้ครบสูตร ใครปรุงยาสำเร็จเป็นคนแรกในรอบชนะรอบนั้น</p></div>
+    <h3>🔁 แต่ละรอบ</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกคนตั้งค่าให้ตรงกัน เลือกเลขที่นั่ง แล้วกด <b>▶ เริ่มรอบ</b> พร้อมกัน</span></li>
+      <li><b class="n">2</b><span>แตะเปิดดู <b>สูตรลับ</b> ห้ามให้ใครเห็นจอ (ยกเว้นตอนปรุงสำเร็จ)</span></li>
+      <li><b class="n">3</b><span><b>เจรจาแลก 1 ต่อ 1</b> จะโกหกตอนต่อรองก็ได้ เช่น บอกว่าไม่ต้องการของที่จริง ๆ ต้องการ แต่ตอนส่งของต้องส่งจริงตามที่ตกลง คนให้กด − คนรับกด +</span></li>
+      <li><b class="n">4</b><span>ทุก 90 วินาที กด <b>🛒 จั่วตลาด</b> ได้ 1 ครั้ง (สูงสุด 4 ครั้งต่อรอบ) ได้วัตถุดิบสุ่มเพิ่ม</span></li>
+      <li><b class="n">5</b><span>ครบสูตรเมื่อไรกด <b>⚗️ ปรุงยา!</b> แล้วหันจอให้ทุกคนดูเป็นหลักฐาน ได้ <b>+3 คะแนน</b> จบรอบทันที</span></li>
+      <li><b class="n">6</b><span>ถ้าหมดเวลาแล้วไม่มีใครปรุงสำเร็จ <b>พ่อมดดำชนะ +4 คะแนน</b> (ถ้าไม่มีพ่อมด ไม่มีใครได้คะแนน)</span></li>
+    </ol>
+    <h3>🧙 พ่อมดดำ</h3>
+    <div class="box alt">
+      <p>• พ่อมดดำได้ <b>สูตรปลอม</b> ไว้แกล้งพูดถึง และมีวัตถุดิบในมือเหมือนคนอื่น</p>
+      <p>• ภารกิจคือ <b>ถ่วงเวลา กักของ ปล่อยข่าว</b> ไม่ให้ใครปรุงสำเร็จจนหมดเวลา</p>
+      <p>• กติกาเสริม: ก่อนหมดเวลา ทั้งวงโหวตชี้พ่อมดดำได้หนึ่งครั้ง ถ้าชี้ถูก พ่อมดเสียสิทธิ์รับ +4 แม้ไม่มีใครปรุงสำเร็จ</p>
+    </div>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box">
+      <p>สูตรของคุณ: 🍄 เห็ดเรืองแสง · 🐸 น้ำลายกบ · 💎 ผงคริสตัล · 🔥 ขี้เถ้าฟีนิกซ์</p>
+      <p>คุณมี 💎 แล้ว ขาด 🔥 จึงบอกเพื่อนว่า “ใครมี 🔥 ไหม ฉันให้ 🌸 แลก” เพื่อนตกลง → คุณกด − ที่ 🌸 และกด + ที่ 🔥 ส่วนเพื่อนกดกลับกัน</p>
+    </div>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เริ่มปรุงยา 🧪</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const ING=[["🍄","เห็ดเรืองแสง"],["🌿","ใบมิ้นต์จันทรา"],["🐸","น้ำลายกบ"],["🦴","ผงกระดูกมังกร"],["🌸","กลีบดอกราตรี"],["🍯","น้ำผึ้งภูเขา"],["💎","ผงคริสตัล"],["🔥","ขี้เถ้าฟีนิกซ์"]];
+const POTIONS=["ยาเสน่ห์มัดใจ","ยาล่องหนสามนาที","ยาฟื้นพลังก่อนสอบ","ยาหัวเราะไม่หยุด","ยาบินได้ชั่วคราว","ยาพูดภาษาสัตว์","ยาจำได้ทุกอย่าง","ยากันยุงขั้นเทพ","ยาตาทิพย์","ยาโชคดีสามวัน","ยานอนหลับสนิท","ยาพลังช้างสาร"];
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={code:'',players:5,seat:1,mins:8,round:1,wiz:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('pot-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pot-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.players}|${S.wiz?'w':''}`;
+const rkey=()=>'pot-r|'+base()+'|r'+S.round+'|s'+S.seat;
+const ckey=()=>'pot-score|'+norm(S.code)+'|'+S.players;
+function deal(){
+  const r=rng(base()+'|round'+S.round);
+  const wizard=S.wiz?1+Math.floor(r()*S.players):0;
+  const recipes={},potion={};
+  for(let p=1;p<=S.players;p++){recipes[p]=shuffle([0,1,2,3,4,5,6,7],r).slice(0,4).sort((a,b)=>a-b);potion[p]=POTIONS[Math.floor(r()*POTIONS.length)]}
+  // deck with every ingredient equally common, 6 cards each
+  const deck=shuffle(Array.from({length:Math.ceil(S.players*6/8)*8},(_,i)=>i%8),r);
+  const hands={};for(let p=1;p<=S.players;p++){const h=[0,0,0,0,0,0,0,0];deck.slice((p-1)*6,p*6).forEach(i=>h[i]++);hands[p]=h}
+  return {wizard,recipes,potion,hands};
+}
+function marketDraw(k){return Math.floor(rng(base()+'|round'+S.round+'|seat'+S.seat+'|draw'+k)()*8)}
+function fresh(D){return {hand:D.hands[S.seat].slice(),draws:0,brewed:false,startAt:null}}
+let R=null,open=false,revealed=false,armed=false,hideT=null,score={};
+function load(){const D=deal();R=fresh(D);try{const s=JSON.parse(localStorage.getItem(rkey())||'null');if(s)R=Object.assign(fresh(D),s)}catch(e){}score={};try{score=JSON.parse(localStorage.getItem(ckey())||'{}')}catch(e){}}
+function store(){try{localStorage.setItem(rkey(),JSON.stringify(R))}catch(e){}}
+function storeScore(){try{localStorage.setItem(ckey(),JSON.stringify(score))}catch(e){}}
+const elapsed=()=>R.startAt?Math.floor((Date.now()-R.startAt)/1000):0;
+const remain=()=>Math.max(0,S.mins*60-elapsed());
+function fillSel(){$('#players').innerHTML=Array.from({length:6},(_,i)=>i+3).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+let tick=null;
+function clock(){
+  const l=ready()&&R.startAt?remain():S.mins*60,m=Math.floor(l/60),s=l%60;
+  $('#clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('#clock').classList.toggle('low',l<=60&&!!R.startAt);
+  $('#tStart').textContent=R&&R.startAt?'⏱️ กำลังจับเวลา':'▶ เริ่มรอบ';$('#tStart').disabled=!!(R&&R.startAt);
+  $('#tnote').textContent=R&&R.startAt&&l===0?'⌛ หมดเวลา! ถ้าไม่มีใครปรุงสำเร็จ พ่อมดดำชนะ':'';
+  if(ready())drawState();
+}
+function drawState(){
+  const next=90*(R.draws+1),ok=R.startAt&&elapsed()>=next&&R.draws<4&&remain()>0&&!R.brewed;
+  $('#draw').disabled=!ok;
+  $('#drawNote').textContent=!R.startAt?'กด ▶ เริ่มรอบ ก่อน แล้วตลาดจะเปิดทุก 90 วินาที':R.draws>=4?'จั่วครบ 4 ครั้งแล้วในรอบนี้':ok?`จั่วได้แล้ว! (ครั้งที่ ${R.draws+1}/4)`:`จั่วครั้งถัดไปได้ในอีก ${Math.max(0,next-elapsed())} วินาที (${R.draws}/4)`;
+}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#mins').value=S.mins;$('#round').value=S.round;$('#wiz').checked=S.wiz;
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#env').className='env';$('#env').innerHTML='<div><span class="stamp">SECRET</span><div class="hint">ใส่รหัสแก๊งก่อน (อย่างน้อย 3 ตัวอักษร)</div></div>';$('#shelf').innerHTML='';$('#score').innerHTML='';$('#ans').innerHTML='';$('#brewRes').innerHTML='';clock();return}
+  const fr=rng(base()+'|fp'+S.round),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · รอบที่ ${S.round} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  const D=deal(),wiz=D.wizard===S.seat,rec=D.recipes[S.seat];
+  const env=$('#env');
+  if(!open){env.className='env';env.innerHTML=`<div><span class="stamp">SECRET</span><div style="font:600 calc(17px*var(--fs)) Mitr">👆 แตะเพื่อเปิดสมุดสูตรลับ</div><div class="hint">รอบ ${S.round} · ที่นั่ง ${S.seat} · อย่าให้ใครเห็นจอ</div></div>`}
+  else if(wiz){env.className='env open';env.innerHTML=`<div><div style="font-size:calc(40px*var(--fs))">🧙</div><div class="big">คุณคือพ่อมดดำ!</div><div class="tip">ภารกิจ: อย่าให้ใครปรุงยาสำเร็จจนหมดเวลา กักของ ถ่วงเวลา ปล่อยข่าว</div><div class="tip" style="margin-top:10px">สูตรปลอมไว้แกล้งพูดถึง:</div><div class="rec">${rec.map(i=>`<span>${ING[i][0]} ${ING[i][1]}</span>`).join('')}</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  else{env.className='env open';env.innerHTML=`<div><div class="big">🧪 ${esc(D.potion[S.seat])}</div><div class="tip">ต้องมีวัตถุดิบครบทั้ง 4 อย่าง อย่างละ 1</div><div class="rec">${rec.map(i=>`<span>${ING[i][0]} ${ING[i][1]} ${R.hand[i]>0?'✅':''}</span>`).join('')}</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  $('#shelf').innerHTML=ING.map((g,i)=>`<div class="ing ${open&&!wiz&&rec.includes(i)?'need':''}"><span class="e">${g[0]}</span><span class="n">${g[1]}</span><span class="c"><button data-m="${i}" aria-label="ให้ ${g[1]} ออกไป" ${R.hand[i]<1||R.brewed?'disabled':''}>−</button><b>${R.hand[i]}</b><button data-p="${i}" aria-label="ได้รับ ${g[1]}" ${R.brewed?'disabled':''}>+</button></span></div>`).join('');
+  $('#score').innerHTML=Array.from({length:S.players},(_,i)=>i+1).map(p=>`<div class="${p===S.seat?'me':''}"><button data-s="${p}" data-d="-1" aria-label="ลดคะแนนที่นั่ง ${p}">−</button><span>ที่นั่ง ${p}: ${score[p]||0}</span><button data-s="${p}" data-d="1" aria-label="เพิ่มคะแนนที่นั่ง ${p}">+</button></div>`).join('');
+  $('#ans').innerHTML=revealed?`<div class="ans">${D.wizard?`🧙 พ่อมดดำรอบนี้: <b>ที่นั่ง ${D.wizard}</b><br>`:'รอบนี้ไม่มีพ่อมดดำ<br>'}${Object.entries(D.recipes).map(([p,rc])=>`ที่นั่ง ${p}${+p===D.wizard?' (สูตรปลอม)':''}: ${rc.map(i=>ING[i][0]).join(' ')}`).join('<br>')}</div>`:'';
+  $('#reveal').textContent=revealed?'🙈 ซ่อนเฉลย':'👀 เฉลยรอบนี้';
+  clock();
+}
+$('#shelf').addEventListener('click',e=>{const m=e.target.closest('[data-m]'),p=e.target.closest('[data-p]');if(m){const i=+m.dataset.m;if(R.hand[i]>0)R.hand[i]--}if(p){R.hand[+p.dataset.p]++}store();render()});
+$('#draw').onclick=()=>{if($('#draw').disabled)return;const i=marketDraw(R.draws);R.draws++;R.hand[i]++;store();$('#drawNote').textContent='';render();$('#drawNote').textContent=`🛒 ได้ ${ING[i][0]} ${ING[i][1]} จากตลาดมืด!`};
+$('#brew').onclick=()=>{
+  if(!ready())return;const D=deal(),rec=D.recipes[S.seat];
+  if(D.wizard===S.seat){$('#brewRes').innerHTML=`<div class="brew no"><b>🧙 พ่อมดดำปรุงยาไม่ได้</b>อย่าให้ใครเห็นจอนี้นะ!</div>`;return}
+  const miss=rec.filter(i=>R.hand[i]<1);
+  if(miss.length){$('#brewRes').innerHTML=`<div class="brew no"><b>ยังขาดวัตถุดิบ</b>ขาดอีก ${miss.length} อย่าง</div>`;return}
+  R.brewed=true;store();render();
+  $('#brewRes').innerHTML=`<div class="brew ok"><b>✨ ปรุงยาสำเร็จ!</b>ที่นั่ง ${S.seat} ปรุง “${esc(D.potion[S.seat])}” สำเร็จ<div style="font-size:calc(28px*var(--fs));margin:8px 0">${rec.map(i=>ING[i][0]).join(' ')}</div>หันจอให้ทุกคนดูเป็นหลักฐาน แล้วจดคะแนน +3</div>`;
+};
+$('#score').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const p=b.dataset.s;score[p]=Math.max(0,(score[p]||0)+ +b.dataset.d);storeScore();render()});
+$('#reveal').onclick=()=>{if(!ready())return;if(revealed){revealed=false;render();return}if(!armed){armed=true;$('#reveal').textContent='จบรอบแล้วใช่ไหม? แตะอีกครั้งเพื่อเฉลย';setTimeout(()=>{armed=false;if(!revealed)$('#reveal').textContent='👀 เฉลยรอบนี้'},3500);return}armed=false;revealed=true;render()};
+$('#next').onclick=()=>{set('round',S.round+1);window.scrollTo({top:0,behavior:'smooth'})};
+$('#tStart').onclick=()=>{if(!ready()||R.startAt)return;R.startAt=Date.now();store();clock()};
+$('#tReset').onclick=()=>{if(!ready())return;R.startAt=null;store();clock()};
+tick=setInterval(()=>{if(R&&R.startAt){const before=$('#clock').textContent;clock();if(remain()===0&&before!=='00:00'){try{const A=new (window.AudioContext||window.webkitAudioContext)();const o=A.createOscillator(),g=A.createGain();o.connect(g);g.connect(A.destination);g.gain.value=.2;o.frequency.value=520;o.start();o.stop(A.currentTime+.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}},1000);
+function toggle(){if(!ready())return;open=!open;clearTimeout(hideT);if(open)hideT=setTimeout(()=>{open=false;render()},15000);render()}
+$('#env').onclick=toggle;$('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();load();open=false;revealed=false;$('#brewRes').innerHTML='';render()};
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>set('seat',+e.target.value);
+$('#mins').onchange=e=>set('mins',+e.target.value);
+$('#wiz').onchange=e=>set('wiz',e.target.checked);
+$('#round').onchange=e=>set('round',Math.max(1,parseInt(e.target.value)||1));
+$('#rMinus').onclick=()=>set('round',Math.max(1,S.round-1));
+$('#rPlus').onclick=()=>set('round',S.round+1);
+$('#newCode').onclick=()=>{const w=['MAGIC','BREW','WITCH','OWL','MOON','HERB','ELIXIR','RUNE'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('pot-skip','1'):localStorage.removeItem('pot-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('pot-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('pot-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('pot-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+fillSel();setFs(fs);load();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('pot-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

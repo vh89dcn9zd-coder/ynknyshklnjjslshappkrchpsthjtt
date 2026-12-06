@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เกมแก๊งเพื่อน 🎲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ปาร์ตี้เกมคืนวันศุกร์ สดใส เสียงหัวเราะดัง อยากกดเล่นทันที
+IDEA: โต๊ะบอร์ดเกมที่เปิดฝากล่องวางเรียงกัน มีลูกเต๋ากับคอนเฟตตีกระจาย
+PICTURE: กล่องเกมสีสดขอบดำหนาแบบการ์ตูน เงาเด้ง ป้ายชื่อแก๊งเอียง ๆ ลูกเต๋าและดาวลอยไปมา
+COLOUR and TYPE: เหลืองทานตะวัน ลายจุด ขอบหมึกม่วงเข้ม การ์ดแต่ละใบสีพาสเทลสด / Mitr + IBM Plex Sans Thai
+LAYOUT: ป้ายหัวเรื่อง → ตัวกรองจำนวนคน → ตารางกล่องเกม 2 คอลัมน์มือถือ 3 คอลัมน์จอใหญ่ → กล่องวิธีเล่นข้ามเครื่อง
+*/
+:root{--fs:1;color-scheme:light;--ink:#2b2140;--sun:#ffd84d;--cream:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:calc(16px*var(--fs))/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:radial-gradient(circle,#ffffff66 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(160deg,#ffe36e 0,#ffc94d 45%,#ffad5c 100%)}
+.deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.deco span{position:absolute;font-size:clamp(26px,6vw,46px);opacity:.55;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:clamp(22px,5vw,48px) max(4vw,12px) 96px}
+.top{text-align:center;margin-bottom:18px}
+.ribbon{display:inline-block;background:var(--ink);color:#fff;font:600 calc(13px*var(--fs)) Mitr;letter-spacing:2px;border-radius:999px;padding:4px 16px;transform:rotate(-2deg);margin-bottom:10px}
+h1{margin:0;font:600 calc(clamp(40px,10vw,72px)*var(--fs))/1.05 Mitr,sans-serif;color:#fff;
+  text-shadow:3px 3px 0 var(--ink),-3px 3px 0 var(--ink),3px -3px 0 var(--ink),-3px -3px 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 7px 0 var(--ink)}
+h1 span{color:#ff5d8f}
+.lead{margin:12px auto 0;max-width:46ch;font:600 calc(15px*var(--fs)) "IBM Plex Sans Thai";background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 var(--ink)}
+.filter{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 18px;align-items:center}
+.filter b{font:600 calc(15px*var(--fs)) Mitr;margin-right:2px}
+.filter button{min-height:44px;min-width:48px;padding:4px 14px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:600 calc(15px*var(--fs)) Mitr;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .1s}
+.filter button:active{transform:translateY(3px);box-shadow:none}
+.filter button.on{background:var(--ink);color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:clamp(10px,3vw,16px);border-radius:22px;background:var(--t);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card:hover{transform:translateY(-4px) rotate(0);box-shadow:0 10px 0 var(--ink)}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.card:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.card.hide{display:none}
+.em{display:grid;place-items:center;width:calc(clamp(46px,12vw,60px)*var(--fs));aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--ink);font-size:calc(clamp(24px,7vw,32px)*var(--fs));line-height:1}
+.nm{font:600 calc(clamp(19px,5vw,26px)*var(--fs))/1.15 Mitr;margin:0}
+.ds{font-size:calc(12.5px*var(--fs));line-height:1.4;margin:2px 0 0;color:#3b3152}
+.fit{display:block;color:#5b5070;font-size:calc(12px*var(--fs))}
+.pl{align-self:flex-start;font:600 calc(13px*var(--fs)) Mitr;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px}
+.how{margin-top:26px;background:var(--cream);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:16px 18px;font-size:calc(14px*var(--fs))}
+.how h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 8px}
+.how p{margin:0 0 6px}.how p:last-child{margin:0}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink)}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- dark mode (hand-tuned) ---- */
+html.dark{color-scheme:dark}
+html.dark body{background:radial-gradient(circle,#ffffff14 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(160deg,#2b2160 0,#1d1640 50%,#140f2c 100%);color:#f2eefc}
+html.dark .lead,html.dark .how{background:#251d4d;color:#f2eefc;border-color:#0b0818;box-shadow:0 5px 0 #0b0818}
+html.dark .how h2,html.dark .filter b{color:#f2eefc}
+html.dark .filter button{background:#251d4d;color:#f2eefc;border-color:#0b0818;box-shadow:0 3px 0 #0b0818}
+html.dark .filter button.on{background:#ffd84d;color:#2b2140}
+html.dark .card{border-color:#0b0818;box-shadow:0 6px 0 #0b0818}
+html.dark .card:hover{box-shadow:0 10px 0 #0b0818}
+html.dark .fsz{background:#251d4d;border-color:#0b0818;box-shadow:0 3px 0 #0b0818}
+html.dark .fsz button{color:#f2eefc}
+html.dark .deco span{opacity:.4}
+</style>
+<script>
+(function(){var A='dark',D='light',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span style="left:4%;top:8%">🎲</span><span style="right:6%;top:14%;animation-delay:1s">⭐</span><span style="left:8%;top:46%;animation-delay:2s">🧩</span>
+  <span style="right:4%;top:52%;animation-delay:3s">🎯</span><span style="left:46%;top:3%;animation-delay:1.5s">✨</span><span style="left:3%;bottom:10%;animation-delay:2.5s">🃏</span>
+  <span style="right:10%;bottom:16%;animation-delay:.5s">🎉</span><span style="left:52%;bottom:4%;animation-delay:3.5s">🎲</span>
+</div>
+<div class="wrap">
+  <div class="top">
+    <div class="ribbon">★ PARTY GAME NIGHT ★</div>
+    <h1>เกม<span>แก๊ง</span>เพื่อน</h1>
+    <p class="lead">🎮 เลือกกล่องเกมได้เลย! เล่นฟรีบนมือถือ ไม่ต้องสมัคร ไม่ต้องลงแอป</p>
+  </div>
+  <div class="filter" role="group" aria-label="กรองตามจำนวนผู้เล่น"><b>👥 มากี่คน?</b><button class="on" data-n="0">ทั้งหมด</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3–4</button><button data-n="5">5–8</button><button data-n="9">9+</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="how">
+    <h2>📱 เล่นคนละเครื่องยังไง?</h2>
+    <p>1️⃣ ทุกคนเปิดเกมเดียวกัน แล้วใส่ <b>รหัสแก๊ง</b> ตัวเดียวกัน</p>
+    <p>2️⃣ เช็กว่า <b>อีโมจิยืนยัน 3 ตัว</b> ขึ้นตรงกันทุกเครื่อง แล้วเลือกเลขที่นั่งคนละเลข</p>
+    <p>🔁 เล่นได้ไม่จำกัด เบื่อแล้วเปลี่ยนรหัสแก๊ง ทุกอย่างจะสุ่มใหม่หมด · 🏠 กดปุ่ม <b>เมนู</b> มุมซ้ายล่างเพื่อกลับมาหน้านี้</p>
+  </div>
+</div>
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const GAMES=[
+ {f:'puzzle.html',e:'🗂️',n:'แฟ้มคดีปริศนา',d:'ไขคดีลับสมอง 80 คดี ก่อนเปิดเฉลย',fit:'สายคิดนอกกรอบ',lo:1,hi:99,p:'1 คนขึ้นไป',t:'#ffd3a1'},
+ {f:'treasure.html',e:'🗺️',n:'ล่าสมบัติคู่หู',d:'ถือแผนที่คนละครึ่ง ใบ้คำหาขุมทรัพย์',fit:'คู่ซี้รู้ใจกัน',lo:2,hi:4,p:'2–4 คน',t:'#f6e3a6'},
+ {f:'spy.html',e:'🕵️',n:'สายลับในวง',d:'ทุกคนรู้สถานที่ ยกเว้นสายลับที่ต้องเนียน',fit:'สายจับโกหก ชอบบลัฟ',lo:3,hi:12,p:'3–12 คน',t:'#ffb3bd'},
+ {f:'story.html',e:'📖',n:'ใครแต่งเรื่อง',d:'เล่าเรื่องจริง แต่มีคนแอบแต่งเรื่อง',fit:'นักเล่าเรื่อง ชอบแซวเพื่อน',lo:3,hi:11,p:'3–11 คน',t:'#ffc8e6'},
+ {f:'sync.html',e:'🔢',n:'เลขลับเรียงใจ',d:'วางเลขให้เรียงกันทั้งวง โดยห้ามพูด',fit:'แก๊งอยากวัดความรู้ใจ',lo:2,hi:8,p:'2–8 คน',t:'#d9ccff'},
+ {f:'stocks.html',e:'📈',n:'หุ้นข่าวลือ',d:'เทรดหุ้นด้วยข่าวลือ ระวังนักปั่น',fit:'สายวางแผน ชอบเสี่ยง',lo:3,hi:8,p:'3–8 คน',t:'#b5f0d3'},
+ {f:'potion.html',e:'🧪',n:'สูตรยาลับ',d:'แลกวัตถุดิบให้ครบสูตร ระวังพ่อมดดำ',fit:'นักต่อรอง พูดเก่ง',lo:3,hi:8,p:'3–8 คน',t:'#ffc2dd'},
+ {f:'thief.html',e:'🦹',n:'ขโมยในเมือง',d:'นักสืบถามใช่/ไม่ใช่ ไล่ล่าขโมย',fit:'สายตรรกะ ชอบนิรนัย',lo:2,hi:6,p:'2–6 คน',t:'#bfe0ff'},
+ {f:'auction.html',e:'🔨',n:'ประมูลของลึกลับ',d:'ประมูลของปริศนา แยกของแท้จากของปลอม',fit:'สายคำนวณ ชอบวัดดวง',lo:3,hi:8,p:'3–8 คน',t:'#fff0a8'},
+ {f:'evo.html',e:'🧬',n:'วิวัฒนาการลับ',d:'ทดลองเสกสัตว์ ไขกฎธรรมชาติลับ',fit:'สายวิทย์ INTP ชอบตั้งสมมติฐาน',lo:1,hi:8,p:'1–8 คน',t:'#c8f5b8'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#grid').innerHTML=GAMES.map(g=>`<a class="card" href="${g.f}" style="--t:${g.t}" data-lo="${g.lo}" data-hi="${g.hi}"><span class="em" aria-hidden="true">${g.e}</span><span><h2 class="nm">${esc(g.n)}</h2><p class="ds">${esc(g.d)}<span class="fit">(เหมาะกับ${esc(g.fit)})</span></p></span><span class="pl">👥 ${esc(g.p)}</span></a>`).join('');
+const RANGE={0:[1,99],1:[1,1],2:[2,2],3:[3,4],5:[5,8],9:[9,99]};
+document.querySelector('.filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('on',x===b));
+  const [a,z]=RANGE[b.dataset.n];document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',+c.dataset.hi<a||+c.dataset.lo>z))});
+let fs=100;try{fs=+localStorage.getItem('menu-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('menu-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);setFs(fs);
+}
+</script>
+</body>
+</html>

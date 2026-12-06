@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิวัฒนาการลับ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: สมุดภาพธรรมชาติของเด็กนักสำรวจ อบอุ่น ขี้เล่น แต่ยังเป็นเกมไขกฎแบบนักวิทยาศาสตร์
+IDEA: สมุดบันทึกภาคสนามบนเกาะดอกไม้ ที่เต็มไปด้วยสัตว์ตัวกลมแก้มแดง
+PICTURE: สัตว์ตัวกลมวาดเอง ตาแวววาว แก้มชมพู ขาสั้นป้อม หางม้วน ยืนบนเงาเล็ก ๆ
+COLOUR and TYPE: ฟ้าใส หญ้าอ่อน ครีมกระดาษ เขียวใบไม้ ชมพูพีช เหลืองทานตะวัน / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า → ขบวนสัตว์ → สถานะเกาะ+คำใบ้ → บันทึกธรรมชาติ → แล็บสร้างสัตว์ → สมุดลับ → ท้าพิสูจน์ → คะแนน/เฉลย
+*/
+:root{--fs:1;color-scheme:light;--panel:#fffdf6;--line:#eadfc4;--ink:#3a3350;--leaf:#4cbf6a;--leafd:#2f8f4b;--pink:#ff8fab;--gold:#ffc94a;--muted:#7d7690;--sky:#cfeeff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#c6ecff 0,#e7f8ff 260px,#f1fae3 520px,#f6f8e8 100%);color:var(--ink);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0;color:var(--leafd)}
+h1 span{color:#ff6f91}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px;color:var(--ink)}
+h2 small{font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.parade{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:4px 0 12px;height:clamp(64px,16vw,90px)}
+.parade svg{height:100%;width:auto;animation:hop 2.4s ease-in-out infinite}
+.parade svg:nth-child(2){animation-delay:.3s}.parade svg:nth-child(3){animation-delay:.6s}.parade svg:nth-child(4){animation-delay:.9s}.parade svg:nth-child(5){animation-delay:1.2s}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(14px,3vw,22px);margin-bottom:14px;box-shadow:0 4px 0 #e8dcbd}
+#setp summary{font:600 calc(18px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--leafd)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) "IBM Plex Sans Thai";margin-bottom:6px;color:var(--ink)}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #e2d6b6;transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e2d6b6}
+.btn.go{background:var(--leaf);border-color:var(--leafd);color:#fff;box-shadow:0 3px 0 var(--leafd)}
+.btn.gold{background:var(--gold);border-color:#e0a92a;color:#4a3300;box-shadow:0 3px 0 #e0a92a}
+.btn.pink{background:var(--pink);border-color:#e46a8b;color:#4a0f20;box-shadow:0 3px 0 #e46a8b}
+.btn.sm{min-height:44px;padding:6px 14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:2px dashed var(--line);border-radius:16px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.planet{display:flex;align-items:center;gap:12px}
+.planet .pe{font-size:calc(46px*var(--fs))}
+.planet b{display:block;font:600 calc(23px*var(--fs))/1.2 Mitr}
+.planet small{color:var(--muted);font-size:calc(13px*var(--fs))}
+.status{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.status span{background:#f3eedf;border-radius:999px;padding:3px 12px;font:600 calc(14px*var(--fs)) "IBM Plex Sans Thai"}
+.status span.won{background:var(--leaf);color:#fff}
+.hint{margin-top:10px;background:#fff4cf;border:2px solid #f4d77d;border-radius:14px;padding:8px 12px;font-size:calc(14px*var(--fs))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.cr{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:6px 8px 8px;text-align:center}
+.cr.ok{background:#effbea;border-color:#9fdcaa}.cr.no{background:#fff0f3;border-color:#f5b3c4}
+.cr svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+.cr .tr{font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.35}
+.cr .st{display:inline-block;margin-top:4px;font:600 calc(15px*var(--fs)) Mitr;border-radius:999px;padding:1px 12px}
+.cr .st.ok{background:var(--leaf);color:#fff}.cr .st.no{background:#ffb3c6;color:#5a1328}
+.cr .g{position:absolute;left:8px;top:4px;font:600 11px "IBM Plex Sans Thai";color:var(--muted)}
+.builder{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:12px;align-items:start}
+.builder .prev svg{width:100%;height:auto;display:block}
+.builder .prev{background:radial-gradient(circle at 50% 80%,#dff5cf 0,#fff 70%);border:2px solid var(--line);border-radius:20px;padding:8px}
+.opts{display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center}
+.opt>span{font:600 calc(13px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:40px;min-width:40px;padding:4px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 calc(14px*var(--fs)) "IBM Plex Sans Thai";cursor:pointer}
+.seg button.on{background:var(--leaf);border-color:var(--leafd);color:#fff}
+.res{margin-top:12px;border-radius:20px;padding:14px;text-align:center;font:600 calc(23px*var(--fs)) Mitr;animation:pop .3s ease}
+.res.ok{background:#d9f6d4;color:#1d5e2f}.res.no{background:#ffe0e8;color:#7a1838}.res.info{background:#fff4cf;font-size:calc(17px*var(--fs))}
+.res small{display:block;font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.chal .cr{padding-bottom:6px}
+.chal .pick{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.chal .pick button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 calc(13px*var(--fs)) "IBM Plex Sans Thai";cursor:pointer}
+.chal .pick button.on.ok{background:var(--leaf);border-color:var(--leafd);color:#fff}
+.chal .pick button.on.no{background:#ff8fab;border-color:#e46a8b;color:#4a0f20}
+.cert{margin-top:12px;border-radius:22px;padding:18px;text-align:center;background:linear-gradient(135deg,#b8f0b0,#fff1a8,#ffc8d6);color:var(--ink);font:600 calc(23px*var(--fs)) Mitr;animation:pop .3s ease}
+.cert small{display:block;font:400 calc(14px*var(--fs)) "IBM Plex Sans Thai"}
+.score{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:8px}
+.score div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 6px;font:600 calc(14px*var(--fs)) "IBM Plex Sans Thai"}
+.score div.me{border-color:var(--gold);background:#fff8de}
+.score button{width:32px;height:32px;border-radius:50%;border:0;background:#f3eedf;color:var(--ink);font:600 16px "IBM Plex Sans Thai";cursor:pointer}
+.ans{margin-top:12px;border-radius:18px;background:#fff4cf;border:2px solid #f4d77d;color:var(--ink);padding:14px 16px;font-size:calc(15px*var(--fs))}
+.ans b.rule{display:block;font:600 calc(22px*var(--fs))/1.4 Mitr;color:var(--leafd);margin:4px 0}
+.note{font-size:calc(13px*var(--fs));color:var(--muted);margin:8px 0 0}
+.empty{color:var(--muted);font-size:calc(14px*var(--fs))}
+.modal{position:fixed;inset:0;z-index:40;background:#3a335088;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:580px;background:#fffdf6;color:var(--ink);border-radius:26px;border:2px solid var(--line);padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff4cf;border:2px dashed #e9c25a;border-radius:16px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e9f8e4;border-color:#8fd19c}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:var(--muted);cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#fffdf6;border:2px solid var(--line);border-radius:999px;box-shadow:0 3px 0 #e2d6b6}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}.builder{grid-template-columns:minmax(0,1fr)}.builder .prev{max-width:180px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- generated dark mode ---- */
+html.dark{color-scheme:dark;--panel:#211d0d;--line:#eadfc4;--ink:#ccc7dc;--leaf:#4cbf6a;--leafd:#2f8f4b;--pink:#ff8fab;--gold:#ffc94a;--muted:#7d7690;--sky:#122631}
+html.dark body{background:linear-gradient(#142934 0,#0f2027 260px,#202b10 520px,#262a10 100%);color:#ccc7dc}
+html.dark h1{color:#a4e1b6}
+html.dark h1 span{color:#ff6f91}
+html.dark .sub{color:#7d7690}
+html.dark h2{color:#ccc7dc}
+html.dark h2 small{color:#7d7690}
+html.dark .panel{background:#211d0d;border:2px solid #eadfc4}
+html.dark #setp summary b{color:#a4e1b6}
+html.dark .f label{color:#ccc7dc}
+html.dark input,html.dark select{border:2px solid #eadfc4;background:#141414;color:#ccc7dc}
+html.dark .btn{border:2px solid #eadfc4;background:#141414;color:#ccc7dc}
+html.dark .btn.go{background:#4cbf6a;border-color:#a4e1b6;color:#fff}
+html.dark .btn.gold{background:#665327;border-color:#e0a92a;color:#ffecc0}
+html.dark .btn.pink{background:#4a1c28;border-color:#e46a8b;color:#f3c5d2}
+html.dark .btn:focus-visible,html.dark input:focus,html.dark select:focus,html.dark summary:focus-visible{outline:3px solid #ff9f1c}
+html.dark .check{border:2px dashed #eadfc4}
+html.dark .check small{color:#7d7690}
+html.dark .planet small{color:#7d7690}
+html.dark .status span{background:#2f2812}
+html.dark .status span.won{background:#4cbf6a;color:#fff}
+html.dark .hint{background:#312a12;border:2px solid #f4d77d}
+html.dark .cr{background:#141414;border:2px solid #eadfc4}
+html.dark .cr.ok{background:#16280f;border-color:#9fdcaa}
+html.dark .cr.no{background:#240d12;border-color:#f5b3c4}
+html.dark .cr .tr{color:#7d7690}
+html.dark .cr .st.ok{background:#4cbf6a;color:#fff}
+html.dark .cr .st.no{background:#3c1720;color:#f1bdcc}
+html.dark .cr .g{color:#7d7690}
+html.dark .builder .prev{background:radial-gradient(circle at 50% 80%,#223514 0,#141414 70%);border:2px solid #eadfc4}
+html.dark .opt>span{color:#7d7690}
+html.dark .seg button{border:2px solid #eadfc4;background:#141414;color:#ccc7dc}
+html.dark .seg button.on{background:#4cbf6a;border-color:#a4e1b6;color:#fff}
+html.dark .res.ok{background:#183213;color:#bdeac9}
+html.dark .res.no{background:#2a1017;color:#efadc2}
+html.dark .res.info{background:#312a12}
+html.dark .res small{color:#7d7690}
+html.dark .chal .pick button{border:2px solid #eadfc4;background:#141414;color:#ccc7dc}
+html.dark .chal .pick button.on.ok{background:#4cbf6a;border-color:#a4e1b6;color:#fff}
+html.dark .chal .pick button.on.no{background:#4a1c28;border-color:#e46a8b;color:#f3c5d2}
+html.dark .cert{background:linear-gradient(135deg,#1f4319,#403a18,#34141c);color:#ccc7dc}
+html.dark .score div{background:#141414;border:2px solid #eadfc4}
+html.dark .score div.me{border-color:#ffc94a;background:#2b2510}
+html.dark .score button{border:0;background:#2f2812;color:#ccc7dc}
+html.dark .ans{background:#312a12;border:2px solid #f4d77d;color:#ccc7dc}
+html.dark .ans b.rule{color:#a4e1b6}
+html.dark .note{color:#7d7690}
+html.dark .empty{color:#7d7690}
+html.dark .modal{background:#3a335088}
+html.dark .mbox{background:#211d0d;color:#ccc7dc;border:2px solid #eadfc4}
+html.dark .mbox ol li{background:#141414;border:2px solid #eadfc4}
+html.dark .mbox ol li b.n{background:#4cbf6a;color:#fff}
+html.dark .box{background:#312a12;border:2px dashed #e9c25a}
+html.dark .box.alt{background:#172b10;border-color:#8fd19c}
+html.dark .mbox label{color:#7d7690}
+html.dark .fsz{background:#211d0d;border:2px solid #eadfc4}
+html.dark .fsz button{border:0;background:transparent;color:#ccc7dc}
+html.dark .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='dark',D='light',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🧬 วิวัฒนาการ<span>ลับ</span></h1>
+      <p class="sub">1–8 คน แต่ละเกาะมีกฎธรรมชาติลับที่ตัดสินว่าสัตว์ตัวไหนรอด 🌱 ดูหลักฐาน ตั้งสมมติฐาน เสกสัตว์ตัวกลมมาทดลอง แล้วพิสูจน์ทฤษฎีให้ได้ก่อนเพื่อน</p>
+    </div>
+    <button class="btn gold" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="parade" id="parade" aria-hidden="true"></div>
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น MOCHI9"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="diff">ความยากของกฎ</label><select id="diff"><option value="1">🌱 ง่าย · เงื่อนไขเดียว</option><option value="2" selected>🌿 กลาง · และ/หรือ</option><option value="3">🌳 ยาก · ตัวเลขสัมพันธ์</option><option value="0">🎲 ผสมทุกระดับ</option></select></div>
+      <div class="f"><label for="world">เกาะที่</label><div class="step"><button class="btn sm" id="wMinus" aria-label="เกาะก่อนหน้า">−</button><input id="world" inputmode="numeric" value="1"><button class="btn sm" id="wPlus" aria-label="เกาะถัดไป">+</button></div></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <div id="main"></div>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น วิวัฒนาการลับ</h2>
+    <h3>🎯 เป้าหมาย</h3>
+    <div class="box"><p>ทุกเกาะมี <b>กฎธรรมชาติลับ 1 ข้อ</b> เช่น “รอดถ้ามีหาง หรือ สีน้ำเงิน” ทุกเครื่องได้กฎเดียวกัน แต่ไม่มีใครเห็น ใคร <b>พิสูจน์ทฤษฎีผ่าน</b> ก่อนชนะเกาะนั้น</p></div>
+    <h3>🔬 สิ่งมีชีวิตมี 6 ลักษณะ</h3>
+    <div class="box alt"><p>ขนาด (เล็ก/กลาง/ใหญ่) · สี (แดง/เขียว/น้ำเงิน/เหลือง) · ลาย (เรียบ/ทาง/จุด) · ขา (1–6) · ตา (1–3) · หาง (มี/ไม่มี)</p></div>
+    <h3>🔁 แต่ละรุ่น (สูงสุด 10 รุ่น)</h3>
+    <ol>
+      <li><b class="n">1</b><span><b>🌍 บันทึกธรรมชาติ</b> ทุกเครื่องเห็นเหมือนกัน เริ่มด้วย 6 ตัว ทุกรุ่นมีเพิ่ม 2 ตัว (รอด 1 ตาย 1)</span></li>
+      <li><b class="n">2</b><span><b>🧪 แล็บลับ</b> สร้างสิ่งมีชีวิตเองแล้วปล่อยลงธรรมชาติได้ <b>รุ่นละ 2 ตัว</b> ผลเห็นแค่ในมือถือคุณ จะเล่าให้เพื่อนฟังตามจริง โกหก หรือเก็บไว้ก็ได้</span></li>
+      <li><b class="n">3</b><span><b>💡 คำใบ้</b> รุ่น 4 บอกว่ากฎเกี่ยวกับลักษณะไหน รุ่น 7 บอกรูปแบบของกฎ</span></li>
+      <li><b class="n">4</b><span>คิดว่ารู้กฎแล้ว กด <b>🎓 ท้าพิสูจน์</b> ทายสิ่งมีชีวิต 6 ตัวว่ารอดหรือตาย ถูกครบ 6 = ผ่าน! (มี 3 ครั้งต่อเกาะ ผิดจะบอกแค่ว่าผิดกี่ตัว)</span></li>
+      <li><b class="n">5</b><span>ทุกคนคุยกันเสร็จแล้วกด <b>🌍 รุ่นถัดไป</b> พร้อมกัน</span></li>
+    </ol>
+    <h3>🏆 คะแนนแนะนำ</h3>
+    <div class="box"><p>คนแรกที่พิสูจน์ผ่าน <b>+3</b> (ผ่านก่อนคำใบ้แรก +1 โบนัส) · คนถัดไปที่ผ่านในรุ่นเดียวกัน +1 · ถ้าครบ 10 รุ่นยังไม่มีใครผ่าน ธรรมชาติชนะ แล้วกดเฉลย</p></div>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box alt">
+      <p>บันทึกธรรมชาติ: ตัวสีแดงขา 4 รอด ตัวสีแดงขา 3 ตาย ตัวสีเขียวขา 6 รอด</p>
+      <p>สมมติฐาน: “ขาเลขคู่ถึงรอด?” → ในแล็บลองสร้างตัวขา 2 สีเหลือง ผล <b>รอด 🌱</b> ลองขา 5 ผล <b>ตาย 👻</b> มั่นใจขึ้น จึงกดท้าพิสูจน์</p>
+    </div>
+    <p style="font-size:14px;color:#4d4a62">กฎสุ่มจากรหัสแก๊ง เล่นได้ไม่จำกัดเกาะ ระบบจำว่าเล่นกฎไหนไปแล้ว และจะไม่วนกลับมาซ้ำจนกว่าจะเล่นครบทุกกฎในระดับนั้น อยากได้กฎชุดใหม่หมด เปลี่ยนรหัสแก๊ง</p>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว ออกสำรวจเกาะแรก ⛵</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+// ---------- creatures ----------
+const SZ=['เล็ก','กลาง','ใหญ่'],CL=['แดง','เขียว','น้ำเงิน','เหลือง'],CLH=['#ff8f8f','#86dc8f','#86c2ff','#ffdb6b'],CLD=['#d95c5c','#3fa653','#3f87d6','#d6a51f'],PT=['เรียบ','ลายทาง','ลายจุด'];
+const TRAITN={s:'ขนาด',c:'สี',p:'ลาย',l:'จำนวนขา',e:'จำนวนตา',t:'หาง'};
+const ALL=[];for(let s=0;s<3;s++)for(let c=0;c<4;c++)for(let p=0;p<3;p++)for(let l=1;l<=6;l++)for(let e=1;e<=3;e++)for(let t=0;t<2;t++)ALL.push({s,c,p,l,e,t});
+const ckey=k=>`${k.s}${k.c}${k.p}${k.l}${k.e}${k.t}`;
+const ctext=k=>`ตัว${SZ[k.s]} · สี${CL[k.c]} · ${PT[k.p]} · ขา ${k.l} · ตา ${k.e} · ${k.t?'มีหาง':'ไม่มีหาง'}`;
+let CID=0;
+function svgCr(k){
+  const id='cp'+(CID++),cx=56,cy=42,rx=[17,23,29][k.s],ry=rx*.78,col=CLH[k.c],dk=CLD[k.c];
+  let s=`<svg viewBox="0 0 112 86" aria-hidden="true"><defs><clipPath id="${id}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>`;
+  s+=`<ellipse cx="${cx}" cy="${cy+ry+13}" rx="${rx*.9}" ry="3.5" fill="#0000001a"/>`;
+  if(k.t)s+=`<path d="M${cx-rx+4} ${cy+4} C ${cx-rx-12} ${cy+6} ${cx-rx-16} ${cy-10} ${cx-rx-7} ${cy-14} C ${cx-rx-1} ${cy-17} ${cx-rx+1} ${cy-9} ${cx-rx-5} ${cy-8}" stroke="${dk}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  for(let i=0;i<k.l;i++){const x=k.l===1?cx:cx-rx*.62+i*(rx*1.24/(k.l-1));s+=`<line x1="${x}" y1="${cy+ry*.55}" x2="${x}" y2="${cy+ry+9}" stroke="${dk}" stroke-width="5" stroke-linecap="round"/><ellipse cx="${x+1}" cy="${cy+ry+10.5}" rx="4.2" ry="2.6" fill="${dk}"/>`}
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" stroke="${dk}" stroke-width="1.5"/>`;
+  if(k.p===1)for(let x=cx-rx+2;x<cx+rx;x+=8)s+=`<rect x="${x}" y="${cy-ry}" width="3.4" height="${ry*2}" rx="1.7" fill="${dk}" opacity=".55" clip-path="url(#${id})"/>`;
+  if(k.p===2)for(let y=cy-ry+5;y<cy+ry;y+=8)for(let x=cx-rx+((y/8|0)%2?6:2);x<cx+rx;x+=9)s+=`<circle cx="${x}" cy="${y}" r="2.5" fill="${dk}" opacity=".55" clip-path="url(#${id})"/>`;
+  s+=`<ellipse cx="${cx-rx*.35}" cy="${cy-ry*.5}" rx="${rx*.28}" ry="${ry*.18}" fill="#fff" opacity=".5"/>`;
+  const ex=cx+rx*.22,ey=cy-ry*.28;
+  for(let i=0;i<k.e;i++){const x=ex+(i-(k.e-1)/2)*9.5;s+=`<circle cx="${x}" cy="${ey}" r="4.8" fill="#fff" stroke="#3a3350" stroke-width="1"/><circle cx="${x+.8}" cy="${ey+.6}" r="2.6" fill="#3a3350"/><circle cx="${x+1.8}" cy="${ey-.6}" r="1" fill="#fff"/>`}
+  const w=Math.max(9,(k.e-1)*9.5+8);
+  s+=`<ellipse cx="${ex-w/2-2}" cy="${ey+8}" rx="3.6" ry="2.2" fill="#ff7a9c" opacity=".55"/><ellipse cx="${ex+w/2+2}" cy="${ey+8}" rx="3.6" ry="2.2" fill="#ff7a9c" opacity=".55"/>`;
+  s+=`<path d="M${ex-3.5} ${ey+8} Q ${ex} ${ey+11.5} ${ex+3.5} ${ey+8}" stroke="#3a3350" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  return s+'</svg>';
+}
+function card(k,ok,tag){return `<div class="cr ${ok==null?'':ok?'ok':'no'}">${tag?`<span class="g">${tag}</span>`:''}${svgCr(k)}<div class="tr">${ctext(k)}</div>${ok==null?'':`<span class="st ${ok?'ok':'no'}">${ok?'🌱 รอด':'👻 สูญพันธุ์'}</span>`}</div>`}
+// ---------- rules ----------
+const isPrime=n=>n===2||n===3||n===5;
+const ATOMS=[
+ ...SZ.map((n,v)=>({tr:'s',f:k=>k.s===v,t:`ตัว${n}`,nt:`ไม่ใช่ตัว${n}`})),
+ ...CL.map((n,v)=>({tr:'c',f:k=>k.c===v,t:`สี${n}`,nt:`ไม่ใช่สี${n}`})),
+ {tr:'p',f:k=>k.p===0,t:'ผิวเรียบ',nt:'ผิวมีลาย (ทางหรือจุด)'},{tr:'p',f:k=>k.p===1,t:'มีลายทาง',nt:'ไม่มีลายทาง'},{tr:'p',f:k=>k.p===2,t:'มีลายจุด',nt:'ไม่มีลายจุด'},
+ {tr:'t',f:k=>k.t===1,t:'มีหาง',nt:'ไม่มีหาง'},
+ {tr:'l',f:k=>k.l%2===0,t:'จำนวนขาเป็นเลขคู่',nt:'จำนวนขาเป็นเลขคี่'},{tr:'l',f:k=>k.l>=4,t:'มีขาตั้งแต่ 4 ขา',nt:'มีขาไม่ถึง 4 ขา'},{tr:'l',f:k=>k.l<=2,t:'มีขาไม่เกิน 2 ขา',nt:'มีขามากกว่า 2 ขา'},{tr:'l',f:k=>isPrime(k.l),t:'จำนวนขาเป็นจำนวนเฉพาะ (2, 3, 5)',nt:'จำนวนขาไม่ใช่จำนวนเฉพาะ'},
+ {tr:'e',f:k=>k.e===1,t:'มีตาเดียว',nt:'มีมากกว่า 1 ตา'},{tr:'e',f:k=>k.e===2,t:'มี 2 ตา',nt:'ไม่ได้มี 2 ตา'},{tr:'e',f:k=>k.e===3,t:'มี 3 ตา',nt:'มีไม่ถึง 3 ตา'}
+];
+const LITS=ATOMS.flatMap(a=>[{tr:[a.tr],f:a.f,t:a.t},{tr:[a.tr],f:k=>!a.f(k),t:a.nt}]);
+const RELS=[
+ {tr:['l','e'],f:k=>k.l>k.e,t:'จำนวนขามากกว่าจำนวนตา'},
+ {tr:['l','e'],f:k=>(k.l+k.e)%2===0,t:'จำนวนขา + จำนวนตา เป็นเลขคู่'},
+ {tr:['l','e'],f:k=>k.l+k.e>=7,t:'จำนวนขา + จำนวนตา ตั้งแต่ 7 ขึ้นไป'},
+ {tr:['l','e'],f:k=>k.l%k.e===0,t:'จำนวนขาหารด้วยจำนวนตาลงตัว'},
+ {tr:['l','e'],f:k=>k.l===k.e*2||k.l===k.e,t:'จำนวนขาเท่ากับจำนวนตา หรือเป็น 2 เท่าของจำนวนตา'},
+ {tr:['s','e'],f:k=>k.e===k.s+1,t:'จำนวนตาตรงกับขนาด (เล็ก=1 กลาง=2 ใหญ่=3)'},
+ {tr:['s','e'],f:k=>k.e>k.s+1,t:'จำนวนตามากกว่าเลขขนาด (เล็ก=1 กลาง=2 ใหญ่=3)'},
+ {tr:['s','l'],f:k=>k.l>(k.s+1)*2,t:'จำนวนขามากกว่า 2 เท่าของเลขขนาด (เล็ก=1 กลาง=2 ใหญ่=3)'},
+ {tr:['s','l'],f:k=>k.l<=k.s*2+2,t:'ยิ่งตัวใหญ่ยิ่งต้องขาเยอะ: ขาไม่เกิน 2/4/6 ตามขนาด เล็ก/กลาง/ใหญ่'},
+];
+const sig=f=>ALL.map(k=>f(k)?1:0).join('');
+const rate=f=>ALL.filter(f).length/ALL.length;
+let POOLS=null;
+function buildPools(){
+  const seen=new Set(),P={1:[],2:[],3:[]};
+  const add=(lv,r,lo,hi)=>{const q=rate(r.f);if(q<lo||q>hi)return;const s=sig(r.f);if(seen.has(s))return;seen.add(s);P[lv].push(r)};
+  for(const l of LITS)add(1,{...l,kind:'เงื่อนไขเดียว'},.24,.76);
+  for(let i=0;i<LITS.length;i++)for(let j=i+1;j<LITS.length;j++){const a=LITS[i],b=LITS[j];if(a.tr[0]===b.tr[0])continue;
+    add(2,{tr:[...a.tr,...b.tr],f:k=>a.f(k)&&b.f(k),t:`${a.t} และ ${b.t}`,kind:'สองเงื่อนไขเชื่อมด้วย “และ”'},.3,.7);
+    add(2,{tr:[...a.tr,...b.tr],f:k=>a.f(k)||b.f(k),t:`${a.t} หรือ ${b.t}`,kind:'สองเงื่อนไขเชื่อมด้วย “หรือ”'},.3,.7)}
+  for(const r of RELS)add(3,{...r,kind:'ความสัมพันธ์เชิงตัวเลข'},.25,.75);
+  const POS=LITS.filter((_,i)=>i%2===0);
+  for(const r of RELS)for(const l of LITS){if(r.tr.includes(l.tr[0]))continue;
+    add(3,{tr:[...r.tr,...l.tr],f:k=>r.f(k)&&l.f(k),t:`${r.t} และ ${l.t}`,kind:'ความสัมพันธ์เชิงตัวเลข + “และ”'},.3,.7);
+    add(3,{tr:[...r.tr,...l.tr],f:k=>r.f(k)||l.f(k),t:`${r.t} หรือ ${l.t}`,kind:'ความสัมพันธ์เชิงตัวเลข + “หรือ”'},.3,.7)}
+  for(let i=0;i<POS.length;i++)for(let j=i+1;j<POS.length;j++){const a=POS[i],b=POS[j];if(a.tr[0]===b.tr[0])continue;
+    add(3,{tr:[...a.tr,...b.tr],f:k=>a.f(k)!==b.f(k),t:`${a.t} หรือ ${b.t} อย่างใดอย่างหนึ่งเท่านั้น (ห้ามเป็นทั้งคู่)`,kind:'“อย่างใดอย่างหนึ่งเท่านั้น”'},.3,.7)}
+  const T3=[[16,10,3],[13,9,2],[15,12,5],[17,11,6],[0,10,8],[14,7,4]].map(t=>t.map(i=>ATOMS[i]));
+  for(const [a,b,c] of T3)add(3,{tr:[a.tr,b.tr,c.tr],f:k=>(a.f(k)+b.f(k)+c.f(k))>=2,t:`ตรงอย่างน้อย 2 ใน 3 ข้อนี้: ${a.t} / ${b.t} / ${c.t}`,kind:'“อย่างน้อย 2 ใน 3”'},.3,.7);
+  return P;
+}
+const PLAN=['','เกาะทานตะวัน','หุบเขาสตรอว์เบอร์รี','ป่าเห็ดยักษ์','ทะเลสาบดอกบัว','ทุ่งหิมะขนนุ่ม','โอเอซิสกระบองเพชร','ปะการังสีรุ้ง','ป่าไผ่กระซิบ','ภูเขาเมฆฝ้าย','สวนแอปเปิลป่า'];
+const PEMO=['🏝️','🌻','🍓','🍄','🪷','❄️','🌵','🐠','🎋','☁️','🍎'];
+const EVENTS=['ฝนตกพรำทั้งสัปดาห์','ดอกไม้บานทั้งเกาะ','ลมหนาวพัดมาจากทางเหนือ','ผลไม้สุกเต็มต้น','น้ำท่วมทุ่งหญ้าเล็กน้อย','แดดจ้าทุกวัน','นกอพยพแวะมาพัก','ดวงจันทร์เต็มดวงทุกคืน'];
+// ---------- settings/state ----------
+const S={code:'',players:4,seat:1,diff:2,world:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('evo-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('evo-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|d${S.diff}|w${S.world}`;
+const skey=()=>'evo-w|'+base()+'|s'+S.seat;
+const scKey=()=>'evo-score|'+norm(S.code);
+const MAXG=10;
+function ruleNow(){
+  const pool=S.diff?POOLS[S.diff]:[...POOLS[1],...POOLS[2],...POOLS[3]];
+  const n=S.world-1,cyc=Math.floor(n/pool.length);
+  const order=shuffle(pool.map((_,i)=>i),rng(`${norm(S.code)}|d${S.diff}|order${cyc?'|c'+cyc:''}`));
+  return {...pool[order[n%pool.length]],poolSize:pool.length,cyc};
+}
+function sample(r,R,want,count,avoid){ // want: array of booleans to fill
+  const out=[],used=new Set(avoid||[]);let guard=0;
+  for(const w of want){while(guard++<5000){const k=ALL[Math.floor(r()*ALL.length)],id=ckey(k);if(used.has(id))continue;if(R.f(k)!==w)continue;used.add(id);out.push(k);break}}
+  return out;
+}
+function nature(R){ // public record for gens 0..MAXG, same on all phones
+  const r=rng(base()+'|nature'),list=[];
+  const g0=sample(r,R,shuffle([true,true,true,false,false,false],r));g0.forEach(k=>list.push({k,g:0}));
+  for(let g=1;g<=MAXG;g++){sample(r,R,shuffle([true,false],r),2,list.map(x=>ckey(x.k))).forEach(k=>list.push({k,g}))}
+  return list;
+}
+function challenge(R,att){
+  const r=rng(base()+'|chal|s'+S.seat+'|a'+att),nT=2+Math.floor(r()*3);
+  return sample(r,R,shuffle([...Array(6)].map((_,i)=>i<nT),r));
+}
+function fresh(){return {gen:0,lab:[],tries:[],passed:null,picks:{},chal:false,last:null}}
+let W=fresh(),R=null,NAT=null,cur={s:1,c:0,p:0,l:4,e:2,t:1},armed='',revealed=false,score={};
+function load(){W=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s)W=Object.assign(fresh(),s)}catch(e){}try{score=JSON.parse(localStorage.getItem(scKey())||'{}')}catch(e){score={}}if(ready()){R=ruleNow();NAT=nature(R)}revealed=false}
+function store(){try{localStorage.setItem(skey(),JSON.stringify(W))}catch(e){}}
+function fillSel(){$('#players').innerHTML=Array.from({length:8},(_,i)=>i+1).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+const labLeft=()=>2-W.lab.filter(x=>x.g===W.gen).length;
+const knownOf=k=>{const id=ckey(k);const n=NAT.find(x=>x.g<=W.gen&&ckey(x.k)===id);if(n)return {ok:R.f(n.k),src:'บันทึกธรรมชาติ'};const l=W.lab.find(x=>ckey(x.k)===id);if(l)return {ok:l.ok,src:'แล็บของคุณ'};return null};
+const seg=(key,vals)=>`<div class="seg">${vals.map((v,i)=>`<button data-k="${key}" data-v="${v[0]}" class="${cur[key]===v[0]?'on':''}" aria-label="${TRAITN[key]} ${esc(v[1])}">${v[1]}</button>`).join('')}</div>`;
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#diff').value=S.diff;$('#world').value=S.world;
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#main').innerHTML='<section class="panel"><p class="empty">ใส่รหัสแก๊งก่อน (อย่างน้อย 3 ตัวอักษร)</p></section>';return}
+  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกาะที่ ${S.world} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  CID=0;
+  const pr=rng(base()+'|planet'),pi=1+Math.floor(pr()*(PLAN.length-1)),ev=EVENTS[Math.floor(pr()*EVENTS.length)];
+  const pub=NAT.filter(x=>x.g<=W.gen);
+  const hints=[];if(W.gen>=4)hints.push(`💡 คำใบ้ 1: กฎนี้เกี่ยวกับ <b>${[...new Set(R.tr)].map(t=>TRAITN[t]).join(' + ')}</b>`);if(W.gen>=7)hints.push(`💡 คำใบ้ 2: รูปแบบของกฎคือ <b>${R.kind}</b>`);
+  const kn=knownOf(cur),left=labLeft();
+  const tries=W.tries.length,ch=W.chal&&!W.passed&&tries<3?challenge(R,tries):null;
+  $('#main').innerHTML=`
+  <section class="panel"><div class="planet"><span class="pe">${PEMO[pi]}</span><div><b>${PLAN[pi]} #${S.world}</b><small>ข่าวธรรมชาติ: ${ev}</small></div></div>
+    <div class="status"><span>🧬 รุ่น ${W.gen}/${MAXG}</span><span>🧪 แล็บเหลือ ${left}/2</span><span>🎓 พิสูจน์เหลือ ${3-tries}/3</span>${W.passed!=null?'<span class="won">🎉 พิสูจน์ผ่านแล้ว</span>':''}</div>
+    ${hints.map(h=>`<div class="hint">${h}</div>`).join('')}
+    <div class="row" style="margin-top:12px"><button class="btn gold" id="nextGen" ${W.gen>=MAXG?'disabled':''}>${armed==='g'?'ทุกคนพร้อมแล้วใช่ไหม? แตะอีกครั้ง':W.gen>=MAXG?'ครบ 10 รุ่นแล้ว':'🌍 รุ่นถัดไป'}</button></div></section>
+  <section class="panel"><h2>🌍 บันทึกธรรมชาติ <small>(ทุกเครื่องเห็นเหมือนกัน · ${pub.length} ตัว)</small></h2><div class="cards">${pub.slice().reverse().map(x=>card(x.k,R.f(x.k),'รุ่น '+x.g)).join('')}</div></section>
+  <section class="panel"><h2>🧪 แล็บสร้างสิ่งมีชีวิต <small>(ผลเห็นเฉพาะคุณ)</small></h2>
+    <div class="builder"><div class="prev">${svgCr(cur)}</div><div class="opts">
+      <div class="opt"><span>ขนาด</span>${seg('s',SZ.map((n,i)=>[i,n]))}</div>
+      <div class="opt"><span>สี</span>${seg('c',CL.map((n,i)=>[i,['🔴','🟢','🔵','🟡'][i]+n]))}</div>
+      <div class="opt"><span>ลาย</span>${seg('p',PT.map((n,i)=>[i,n]))}</div>
+      <div class="opt"><span>ขา</span>${seg('l',[1,2,3,4,5,6].map(n=>[n,n]))}</div>
+      <div class="opt"><span>ตา</span>${seg('e',[1,2,3].map(n=>[n,n]))}</div>
+      <div class="opt"><span>หาง</span>${seg('t',[[1,'มี'],[0,'ไม่มี']])}</div>
+    </div></div>
+    <p class="note">${ctext(cur)}${kn?` · <b style="color:var(--gold)">รู้ผลแล้วจาก${kn.src}: ${kn.ok?'รอด':'สูญพันธุ์'}</b>`:''}</p>
+    <div class="row" style="margin-top:10px"><button class="btn go" id="test">🧪 ปล่อยลงธรรมชาติ (${left}/2)</button><button class="btn sm" id="rand">🎲 สุ่มตัว</button></div>
+    ${W.last?`<div class="res ${W.last.info?'info':W.last.ok?'ok':'no'}">${W.last.info?esc(W.last.info):W.last.ok?'🌱 รอด! ปรับตัวเข้ากับเกาะนี้ได้':'👻 สูญพันธุ์! ไปเป็นดาวบนฟ้าแล้ว'}<small>${ctext(W.last.k)}</small></div>`:''}
+  </section>
+  <section class="panel"><h2>🔒 สมุดแล็บลับของคุณ <small>(${W.lab.length} ตัว)</small></h2>${W.lab.length?`<div class="cards">${W.lab.slice().reverse().map(x=>card(x.k,x.ok,'รุ่น '+x.g)).join('')}</div>`:'<p class="empty">ยังไม่ได้ทดลอง ลองสร้างตัวที่ช่วยแยกสมมติฐานได้ดีที่สุด</p>'}</section>
+  <section class="panel"><h2>🎓 ท้าพิสูจน์ทฤษฎี</h2>
+    ${W.passed!=null?`<div class="cert">🎓 ที่นั่ง ${S.seat} พิสูจน์ทฤษฎีสำเร็จ!<small>ผ่านในรุ่นที่ ${W.passed} หลังลอง ${tries} ครั้ง · หันจอให้ทุกคนดู แล้วจดคะแนน</small></div>`
+    :tries>=3?'<p class="empty">ใช้สิทธิ์พิสูจน์ครบ 3 ครั้งแล้วในเกาะนี้ ช่วยเพื่อนหรือแกล้งเพื่อนต่อได้</p>'
+    :ch?`<p class="note" style="margin-top:0">ครั้งที่ ${tries+1}/3 · ทายให้ครบทั้ง 6 ตัว ต้องถูกทุกตัวถึงจะผ่าน</p><div class="cards chal" style="margin-top:8px">${ch.map((k,i)=>`<div class="cr">${svgCr(k)}<div class="tr">${ctext(k)}</div><div class="pick"><button data-pk="${i}" data-pv="1" class="ok ${W.picks[i]===1?'on':''}">🌱 รอด</button><button data-pk="${i}" data-pv="0" class="no ${W.picks[i]===0?'on':''}">👻 ตาย</button></div></div>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn go" id="submit" ${Object.keys(W.picks).length<6?'disabled':''}>📨 ส่งคำตอบ</button><button class="btn sm" id="chalCancel">ยกเลิก (ไม่เสียสิทธิ์)</button></div>`
+    :`<p class="note" style="margin-top:0">มั่นใจว่ารู้กฎแล้ว? กดแล้วจะได้สิ่งมีชีวิต 6 ตัวให้ทายว่ารอดหรือตาย</p><button class="btn pink" id="chal">🎓 ท้าพิสูจน์ (เหลือ ${3-tries} ครั้ง)</button>`}
+    ${W.tries.length&&W.passed==null?`<p class="note">ผลที่ผ่านมา: ${W.tries.map((t,i)=>`ครั้ง ${i+1} ผิด ${t} ตัว`).join(' · ')}</p>`:''}
+  </section>
+  <section class="panel"><h2>🏆 คะแนนสะสม <small>(ให้ที่นั่ง 1 เป็นคนจด)</small></h2><div class="score">${Array.from({length:S.players},(_,i)=>i+1).map(p=>`<div class="${p===S.seat?'me':''}"><button data-s="${p}" data-d="-1" aria-label="ลดคะแนนที่นั่ง ${p}">−</button><span>ที่นั่ง ${p}: ${score[p]||0}</span><button data-s="${p}" data-d="1" aria-label="เพิ่มคะแนนที่นั่ง ${p}">+</button></div>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="reveal">${revealed?'🙈 ซ่อนเฉลย':armed==='r'?'จบเกาะนี้แล้วใช่ไหม? แตะอีกครั้ง':'👀 เฉลยกฎของเกาะนี้'}</button><button class="btn gold" id="nextW">⛵ เกาะถัดไป</button></div>
+    ${revealed?`<div class="ans">กฎธรรมชาติของเกาะนี้: สิ่งมีชีวิตจะรอด ถ้า<b class="rule">${esc(R.t)}</b>รูปแบบ: ${R.kind} · รอดประมาณ ${Math.round(rate(R.f)*100)}% ของสิ่งมีชีวิตทั้งหมด</div>`:''}
+    <p class="note">ระดับนี้มีกฎทั้งหมด ${R.poolSize} แบบ${R.cyc?` · รอบสุ่มที่ ${R.cyc+1} (สลับลำดับใหม่แล้ว)`:''}</p>
+  </section>`;
+}
+$('#main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!ready())return;
+  if(b.dataset.k){cur[b.dataset.k]=+b.dataset.v;render();return}
+  if(b.id==='rand'){const r=Math.random;cur={s:r()*3|0,c:r()*4|0,p:r()*3|0,l:1+(r()*6|0),e:1+(r()*3|0),t:r()*2|0};render();return}
+  if(b.id==='test'){const kn=knownOf(cur);
+    if(kn)W.last={k:{...cur},info:`รู้ผลอยู่แล้วจาก${kn.src}: ${kn.ok?'🌱 รอด':'👻 สูญพันธุ์'} (ไม่เสียสิทธิ์)`};
+    else if(labLeft()<1)W.last={k:{...cur},info:'ใช้แล็บครบ 2 ครั้งในรุ่นนี้แล้ว รอรุ่นถัดไป'};
+    else{const ok=R.f(cur);W.lab.push({k:{...cur},ok,g:W.gen});W.last={k:{...cur},ok}}
+    store();render();return}
+  if(b.id==='nextGen'){if(armed!=='g'){armed='g';render();setTimeout(()=>{if(armed==='g'){armed='';render()}},3500);return}armed='';if(W.gen<MAXG){W.gen++;W.last=null;store()}render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(b.id==='chal'){W.chal=true;W.picks={};store();render();return}
+  if(b.id==='chalCancel'){W.chal=false;W.picks={};store();render();return}
+  if(b.dataset.pk!=null){W.picks[b.dataset.pk]=+b.dataset.pv;store();render();return}
+  if(b.id==='submit'){const ch=challenge(R,W.tries.length);const wrong=ch.filter((k,i)=>(R.f(k)?1:0)!==W.picks[i]).length;W.tries.push(wrong);W.chal=false;W.picks={};if(wrong===0)W.passed=W.gen;store();render();return}
+  if(b.dataset.s){const p=b.dataset.s;score[p]=Math.max(0,(score[p]||0)+ +b.dataset.d);try{localStorage.setItem(scKey(),JSON.stringify(score))}catch(e){}render();return}
+  if(b.id==='reveal'){if(revealed){revealed=false;render();return}if(armed!=='r'){armed='r';render();setTimeout(()=>{if(armed==='r'){armed='';render()}},3500);return}armed='';revealed=true;render();return}
+  if(b.id==='nextW'){set('world',S.world+1);window.scrollTo({top:0,behavior:'smooth'})}
+});
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();armed='';load();render()};
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>set('seat',+e.target.value);
+$('#diff').onchange=e=>set('diff',+e.target.value);
+$('#world').onchange=e=>set('world',Math.max(1,parseInt(e.target.value)||1));
+$('#wMinus').onclick=()=>set('world',Math.max(1,S.world-1));
+$('#wPlus').onclick=()=>set('world',S.world+1);
+$('#newCode').onclick=()=>{const w=['BUNNY','DUCKY','KOALA','PANDA','FROGGY','MOCHI','HONEY','CLOVER'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('evo-skip','1'):localStorage.removeItem('evo-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('evo-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('evo-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('evo-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+POOLS=buildPools();
+{const R0=Math.random;$('#parade').innerHTML=[0,1,2,3,4].map(()=>svgCr({s:R0()*3|0,c:R0()*4|0,p:R0()*3|0,l:1+(R0()*6|0),e:1+(R0()*3|0),t:R0()*2|0})).join('')}
+fillSel();setFs(fs);load();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('evo-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

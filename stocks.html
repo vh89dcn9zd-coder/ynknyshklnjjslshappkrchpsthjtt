@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หุ้นข่าวลือ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ตลาดหุ้นจำลองสุดวุ่น ข่าววงในปลิวว่อน มีคนปั่นข่าวปนอยู่
+IDEA: จอเทรดหุ้นกับกระดาษข่าววงในที่แอบส่งให้กันใต้โต๊ะ
+PICTURE: แผงหุ้น 4 ตัว ราคาตัวใหญ่ ปุ่มซื้อขาย และซองข่าวลับ
+COLOUR and TYPE: กรมท่าเข้มแบบจอเทรด เขียวขึ้น แดงลง เหลืองข่าวด่วน / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า (ย่อได้) → พอร์ต → ข่าวพาดหัว → ซองข่าวลับ → แผงซื้อขาย → เฉลยรอบ
+*/
+:root{--fs:1;color-scheme:dark;--bg:#0c1626;--panel:#13213a;--line:#24375a;--cream:#eef3fb;--ink:#121826;--up:#2fd18a;--down:#ff5d6c;--gold:#ffcf4a;--muted:#a3b3cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#1c3a66 0,var(--bg) 62%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--up)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#e3eaf7}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#09111e;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#1d3054;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.env:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #34507e;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.port div{background:#09111e;border:1px solid var(--line);border-radius:12px;padding:8px}
+.port b{display:block;font:600 calc(clamp(20px,5vw,28px)*var(--fs)) Mitr;color:var(--gold)}
+.port small{color:var(--muted);font-size:calc(12px*var(--fs))}
+.head{background:var(--gold);color:var(--ink);border-radius:14px;padding:10px 14px;font:600 calc(16px*var(--fs)) Mitr;margin-bottom:14px}
+.head small{display:block;font:400 calc(12px*var(--fs)) "IBM Plex Sans Thai"}
+.env{border-radius:18px;background:repeating-linear-gradient(135deg,#e6edf8 0 18px,#f2f6fc 18px 36px);color:var(--ink);min-height:150px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer;user-select:none}
+.env.open{background:#f4f7fc}
+.env .stamp{font:600 calc(17px*var(--fs)) Mitr;color:#c42b3d;border:3px solid #c42b3d;border-radius:8px;padding:3px 12px;transform:rotate(-5deg);display:inline-block;margin-bottom:8px}
+.env .big{font:600 calc(clamp(20px,5vw,26px)*var(--fs))/1.3 Mitr;margin:4px 0}
+.env .tag{display:inline-block;font:600 calc(13px*var(--fs)) Mitr;border-radius:999px;padding:2px 12px;margin-top:6px}
+.env .tip{font-size:calc(14px*var(--fs));color:#4a5468;max-width:42ch;margin:8px auto 0}
+.env .hint{font-size:calc(13px*var(--fs));color:#7a8498;margin-top:8px}
+.env table{margin:8px auto 0;border-collapse:collapse;font:600 calc(15px*var(--fs)) Mitr}
+.env td{padding:3px 10px;border-bottom:1px solid #d6deeb}
+.mk{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#09111e;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.st .em{font-size:calc(32px*var(--fs))}
+.st .nm{font:600 calc(16px*var(--fs)) Mitr;line-height:1.2}
+.st .nm small{display:block;font:400 calc(12px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.st .pr{font:600 calc(22px*var(--fs)) Mitr;color:var(--gold);white-space:nowrap}
+.st .pr em{font-style:normal;font-size:.65em;margin-left:4px}
+.st .pr em.u{color:var(--up)}.st .pr em.d{color:var(--down)}
+.st .tr{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st .tr span{font:600 calc(14px*var(--fs)) Mitr;color:var(--muted)}
+.st .tr .row{flex-wrap:nowrap}
+.res{margin-top:12px;border-radius:14px;background:#09111e;border:1px solid var(--line);padding:14px 16px}
+.res table{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fs))}
+.res td,.res th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.res td.n{text-align:right;white-space:nowrap}
+.u{color:var(--up)}.d{color:var(--down)}
+.pl{font:600 calc(22px*var(--fs)) Mitr;margin:10px 0 0;text-align:center}
+.log{margin-top:10px;font-size:calc(13px*var(--fs));color:var(--muted)}
+.end{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font:600 calc(19px*var(--fs)) Mitr;background:#3d3410}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:560px;background:#f4f7fc;color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #d9e1ee;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#1d3a6e;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff7dc;border:1.5px dashed #c9962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e5f6ee;border-color:#2b8a66}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5262;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#070d17;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:linear-gradient(rgba(78,168,255,.07) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(78,168,255,.07) 1px,transparent 1px) 0 0/32px 100%,radial-gradient(760px 440px at 50% -8%,#1c3a66 0,#0c1626 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#2fd18a;color:#06281b;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(47,209,138,.45)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+.th-top{position:relative;z-index:1;overflow:hidden;white-space:nowrap;background:#081120;color:#eef3fb;font:600 calc(13px*var(--fs)) Mitr;padding:6px 0;border-bottom:2px solid rgba(0,0,0,.4)}.th-run{display:inline-block;animation:th-mq 40s linear infinite}@keyframes th-mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#2fd18a33,#1c3a66);border:2px solid #2fd18a88;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#e7edf7;--panel:#dfe7f5;--line:#d4ddee;--cream:#0d1f3d;--ink:#121826;--up:#2fd18a;--down:#ff5d6c;--gold:#ffcf4a;--muted:#314261}
+html.light body{background:radial-gradient(760px 440px at 50% -8%,#cfddf1 0,#e7edf7 62%);color:#0d1f3d}
+html.light h1 span{color:#20a269}
+html.light .sub{color:#314261}
+html.light .panel{background:#dfe7f5;border:1px solid #d4ddee}
+html.light #setp summary b{color:#aa7d00}
+html.light .f label{color:#112242}
+html.light input,html.light select{border:1.5px solid #d4ddee;background:#eaeff9;color:#0d1f3d}
+html.light .btn{border:1.5px solid #d4ddee;background:#d6dff1;color:#0d1f3d}
+html.light .btn.go{background:#ffcf4a;border-color:#ffcf4a;color:#121826}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .env:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #c6d3e8}
+html.light .check small{color:#314261}
+html.light .port div{background:#eaeff9;border:1px solid #d4ddee}
+html.light .port b{color:#aa7d00}
+html.light .port small{color:#314261}
+html.light .head{background:#ffcf4a;color:#121826}
+html.light .env{background:repeating-linear-gradient(135deg,#e6edf8 0 18px,#f2f6fc 18px 36px);color:#121826}
+html.light .env.open{background:#f4f7fc}
+html.light .env .stamp{color:#c42b3d;border:3px solid #c42b3d}
+html.light .env .tip{color:#4a5468}
+html.light .env .hint{color:#545d6e}
+html.light .env td{border-bottom:1px solid #d6deeb}
+html.light .st{background:#eaeff9;border:1px solid #d4ddee}
+html.light .st .nm small{color:#314261}
+html.light .st .pr{color:#aa7d00}
+html.light .st .pr em.u{color:#20a269}
+html.light .st .pr em.d{color:#9e000f}
+html.light .st .tr span{color:#314261}
+html.light .res{background:#eaeff9;border:1px solid #d4ddee}
+html.light .res td,html.light .res th{border-bottom:1px solid #d4ddee}
+html.light .u{color:#20a269}
+html.light .d{color:#9e000f}
+html.light .log{color:#314261}
+html.light .end{background:#f6f1de}
+html.light .modal{background:#000b}
+html.light .mbox{background:#f4f7fc;color:#121826}
+html.light .mbox ol li{background:#fff;border:1.5px solid #d9e1ee}
+html.light .mbox ol li b.n{background:#ccd9f0;color:#1f1f1f}
+html.light .box{background:#fff7dc;border:1.5px dashed #c9962c}
+html.light .box.alt{background:#e5f6ee;border-color:#c1ecdb}
+html.light .mbox label{color:#4d5262}
+html.light .fsz{background:#ecf1f9;border:1px solid #d4ddee}
+html.light .fsz button{border:0;background:transparent;color:#0d1f3d}
+html.light body{background:linear-gradient(rgba(78,168,255,.07) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(78,168,255,.07) 1px,transparent 1px) 0 0/32px 100%,radial-gradient(760px 440px at 50% -8%,#cfddf1 0,#e7edf7 62%) !important}
+html.light .th-rib{background:#2fd18a;color:#06281b}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-top{background:#e9eff9;color:#0d1f3d;border-bottom:2px solid rgba(0,0,0,.4)}
+html.light .th-hero{background:linear-gradient(135deg,#2fd18a33,#cfddf1);border:2px solid #2fd18a88}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">💹</span><span style="left:88%;top:12%;animation-delay:0.9s">💰</span><span style="left:6%;top:44%;animation-delay:1.8s">📊</span><span style="left:90%;top:50%;animation-delay:2.7s">🪙</span><span style="left:46%;top:4%;animation-delay:3.6s">📰</span><span style="left:3%;top:82%;animation-delay:4.5s">🐂</span><span style="left:84%;top:86%;animation-delay:5.4s">🐻</span><span style="left:52%;top:94%;animation-delay:6.3s">💸</span></div>
+<div class="th-top" aria-hidden="true"><span class="th-run"><b style="color:#2fd18a">🧋 ชานม ▲</b>  •  <b style="color:#ff5d6c">🤖 หุ่นยนต์ ▼</b>  •  <b style="color:#2fd18a">🛵 ไรเดอร์ ▲</b>  •  <b style="color:#ffcf4a">🌿 สมุนไพร ━</b>  •  📰 ข่าวลือว่อนตลาด  •  🦹 ระวังนักปั่น!  •  <b style="color:#2fd18a">🧋 ชานม ▲</b>  •  <b style="color:#ff5d6c">🤖 หุ่นยนต์ ▼</b>  •  <b style="color:#2fd18a">🛵 ไรเดอร์ ▲</b>  •  <b style="color:#ffcf4a">🌿 สมุนไพร ━</b>  •  📰 ข่าวลือว่อนตลาด  •  🦹 ระวังนักปั่น!  •  <b style="color:#2fd18a">🧋 ชานม ▲</b>  •  <b style="color:#ff5d6c">🤖 หุ่นยนต์ ▼</b>  •  <b style="color:#2fd18a">🛵 ไรเดอร์ ▲</b>  •  <b style="color:#ffcf4a">🌿 สมุนไพร ━</b>  •  📰 ข่าวลือว่อนตลาด  •  🦹 ระวังนักปั่น!  •  <b style="color:#2fd18a">🧋 ชานม ▲</b>  •  <b style="color:#ff5d6c">🤖 หุ่นยนต์ ▼</b>  •  <b style="color:#2fd18a">🛵 ไรเดอร์ ▲</b>  •  <b style="color:#ffcf4a">🌿 สมุนไพร ━</b>  •  📰 ข่าวลือว่อนตลาด  •  🦹 ระวังนักปั่น!  •  <b style="color:#2fd18a">🧋 ชานม ▲</b>  •  <b style="color:#ff5d6c">🤖 หุ่นยนต์ ▼</b>  •  <b style="color:#2fd18a">🛵 ไรเดอร์ ▲</b>  •  <b style="color:#ffcf4a">🌿 สมุนไพร ━</b>  •  📰 ข่าวลือว่อนตลาด  •  🦹 ระวังนักปั่น!  •  <b style="color:#2fd18a">🧋 ชานม ▲</b>  •  <b style="color:#ff5d6c">🤖 หุ่นยนต์ ▼</b>  •  <b style="color:#2fd18a">🛵 ไรเดอร์ ▲</b>  •  <b style="color:#ffcf4a">🌿 สมุนไพร ━</b>  •  📰 ข่าวลือว่อนตลาด  •  🦹 ระวังนักปั่น!  •  </span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">🔔 ตลาดเปิดแล้ว! เทรดด่วน</div>
+<h1>📈 หุ้น<span>ข่าวลือ</span></h1>
+      <p class="sub">3–8 คน ซื้อขายหุ้นบริษัทสมมติด้วยข่าววงในที่มีทั้งจริงและลือ และมีนักปั่นที่รู้ทุกอย่างปนอยู่ เล่นได้ทั้งนั่งวงจริงและออนไลน์</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>📈</span><span>🧋</span><span>🤖</span><span>🛵</span><span>🌿</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น BULL88"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="len">ความยาวเกม</label><select id="len"><option value="6">6 รอบ · สั้น</option><option value="8" selected>8 รอบ · มาตรฐาน</option><option value="10">10 รอบ · ยาว</option></select></div>
+      <div class="f"><label for="game">เกมที่</label><div class="step"><button class="btn sm" id="gMinus" aria-label="เกมก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="เกมถัดไป">+</button></div></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <section class="panel"><div class="port" id="port"></div></section>
+  <div class="head" id="head"></div>
+  <section class="panel"><h2>🔒 ซองข่าวลับของคุณ</h2><div class="env" id="env" role="button" tabindex="0" aria-live="polite"></div></section>
+  <section class="panel"><h2>💹 แผงซื้อขาย <small style="font:400 13px 'IBM Plex Sans Thai';color:var(--muted)">(ซื้อขายได้ก่อนเฉลยรอบ)</small></h2><div class="mk" id="mk"></div></section>
+  <section class="panel"><h2>📢 ปิดตลาดรอบนี้</h2><button class="btn" id="reveal">🔔 ปิดตลาดและเฉลย</button><div id="res"></div><div class="log" id="log"></div></section>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น หุ้นข่าวลือ</h2>
+    <h3>🎯 เป้าหมาย</h3>
+    <div class="box"><p>ทุกคนเริ่มด้วย <b>เงินสด 100</b> ซื้อขายหุ้นบริษัทสมมติ 4 ตัว จบเกม <b>ทรัพย์สินรวม</b> (เงินสด + มูลค่าหุ้น) ใครมากที่สุดชนะ</p></div>
+    <h3>🔁 แต่ละรอบ</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกคนเห็น <b>ข่าวพาดหัว</b> เดียวกัน บอกแค่ว่าวงการไหนจะมีความเคลื่อนไหวแรง ไม่บอกว่าขึ้นหรือลง</span></li>
+      <li><b class="n">2</b><span>แตะเปิด <b>ซองข่าวลับ</b> ส่วนใหญ่จะได้ข่าวของหุ้นหนึ่งตัว มีทั้ง <b>🔒 ข่าวชัวร์</b> (จริงแน่นอน) และ <b>🌫️ ข่าวลือ</b> (มีโอกาสเป็นข่าวปลอมครึ่งหนึ่ง คนถือเองก็ไม่รู้)</span></li>
+      <li><b class="n">3</b><span>หนึ่งคนต่อรอบจะเป็น <b>🦹 นักปั่น</b> เห็นความเคลื่อนไหวจริงของทุกหุ้น แต่ <b>ห้ามซื้อขายรอบนั้น</b> ได้โบนัส <b>3 เงิน ต่อทุกคนที่ขาดทุน</b> ในรอบนั้น จึงอยากปล่อยข่าวหลอก</span></li>
+      <li><b class="n">4</b><span><b>คุยกัน 2–3 นาที</b> จะเล่าข่าวตามจริง โกหก หรือเงียบก็ได้</span></li>
+      <li><b class="n">5</b><span>ทุกคน <b>ซื้อขายในมือถือตัวเอง</b> ที่ราคาปัจจุบัน (ถือได้ไม่เกิน 20 หุ้นต่อตัว) แล้วกด <b>🔔 ปิดตลาด</b> พร้อมกัน ราคาใหม่จะคำนวณให้ทุกเครื่องเหมือนกัน</span></li>
+      <li><b class="n">6</b><span>หลังเฉลย ใครขาดทุนรอบนี้ยกมือ นักปั่นใส่จำนวนคนขาดทุนเพื่อรับโบนัส แล้วกด <b>รอบถัดไป</b></span></li>
+    </ol>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box alt">
+      <p>ข่าวพาดหัว: “มีกระแสแรงในวงการขนส่ง” → คนที่ได้ซองข่าว <b>🛵 ไรเดอร์สายฟ้า</b> รู้ว่า “🔒 จะขึ้น +2 ถึง +3”</p>
+      <p>นักปั่นรู้ว่าไรเดอร์ขึ้นจริง จึงโกหกว่า “ซองฉันบอกไรเดอร์จะดิ่ง!” เพื่อให้คนเทขาย</p>
+      <p>ถ้าใครเชื่อแล้วขายทิ้งก่อนราคาขึ้น ก็พลาดกำไร ส่วนคนที่ถือหุ้นที่ราคาลง จะขาดทุน และนักปั่นได้โบนัส</p>
+    </div>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เปิดตลาด 📈</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const STOCKS=[["🧋","ชานมพลังม้า","อาหาร"],["🤖","หุ่นยนต์ใจดี","เทคโนโลยี"],["🛵","ไรเดอร์สายฟ้า","ขนส่ง"],["🌿","สมุนไพรเทวดา","สุขภาพ"]];
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={code:'',players:5,seat:1,len:8,game:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('stk-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('stk-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.players}|${S.len}|g${S.game}`;
+const skey=()=>'stk-g|'+base()+'|s'+S.seat;
+function fresh(){return {round:1,cash:100,hold:[0,0,0,0],start:null,revealed:false,bonus:{},log:[]}}
+let G=fresh(),open=false,armed=false,hideT=null;
+function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s)G=Object.assign(fresh(),s)}catch(e){}}
+function store(){try{localStorage.setItem(skey(),JSON.stringify(G))}catch(e){}}
+// whole market for this game, identical on every phone
+function market(){
+  const r=rng(base()+'|market');
+  const price=[STOCKS.map(()=>ri(r,8,14))],delta=[];
+  for(let k=0;k<S.len;k++){
+    const d=STOCKS.map(()=>{const x=r();return x<0.12?0:x<0.56?ri(r,1,4):-ri(r,1,4)});
+    if(r()<0.35){const s=ri(r,0,3);d[s]+=d[s]>=0?ri(r,2,3):-ri(r,2,3)} // big event
+    const p=price[k].map((v,i)=>Math.max(1,v+d[i]));
+    delta.push(p.map((v,i)=>v-price[k][i]));price.push(p);
+  }
+  return {price,delta};
+}
+function roundInfo(M,n){
+  const d=M.delta[n-1],r=rng(base()+'|round'+n);
+  const big=d.map((v,i)=>[Math.abs(v),i]).sort((a,b)=>b[0]-a[0])[0][1];
+  const spinner=1+Math.floor(r()*S.players);
+  const order=shuffle([0,1,2,3],r);const news={};let k=0;
+  for(let p=1;p<=S.players;p++){
+    if(p===spinner)continue;
+    const s=order[k%4];k++;
+    const rumor=r()<0.35,fake=rumor&&r()<0.5;
+    const shown=fake?(d[s]>0?-ri(r,1,3):d[s]<0?ri(r,1,3):(r()<0.5?3:-3)):d[s];
+    const lo=shown>0?Math.max(1,shown-ri(r,0,1)):shown<0?shown-ri(r,0,1):0;
+    const txt=shown>0?`จะขึ้น +${lo} ถึง +${lo+1}`:shown<0?`จะลง ${lo} ถึง ${lo+1}`:'ราคาจะนิ่ง ไม่ขึ้นไม่ลง';
+    news[p]={s,rumor,fake,txt};
+  }
+  return {big,spinner,news};
+}
+const worth=(M,n)=>G.cash+G.hold.reduce((a,h,i)=>a+h*M.price[n-1][i],0);
+function fillSel(){$('#players').innerHTML=Array.from({length:6},(_,i)=>i+3).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#len').value=S.len;$('#game').value=S.game;
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#port').innerHTML='<div style="grid-column:1/-1">ใส่รหัสแก๊งก่อน (อย่างน้อย 3 ตัวอักษร)</div>';$('#head').textContent='📰 รอเปิดตลาด';$('#env').className='env';$('#env').innerHTML='<div><span class="stamp">CONFIDENTIAL</span><div class="hint">ตั้งค่าห้องให้ครบก่อน</div></div>';$('#mk').innerHTML='';$('#res').innerHTML='';$('#log').innerHTML='';return}
+  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกมที่ ${S.game} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  const M=market(),n=G.round,done=n>S.len;
+  const curP=M.price[Math.min(n,S.len+1)-1];
+  if(!G.start&&!done){G.start={cash:G.cash,hold:G.hold.slice()};store()}
+  $('#port').innerHTML=`<div><b>${G.cash}</b><small>เงินสด</small></div><div><b>${G.hold.reduce((a,h,i)=>a+h*curP[i],0)}</b><small>มูลค่าหุ้น</small></div><div><b>${G.cash+G.hold.reduce((a,h,i)=>a+h*curP[i],0)}</b><small>${done?'ทรัพย์สินสุดท้าย':`รอบ ${n}/${S.len}`}</small></div>`;
+  if(done){
+    $('#head').innerHTML='🏁 ปิดตลาดถาวร จบเกมแล้ว!<small>ทุกคนประกาศทรัพย์สินรวม ใครมากที่สุดชนะ</small>';
+    $('#env').className='env open';$('#env').innerHTML=`<div><div class="big">ทรัพย์สินรวมของคุณ</div><div style="font:600 calc(48px*var(--fs)) Mitr;color:#1d6e4c">${G.cash+G.hold.reduce((a,h,i)=>a+h*curP[i],0)}</div></div>`;
+    $('#mk').innerHTML=stockRows(M,curP,null,true);$('#reveal').disabled=true;
+    $('#res').innerHTML=`<div class="end">🏆 นับทรัพย์สินกันเลย!</div><div class="row" style="margin-top:10px"><button class="btn go" id="newGame">🔁 เกมใหม่ (ตลาดชุดใหม่)</button></div>`;renderLog();return}
+  $('#reveal').disabled=false;
+  const R=roundInfo(M,n),spin=R.spinner===S.seat,st=STOCKS[R.big];
+  $('#head').innerHTML=`📰 ข่าวพาดหัวรอบ ${n}: มีกระแสแรงในวงการ${st[2]}!<small>ทุกคนเห็นข่าวนี้เหมือนกัน แต่ไม่รู้ว่าขึ้นหรือลง</small>`;
+  const env=$('#env');
+  if(!open){env.className='env';env.innerHTML=`<div><span class="stamp">CONFIDENTIAL</span><div style="font:600 calc(17px*var(--fs)) Mitr">👆 แตะเพื่อเปิดซองข่าวลับ</div><div class="hint">รอบ ${n} · ที่นั่ง ${S.seat} · อย่าให้ใครเห็นจอ</div></div>`}
+  else if(spin){env.className='env open';env.innerHTML=`<div><div style="font-size:calc(40px*var(--fs))">🦹</div><div class="big">คุณคือนักปั่นรอบนี้!</div><table>${STOCKS.map((s,i)=>`<tr><td>${s[0]} ${s[1]}</td><td style="color:${M.delta[n-1][i]>0?'#13915a':M.delta[n-1][i]<0?'#d23a4a':'#555'}">${M.delta[n-1][i]>0?'+':''}${M.delta[n-1][i]}</td></tr>`).join('')}</table><div class="tip">ห้ามซื้อขายรอบนี้ ได้ 3 เงินต่อทุกคนที่ขาดทุน ปล่อยข่าวหลอกให้เนียน!</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  else{const nw=R.news[S.seat],s=STOCKS[nw.s];env.className='env open';env.innerHTML=`<div><div style="font-size:calc(40px*var(--fs))">${s[0]}</div><div class="big">${esc(s[1])} ${esc(nw.txt)}</div><span class="tag" style="background:${nw.rumor?'#ffe3a3':'#c9f0dc'}">${nw.rumor?'🌫️ ข่าวลือ (อาจจริงหรือปลอมก็ได้)':'🔒 ข่าวชัวร์ จริงแน่นอน'}</span><div class="tip">จะบอกคนอื่นตามจริง โกหก หรือเก็บไว้ก็ได้ ระวังนักปั่นที่รู้ทุกอย่าง</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  $('#mk').innerHTML=stockRows(M,curP,G.revealed?M.price[n]:null,spin||G.revealed);
+  if(G.revealed){
+    const before=G.hold.reduce((a,h,i)=>a+h*curP[i],0),after=G.hold.reduce((a,h,i)=>a+h*M.price[n][i],0),pl=after-before;
+    $('#res').innerHTML=`<div class="res"><table><tr><th>หุ้น</th><th class="n">ก่อน</th><th class="n">หลัง</th><th class="n">เปลี่ยน</th></tr>${STOCKS.map((s,i)=>{const dd=M.price[n][i]-curP[i];return `<tr><td>${s[0]} ${s[1]}</td><td class="n">${curP[i]}</td><td class="n">${M.price[n][i]}</td><td class="n ${dd>0?'u':dd<0?'d':''}">${dd>0?'+':''}${dd}</td></tr>`}).join('')}</table>
+      <p style="margin:10px 0 4px">🦹 นักปั่นรอบนี้: <b>ที่นั่ง ${R.spinner}</b></p>
+      <table>${Object.entries(R.news).map(([p,nw])=>`<tr><td>ที่นั่ง ${p}</td><td>${STOCKS[nw.s][0]} ${esc(nw.txt)}</td><td class="n">${nw.rumor?(nw.fake?'🌫️ ❌ ปลอม':'🌫️ ✅ จริง'):'🔒 ✅'}</td></tr>`).join('')}</table>
+      ${spin?`<div style="margin-top:10px"><label for="losers" style="font:600 14px Mitr">ใส่จำนวนคนที่ขาดทุนรอบนี้ (ให้ทุกคนยกมือ)</label><div class="row" style="margin-top:6px"><input id="losers" type="number" min="0" max="${S.players-1}" inputmode="numeric" style="flex:1" value="${G.bonus[n]??''}"><button class="btn go" id="takeBonus" ${G.bonus[n]!=null?'disabled':''}>รับโบนัส</button></div></div>`:`<p class="pl ${pl>0?'u':pl<0?'d':''}">${pl>0?'📈 รอบนี้คุณกำไร +'+pl:pl<0?'📉 รอบนี้คุณขาดทุน '+pl+' (ยกมือด้วยนะ)':'➖ รอบนี้เสมอตัว'}</p>`}
+      <div class="row" style="margin-top:12px"><button class="btn go" id="nextR">รอบถัดไป →</button></div></div>`;
+  }else $('#res').innerHTML='';
+  $('#reveal').textContent=G.revealed?'✅ ปิดตลาดแล้ว':'🔔 ปิดตลาดและเฉลย';$('#reveal').disabled=G.revealed;
+  renderLog();
+}
+function stockRows(M,cur,next,lock){
+  return STOCKS.map((s,i)=>{const prev=G.round>1&&G.round<=S.len+1?M.price[G.round-2][i]:null,ch=prev!=null?cur[i]-prev:null;
+    return `<div class="st"><span class="em">${s[0]}</span><span class="nm">${s[1]}<small>วงการ${s[2]}</small></span><span class="pr">${cur[i]}${ch!=null?`<em class="${ch>0?'u':ch<0?'d':''}">${ch>0?'▲'+ch:ch<0?'▼'+(-ch):'–'}</em>`:''}</span>
+    <div class="tr"><span>ถืออยู่ ${G.hold[i]} หุ้น</span><div class="row"><button class="btn sm" data-sell="${i}" ${lock||G.hold[i]<1?'disabled':''}>ขาย 1</button><button class="btn sm go" data-buy="${i}" ${lock||G.cash<cur[i]||G.hold[i]>=20?'disabled':''}>ซื้อ 1</button></div></div></div>`}).join('');
+}
+function renderLog(){$('#log').innerHTML=G.log.length?'<b>📒 บันทึกของคุณ</b>'+G.log.slice().reverse().map(x=>`<div>${esc(x)}</div>`).join(''):''}
+$('#mk').addEventListener('click',e=>{
+  if(!ready()||G.revealed)return;const M=market(),cur=M.price[G.round-1];
+  const b=e.target.closest('[data-buy]'),s=e.target.closest('[data-sell]');
+  if(b){const i=+b.dataset.buy;if(G.cash>=cur[i]&&G.hold[i]<20){G.cash-=cur[i];G.hold[i]++}}
+  if(s){const i=+s.dataset.sell;if(G.hold[i]>0){G.cash+=cur[i];G.hold[i]--}}
+  store();render();
+});
+$('#res').addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;if(!id)return;const M=market(),n=G.round;
+  if(id==='takeBonus'){const v=Math.max(0,Math.min(S.players-1,parseInt($('#losers').value)||0));G.bonus[n]=v;G.cash+=v*3;G.log.push(`รอบ ${n}: นักปั่นได้โบนัส ${v} คน × 3 = +${v*3}`);store();render()}
+  if(id==='nextR'){const after=worth(M,n+1);G.log.push(`รอบ ${n}: ทรัพย์สินรวม ${after}`);G.cash=G.cash;G.round++;G.revealed=false;G.start=null;open=false;store();render();window.scrollTo({top:0,behavior:'smooth'})}
+  if(id==='newGame'){S.game++;save();load();open=false;render()}
+});
+$('#reveal').onclick=()=>{if(G.revealed||!ready())return;if(!armed){armed=true;$('#reveal').textContent='ทุกคนซื้อขายเสร็จแล้วใช่ไหม? แตะอีกครั้ง';setTimeout(()=>{armed=false;if(!G.revealed)$('#reveal').textContent='🔔 ปิดตลาดและเฉลย'},3500);return}armed=false;G.revealed=true;store();render()};
+function toggle(){if(!ready()||G.round>S.len)return;open=!open;clearTimeout(hideT);if(open)hideT=setTimeout(()=>{open=false;render()},15000);render()}
+$('#env').onclick=toggle;$('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();load();open=false;render()};
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>set('seat',+e.target.value);
+$('#len').onchange=e=>set('len',+e.target.value);
+$('#game').onchange=e=>set('game',Math.max(1,parseInt(e.target.value)||1));
+$('#gMinus').onclick=()=>set('game',Math.max(1,S.game-1));
+$('#gPlus').onclick=()=>set('game',S.game+1);
+$('#newCode').onclick=()=>{const w=['BULL','BEAR','STOCK','TRADE','GOLD','MOON','PUMP','COIN'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('stk-skip','1'):localStorage.removeItem('stk-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('stk-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('stk-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('stk-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+fillSel();setFs(fs);load();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('stk-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลขลับเรียงใจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ความเงียบที่ตึงเครียด ทุกคนจ้องตากันแล้วรอจังหวะ ร่วมมือกันโดยไม่พูดสักคำ
+IDEA: เส้นคลื่นชีพจรที่ทุกคนต้องเต้นตรงจังหวะเดียวกัน
+PICTURE: ไพ่ตัวเลขลับตัวใหญ่ในมือของเรา แตะเมื่อวางลงโต๊ะ พร้อมหัวใจและลูกแก้วที่เหลือ
+COLOUR and TYPE: น้ำเงินดำยามดึก ไพ่ขาว เขียวมิ้นต์ ชมพูหัวใจ / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า (ย่อได้) → แถบด่าน หัวใจ ลูกแก้ว → ไพ่ในมือ → ปุ่มเหตุการณ์ → ตรวจลำดับ
+*/
+:root{--fs:1;color-scheme:dark;--bg:#0f1420;--panel:#171e2e;--line:#283349;--paper:#f7f4ec;--ink:#151924;--mint:#4fd1b5;--pink:#ff6b8b;--violet:#9aa7ff;--gold:#ffd36b;--muted:#a7b1c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#1f3350 0,var(--bg) 62%);color:var(--paper);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--mint)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--mint)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#dfe5f2}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0b101a;color:var(--paper);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#222c42;color:var(--paper);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.btn.bad{background:var(--pink);border-color:var(--pink);color:#2a0b14}
+.btn.orb{background:var(--violet);border-color:var(--violet);color:var(--ink)}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #3c4a66;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stage{font:600 calc(clamp(22px,5vw,30px)*var(--fs)) Mitr}
+.stage small{display:block;font:400 calc(14px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.res{display:flex;gap:8px;flex-wrap:wrap}
+.counter{display:flex;align-items:center;gap:4px;background:#0b101a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.counter span{font:600 calc(16px*var(--fs)) Mitr;padding:0 8px;white-space:nowrap}
+.counter button{width:34px;height:34px;border-radius:50%;border:0;background:#222c42;color:var(--paper);font:600 18px Mitr;cursor:pointer}
+.dir{display:inline-block;font:600 calc(14px*var(--fs)) Mitr;border-radius:999px;padding:3px 12px;background:#20314a;color:var(--mint);margin-bottom:12px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:10px}
+.card{position:relative;aspect-ratio:3/4;border-radius:16px;border:0;background:var(--paper);color:var(--ink);font:600 calc(clamp(36px,10vw,52px)*var(--fs))/1 Mitr;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 0 #c9c3b3,0 14px 24px -12px #000;transition:transform .15s,opacity .15s}
+.card small{position:absolute;bottom:8px;font:600 calc(11px*var(--fs)) Mitr;color:#8a8576}
+.card.next{outline:3px solid var(--mint);outline-offset:3px}
+.card.played{opacity:.25;transform:translateY(6px);box-shadow:none}
+.card.played::after{content:"วางแล้ว";position:absolute;top:8px;font:600 calc(12px*var(--fs)) Mitr;color:#5a5a5a}
+.hidden{display:grid;place-items:center;text-align:center;min-height:180px;border-radius:16px;background:repeating-linear-gradient(135deg,#1c2538 0 16px,#222c42 16px 32px);cursor:pointer;padding:18px}
+.hidden b{display:block;font:600 calc(19px*var(--fs)) Mitr}
+.msg{min-height:1.5em;text-align:center;font:600 calc(15px*var(--fs)) Mitr;margin:12px 0 0;color:var(--gold)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts .wide{grid-column:1/-1}
+.orbbox{margin-top:12px;border-radius:14px;background:#1f2550;border:1px solid #4b56a8;padding:12px 14px;text-align:center}
+.orbbox b{font:600 calc(22px*var(--fs)) Mitr;color:var(--gold)}
+.reveal{margin-top:12px;border-radius:14px;background:#0b101a;border:1px solid var(--line);padding:12px 14px}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seq span{font:600 calc(14px*var(--fs)) Mitr;background:#222c42;border-radius:8px;padding:3px 8px}
+.seq span em{font-style:normal;color:var(--muted);font-size:.8em;margin-left:4px}
+.seq span.me{background:var(--mint);color:var(--ink)}.seq span.me em{color:#1d5a4c}
+.over{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font:600 calc(20px*var(--fs)) Mitr;background:#4a1626}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:560px;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #e2ddd0;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#2a8f7a;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#e6f6f2;border:1.5px dashed #2a8f7a;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.warn{background:#fff1e6;border-color:#d9822b}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5262;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#080b12;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--paper);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(1.5px 1.5px at 10% 20%,#fffa,transparent),radial-gradient(1px 1px at 30% 60%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fffa,transparent),radial-gradient(1px 1px at 75% 45%,#fff9,transparent),radial-gradient(1.5px 1.5px at 90% 80%,#fffa,transparent),radial-gradient(1px 1px at 20% 90%,#fff9,transparent),radial-gradient(760px 440px at 50% -8%,#2a3a6b 0,#0f1420 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-tw 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#9aa7ff;color:#151924;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(154,167,255,.55)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#9aa7ff33,#2a3a6b);border:2px solid #9aa7ff88;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#eaedf5;--panel:#e5e9f2;--line:#dbe0eb;--paper:#372e16;--ink:#151924;--mint:#4fd1b5;--pink:#ff6b8b;--violet:#9aa7ff;--gold:#ffd36b;--muted:#39445b}
+html.light body{background:radial-gradient(760px 440px at 50% -8%,#d7e1f0 0,#eaedf5 62%);color:#372e16}
+html.light h1 span{color:#259c83}
+html.light .sub{color:#39445b}
+html.light .panel{background:#e5e9f2;border:1px solid #dbe0eb}
+html.light #setp summary b{color:#259c83}
+html.light .f label{color:#192540}
+html.light input,html.light select{border:1.5px solid #dbe0eb;background:#ecf0f7;color:#372e16}
+html.light .btn{border:1.5px solid #dbe0eb;background:#dee3ee;color:#372e16}
+html.light .btn.go{background:#4fd1b5;border-color:#4fd1b5;color:#151924}
+html.light .btn.bad{background:#ff6b8b;border-color:#ff6b8b;color:#2a0b14}
+html.light .btn.orb{background:#9aa7ff;border-color:#9aa7ff;color:#151924}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .card:focus-visible{outline:3px solid #ffd36b}
+html.light .check{border:1.5px dashed #d0d7e3}
+html.light .check small{color:#39445b}
+html.light .stage small{color:#39445b}
+html.light .counter{background:#ecf0f7;border:1px solid #dbe0eb}
+html.light .counter button{border:0;background:#dee3ee;color:#372e16}
+html.light .dir{background:#dae2ef;color:#259c83}
+html.light .card{border:0;background:#f7f4ec;color:#151924}
+html.light .card small{color:#696559}
+html.light .card.next{outline:3px solid #4fd1b5}
+html.light .card.played::after{color:#5a5a5a}
+html.light .hidden{background:repeating-linear-gradient(135deg,#e1e6f0 0 16px,#dee3ee 16px 32px)}
+html.light .msg{color:#966900}
+html.light .orbbox{background:#d7daf0;border:1px solid #4b56a8}
+html.light .orbbox b{color:#966900}
+html.light .reveal{background:#ecf0f7;border:1px solid #dbe0eb}
+html.light .seq span{background:#dee3ee}
+html.light .seq span em{color:#39445b}
+html.light .seq span.me{background:#4fd1b5;color:#151924}
+html.light .seq span.me em{color:#1d5a4c}
+html.light .over{background:#f4d9e1}
+html.light .modal{background:#000b}
+html.light .mbox{background:#f7f4ec;color:#151924}
+html.light .mbox ol li{background:#fff;border:1.5px solid #e2ddd0}
+html.light .mbox ol li b.n{background:#bfece3;color:#1f1f1f}
+html.light .box{background:#e6f6f2;border:1.5px dashed #bfece3}
+html.light .box.warn{background:#fff1e6;border-color:#d9822b}
+html.light .mbox label{color:#4d5262}
+html.light .fsz{background:#eff2f8;border:1px solid #dbe0eb}
+html.light .fsz button{border:0;background:transparent;color:#372e16}
+html.light body{background:radial-gradient(1.5px 1.5px at 10% 20%,#fffa,transparent),radial-gradient(1px 1px at 30% 60%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fffa,transparent),radial-gradient(1px 1px at 75% 45%,#fff9,transparent),radial-gradient(1.5px 1.5px at 90% 80%,#fffa,transparent),radial-gradient(1px 1px at 20% 90%,#fff9,transparent),radial-gradient(760px 440px at 50% -8%,#cdd5eb 0,#eaedf5 62%) !important}
+html.light .th-rib{background:#9aa7ff;color:#151924}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-hero{background:linear-gradient(135deg,#9aa7ff33,#cdd5eb);border:2px solid #9aa7ff88}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">⭐</span><span style="left:88%;top:12%;animation-delay:0.9s">💫</span><span style="left:6%;top:44%;animation-delay:1.8s">🌙</span><span style="left:90%;top:50%;animation-delay:2.7s">✨</span><span style="left:46%;top:4%;animation-delay:3.6s">🔮</span><span style="left:3%;top:82%;animation-delay:4.5s">⭐</span><span style="left:84%;top:86%;animation-delay:5.4s">✨</span><span style="left:52%;top:94%;animation-delay:6.3s">💫</span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">✨ ใจเราตรงกันไหม?</div>
+<h1>🤫 เลขลับ<span>เรียงใจ</span></h1>
+      <p class="sub">เกมร่วมมือ 2–8 คน วางเลขลับในมือให้เรียงกันทั้งวง โดยห้ามพูด ห้ามใบ้ อาศัยจังหวะใจล้วน ๆ</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🌙</span><span>🔢</span><span>💫</span><span>🤫</span><span>⭐</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น SHHH42"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="range">ช่วงตัวเลข</label><select id="range"><option value="60">1–60 · อุ่นเครื่อง</option><option value="100" selected>1–100 · มาตรฐาน</option><option value="150">1–150 · ใจต้องนิ่ง</option></select></div>
+      <div class="f"><label for="dir">ทิศการเรียง</label><select id="dir"><option value="up">🔼 น้อยไปมาก</option><option value="down">🔽 มากไปน้อย</option><option value="alt">🔀 สลับทุกด่าน</option></select></div>
+      <div class="f"><label for="hearts">หัวใจเริ่มต้น</label><select id="hearts"><option value="5">❤️ 5 ดวง · สบาย ๆ</option><option value="3" selected>❤️ 3 ดวง · มาตรฐาน</option><option value="2">❤️ 2 ดวง · โหด</option></select></div>
+      <div class="f"><label for="game">เกมที่</label><div class="step"><button class="btn sm" id="gMinus" aria-label="เกมก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="เกมถัดไป">+</button></div></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <section class="panel" id="play"></section>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น เลขลับเรียงใจ</h2>
+    <h3>🔧 เตรียมตัว</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกคนเปิดหน้านี้บนมือถือตัวเอง ตั้งค่าห้องให้ตรงกัน เช็ก <b>อีโมจิยืนยัน</b> แล้วเลือก <b>เลขที่นั่งไม่ซ้ำกัน</b></span></li>
+      <li><b class="n">2</b><span>แต่ละด่าน ทุกคนจะได้ <b>เลขลับ</b> ในมือ ไม่ซ้ำกับใครในวง ห้ามบอก ห้ามให้ใครเห็น</span></li>
+      <li><b class="n">3</b><span>ให้ <b>ที่นั่ง 1</b> เป็นคนกดนับหัวใจและลูกแก้ว (เครื่องอื่นกดตามได้ แต่ยึดเครื่องที่นั่ง 1 เป็นหลัก)</span></li>
+    </ol>
+    <h3>🤫 วิธีเล่นแต่ละด่าน</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกคนวางมือลงบนโต๊ะพร้อมกันเพื่อเริ่ม จากนั้น <b>ห้ามพูด ห้ามใบ้ ห้ามทำสัญญาณ</b> ใด ๆ</span></li>
+      <li><b class="n">2</b><span>ใครคิดว่าเลขในมือตัวเอง <b>น้อยที่สุดในวง</b> (หรือมากที่สุด ถ้าเรียงมากไปน้อย) ให้พูดเลขนั้นออกเสียงแล้ว <b>แตะไพ่</b> ใบนั้นในมือถือ ไม่มีการผลัดตา ใครพร้อมก็วางได้เลย</span></li>
+      <li><b class="n">3</b><span>ถ้ามีคนวางแล้ว แต่ยังมีคนถือเลขที่ควรมาก่อน ให้กด <b>😱 วางผิดจังหวะ</b> เสียหัวใจ 1 ดวง ทุกคนที่ถือเลขซึ่งควรวางก่อนหน้า แตะทิ้งเลขเหล่านั้น แล้วเล่นต่อ</span></li>
+      <li><b class="n">4</b><span>วางครบทุกใบในวงแล้วกด <b>✅ ผ่านด่าน</b> ด่านต่อไปจะได้เลขเพิ่มขึ้นเรื่อย ๆ</span></li>
+      <li><b class="n">5</b><span>หัวใจหมด = จบเกม กด <b>เกมใหม่</b> แล้วลุ้นทำสถิติด่านให้ไกลกว่าเดิม</span></li>
+    </ol>
+    <h3>🔮 ลูกแก้วกับรางวัล</h3>
+    <div class="box">
+      <p>• <b>🔮 ลูกแก้ว</b>: เริ่มเกมมี 1 ลูก ใช้เมื่อทั้งวงพยักหน้ายอมรับว่าตันจริง ๆ แล้วทุกคนดูจอตัวเอง จะบอกว่าเลขถัดไปของเราอยู่ <b>ช่วงต้น ช่วงกลาง หรือช่วงท้าย</b> ทุกคนพูดช่วงของตัวเองออกเสียงหนึ่งครั้ง (ห้ามบอกเลขจริง)</p>
+      <p>• ผ่านด่านที่ 3, 6, 9… ได้ <b>❤️ เพิ่ม 1 ดวง</b> · ผ่านด่านที่ 4, 8, 12… ได้ <b>🔮 เพิ่ม 1 ลูก</b></p>
+      <p>• กด <b>🔍 ตรวจลำดับ</b> หลังจบด่าน เพื่อดูเลขของทุกคนเรียงกัน ใช้ตัดสินตอนเถียงกันว่าใครวางผิด</p>
+    </div>
+    <h3>🎬 ตัวอย่าง (3 คน เรียงน้อยไปมาก)</h3>
+    <div class="box warn">
+      <p>ด่าน 1: เอได้ <b>12</b> บีได้ <b>47</b> ซีได้ <b>51</b></p>
+      <p>ทุกคนเงียบ... สามวินาทีผ่านไป เอวาง <b>12</b> ✅ ต่อมาบีกับซีจ้องตากันนานมาก บีตัดสินใจวาง <b>47</b> ✅ ซีวาง <b>51</b> ✅ ผ่านด่าน!</p>
+      <p>ด่าน 2: ถ้าซีใจร้อนวาง <b>30</b> ทั้งที่บีถือ <b>28</b> อยู่ → กด 😱 เสียหัวใจ 1 ดวง บีทิ้ง <b>28</b> แล้วเล่นต่อ</p>
+    </div>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เงียบได้ 🤫</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={code:'',players:4,seat:1,range:100,dir:'up',hearts:3,game:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('syn-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('syn-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.players}|${S.range}|${S.dir}|${S.hearts}|g${S.game}`;
+const skey=()=>'syn-g|'+base()+'|s'+S.seat;
+function fresh(){return {stage:1,hearts:S.hearts,orbs:1,played:[],best:0,over:false,orbShown:false,reveal:false,msg:''}}
+let G=fresh(),shown=false;
+function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s)G=Object.assign(fresh(),s)}catch(e){}}
+function store(){try{localStorage.setItem(skey(),JSON.stringify(G))}catch(e){}}
+const perPlayer=st=>Math.max(1,Math.min(1+Math.floor((st-1)/2),Math.floor(S.range/S.players)));
+const dirOf=st=>S.dir==='alt'?(st%2?'up':'down'):S.dir;
+function deal(st){
+  const k=perPlayer(st),pool=shuffle(Array.from({length:S.range},(_,i)=>i+1),rng(base()+'|stage'+st));
+  const hands={};for(let p=1;p<=S.players;p++)hands[p]=pool.slice((p-1)*k,p*k).sort((a,b)=>a-b);
+  return {k,hands};
+}
+function zone(n){const t=S.range/3;return n<=t?'ช่วงต้น 🌅':n<=2*t?'ช่วงกลาง ☀️':'ช่วงท้าย 🌙'}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#range').value=S.range;$('#dir').value=S.dir;$('#hearts').value=S.hearts;$('#game').value=S.game;
+  const P=$('#play');
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';P.innerHTML='<div class="hidden"><div><b>ใส่รหัสแก๊งก่อน</b>อย่างน้อย 3 ตัวอักษร ทุกเครื่องใช้รหัสเดียวกัน หรือกด 🎲 สุ่ม แล้วบอกเพื่อน</div></div>';return}
+  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');
+  $('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกมที่ ${S.game} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  const D=deal(G.stage),mine=D.hands[S.seat],d=dirOf(G.stage);
+  const order=d==='up'?mine.slice():mine.slice().reverse();
+  const left=order.filter(n=>!G.played.includes(n));
+  const nextN=left[0];
+  let hand;
+  if(G.over)hand='';
+  else if(!shown)hand=`<div class="hidden" id="showHand" role="button" tabindex="0"><div><b>🃏 แตะเพื่อดูเลขลับในมือ</b>ด่าน ${G.stage} · คุณมี ${D.k} ใบ · อย่าให้ใครเห็นจอ</div></div>`;
+  else hand=`<div class="hand">${order.map(n=>`<button class="card ${G.played.includes(n)?'played':''} ${n===nextN?'next':''}" data-n="${n}" aria-label="เลข ${n}">${n}<small>${G.played.includes(n)?'':'แตะเมื่อวาง'}</small></button>`).join('')}</div>`;
+  const all=Object.entries(D.hands).flatMap(([p,ns])=>ns.map(n=>({n,p:+p}))).sort((a,b)=>d==='up'?a.n-b.n:b.n-a.n);
+  P.innerHTML=`<div class="hud"><div class="stage">ด่าน ${G.stage}<small>ทุกคนถือคนละ ${D.k} ใบ · รวมทั้งวง ${D.k*S.players} ใบ${G.best?` · สถิติเกมนี้ ด่าน ${G.best}`:''}</small></div>
+    <div class="res"><div class="counter"><button data-c="h-" aria-label="ลดหัวใจ">−</button><span>❤️ ${G.hearts}</span><button data-c="h+" aria-label="เพิ่มหัวใจ">+</button></div><div class="counter"><button data-c="o-" aria-label="ลดลูกแก้ว">−</button><span>🔮 ${G.orbs}</span><button data-c="o+" aria-label="เพิ่มลูกแก้ว">+</button></div></div></div>
+    <span class="dir">${d==='up'?'🔼 ด่านนี้เรียงจากน้อยไปมาก':'🔽 ด่านนี้เรียงจากมากไปน้อย'}</span>
+    ${hand}
+    ${shown&&!G.over?`<p class="sub" style="text-align:center;margin-top:10px">ไพ่ที่มีกรอบเขียวคือใบถัดไปของคุณ · เหลือในมือ ${left.length} ใบ <button class="btn sm" id="hideHand" style="margin-left:6px">🙈 ซ่อน</button></p>`:''}
+    ${G.orbShown&&!G.over?`<div class="orbbox">🔮 ลูกแก้วบอกว่าเลขถัดไปของคุณอยู่<br><b>${nextN?zone(nextN):'ไม่มีแล้ว วางครบ ✨'}</b><br><small>พูดช่วงของตัวเองออกเสียงหนึ่งครั้ง ห้ามบอกเลข</small></div>`:''}
+    <p class="msg">${esc(G.msg)}</p>
+    ${G.over?`<div class="over">💔 หัวใจหมดแล้ว ไปได้ถึงด่าน ${G.stage}</div>`:''}
+    <div class="acts">
+      ${G.over?`<button class="btn go wide" id="newGame">🔁 เกมใหม่ (เลขชุดใหม่ทั้งหมด)</button>`:
+      `<button class="btn bad" id="oops">😱 วางผิดจังหวะ</button><button class="btn orb" id="orb" ${G.orbs<1?'disabled':''}>🔮 ใช้ลูกแก้ว</button><button class="btn go wide" id="clear">✅ ผ่านด่าน ${G.stage}</button>`}
+      <button class="btn" id="check">${G.reveal?'🙈 ซ่อนลำดับ':'🔍 ตรวจลำดับด่านนี้'}</button><button class="btn" id="restart">↺ เริ่มเกมนี้ใหม่</button>
+    </div>
+    ${G.reveal?`<div class="reveal"><b>เลขทั้งวงในด่าน ${G.stage}</b> (เรียงตามลำดับที่ถูกต้อง)<div class="seq">${all.map(x=>`<span class="${x.p===S.seat?'me':''}">${x.n}<em>ที่นั่ง ${x.p}</em></span>`).join('')}</div></div>`:''}`;
+}
+let armR=0,armC=0;
+$('#play').addEventListener('click',e=>{
+  if(!ready())return;
+  if(e.target.closest('#showHand')){shown=true;render();return}
+  const c=e.target.closest('[data-n]');if(c){const n=+c.dataset.n;G.played.includes(n)?G.played=G.played.filter(x=>x!==n):G.played.push(n);store();render();return}
+  const ct=e.target.closest('[data-c]');if(ct){const v=ct.dataset.c;if(v==='h-')G.hearts=Math.max(0,G.hearts-1);if(v==='h+')G.hearts++;if(v==='o-')G.orbs=Math.max(0,G.orbs-1);if(v==='o+')G.orbs++;G.over=G.hearts<=0;store();render();return}
+  const id=e.target.closest('button')?.id;
+  if(id==='hideHand'){shown=false;render()}
+  if(id==='oops'){G.hearts=Math.max(0,G.hearts-1);G.msg=G.hearts?`💔 เสียหัวใจ 1 ดวง ใครถือเลขที่ควรวางก่อน แตะทิ้งแล้วเล่นต่อ`:'';G.over=G.hearts<=0;if(G.over)G.best=Math.max(G.best,G.stage-1);store();render()}
+  if(id==='orb'){if(G.orbs<1)return;G.orbs--;G.orbShown=true;G.msg='🔮 ใช้ลูกแก้วแล้ว ทุกคนบอกช่วงของเลขถัดไปตัวเอง';store();render()}
+  if(id==='clear'){const now=Date.now();if(now-armC>3000){armC=now;G.msg=`แตะ “ผ่านด่าน” อีกครั้งเพื่อยืนยัน (ทุกเครื่องต้องกด)`;render();return}armC=0;
+    const st=G.stage;let rew=[];if(st%3===0){G.hearts++;rew.push('❤️ +1')}if(st%4===0){G.orbs++;rew.push('🔮 +1')}
+    G.best=Math.max(G.best,st);G.stage++;G.played=[];G.orbShown=false;G.reveal=false;shown=false;G.msg=`🎉 ผ่านด่าน ${st}!${rew.length?' ได้รางวัล '+rew.join(' '):''} ด่านต่อไปถือคนละ ${perPlayer(G.stage)} ใบ`;store();render()}
+  if(id==='check'){G.reveal=!G.reveal;store();render()}
+  if(id==='restart'){const now=Date.now();if(now-armR>3000){armR=now;G.msg='แตะ “เริ่มเกมนี้ใหม่” อีกครั้งเพื่อยืนยัน';render();return}armR=0;G=fresh();shown=false;store();render()}
+  if(id==='newGame'){S.game++;save();load();shown=false;render()}
+});
+$('#play').addEventListener('keydown',e=>{if(e.target.id==='showHand'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();shown=true;render()}});
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+$('#players').innerHTML=Array.from({length:7},(_,i)=>i+2).map(n=>`<option value="${n}">${n} คน</option>`).join('');
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();load();shown=false;render()};
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>set('seat',+e.target.value);
+$('#range').onchange=e=>set('range',+e.target.value);
+$('#dir').onchange=e=>set('dir',e.target.value);
+$('#hearts').onchange=e=>set('hearts',+e.target.value);
+$('#game').onchange=e=>set('game',Math.max(1,parseInt(e.target.value)||1));
+$('#gMinus').onclick=()=>set('game',Math.max(1,S.game-1));
+$('#gPlus').onclick=()=>set('game',S.game+1);
+$('#newCode').onclick=()=>{const w=['SHHH','QUIET','CALM','ZEN','LOTUS','PANDA','OTTER','MOON'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('syn-skip','1'):localStorage.removeItem('syn-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('syn-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('syn-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('syn-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+seatOpts();setFs(fs);load();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('syn-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

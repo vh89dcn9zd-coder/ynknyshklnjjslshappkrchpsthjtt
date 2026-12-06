@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ล่าสมบัติคู่หู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: นักสำรวจสองคนบุกวิหารร้างกลางป่า ช่วยกันหาขุมทรัพย์ก่อนตะเกียงดับ
+IDEA: แผนที่วิหารที่ถูกฉีกเป็นสองแผ่น แต่ละคนถือคนละแผ่น ต้องสื่อสารกันด้วยคำเดียว
+PICTURE: ตารางห้องหิน 6×5 ช่องที่ขุดเจอแล้วกลายเป็นทองคำ ตะเกียงน้ำมันบอกเวลาที่เหลือ
+COLOUR and TYPE: เขียวป่ายามค่ำ หินทรายสีครีม ทองคำ แดงงูพิษ / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่าห้อง (ย่อได้) → แท็บ กระดานกลาง / แผนที่ A / แผนที่ B → ตาราง → แถบสถานะ
+*/
+:root{--fs:1;color-scheme:dark;--bg:#0f2226;--panel:#16302f;--line:#2a4a47;--cream:#f3e7c8;--ink:#1b1a14;--gold:#f2b632;--gold2:#b98418;--sand:#dccba0;--snake:#c2364b;--camp:#3fa7a0;--muted:#a8c0bc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(800px 460px at 50% -10%,#1f4a47 0,var(--bg) 60%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:780px;margin:0 auto;padding:clamp(18px,4vw,40px) max(2.5vw,8px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,44px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#dbe7e4}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0b1a1c;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#21403e;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus,select:focus,.tile:focus-visible,summary:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:calc(15px*var(--fs))}
+.toggle input{width:22px;height:22px;min-height:22px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #46706b;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#0b1a1c;border-radius:14px;padding:5px;margin-bottom:12px}
+.tab{font:600 calc(14px*var(--fs)) Mitr;min-height:46px;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px}
+.tab[aria-selected=true]{background:var(--cream);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.chip{font:600 calc(14px*var(--fs)) Mitr;background:#21403e;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.chip.gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.oil{display:flex;gap:3px;align-items:center}
+.oil i{width:10px;height:18px;border-radius:3px;background:var(--gold);display:inline-block}
+.oil i.off{background:#ffffff22}
+.turn{font:600 calc(17px*var(--fs)) Mitr;text-align:center;margin:8px 0}
+.turn b{color:var(--gold)}
+.rule{margin:0 0 10px;text-align:center;font:600 calc(14px*var(--fs)) Mitr;background:#3a2a10;border:1px dashed var(--gold);border-radius:12px;padding:6px 10px;color:#ffe2a0}
+.nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.nums .btn{min-width:56px;font-size:calc(20px*var(--fs))}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(3px,1vw,7px)}
+.tile{position:relative;aspect-ratio:1.15/1;border-radius:9px;border:0;background:var(--cream);color:var(--ink);font:600 calc(clamp(11px,2.9vw,16px)*var(--fs))/1.15 Mitr;display:grid;place-items:center;text-align:center;padding:3px;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 3px 0 #0006;transition:transform .12s}
+.tile:active{transform:translateY(2px)}
+.tile:disabled{cursor:default}
+.tile.found{background:var(--gold);box-shadow:0 3px 0 var(--gold2)}
+.tile.camp{background:var(--camp);color:#fff}
+.tile.dim{opacity:.4}
+.tile .tk{position:absolute;top:2px;right:3px;display:flex;gap:2px;font:600 calc(9px*var(--fs)) Mitr}
+.tile .tk span{background:var(--ink);color:var(--cream);border-radius:4px;padding:0 3px}
+.tile.k-t{background:var(--gold);box-shadow:0 3px 0 var(--gold2)}
+.tile.k-x{background:var(--snake);color:#fff;box-shadow:0 3px 0 #6d1525}
+.tile.k-e{background:var(--sand)}
+.tile.k-c{background:var(--camp);color:#fff}
+.tile.done{opacity:.35;text-decoration:line-through}
+.tile.split{background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);color:#fff;text-shadow:0 1px 2px #000}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:calc(13px*var(--fs));color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.msg{min-height:1.6em;text-align:center;font:600 calc(15px*var(--fs)) Mitr;margin-top:10px}
+.end{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font:600 calc(20px*var(--fs)) Mitr}
+.end.win{background:#5a4210}.end.lose{background:#561a24}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts .btn{flex:1 1 140px}
+.cover{display:grid;place-items:center;text-align:center;min-height:260px;border-radius:16px;background:repeating-linear-gradient(135deg,#1b3634 0 16px,#21403e 16px 32px);cursor:pointer;padding:20px}
+.cover b{display:block;font:600 calc(20px*var(--fs)) Mitr;margin-bottom:4px}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:560px;background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #e4d6b4;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:var(--gold2);color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff6dc;border:1.5px dashed #c8962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e6f4f2;border-color:#3fa7a0}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d554f;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#081416;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}.tile{border-radius:7px;padding:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(circle,rgba(242,182,50,.10) 1.5px,transparent 2px) 0 0/22px 22px,radial-gradient(800px 460px at 50% -10%,#1f4a47 0,#0f2226 60%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#f2b632;color:#1b1a14;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(242,182,50,.45)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#f2b63233,#1f6b64);border:2px solid #f2b63288;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#e7f3f6;--panel:#e4f3f2;--line:#dbeae9;--cream:#554211;--ink:#1b1a14;--gold:#f2b632;--gold2:#b98418;--sand:#dccba0;--snake:#c2364b;--camp:#3fa7a0;--muted:#3f5854}
+html.light body{background:radial-gradient(800px 460px at 50% -10%,#daefee 0,#e7f3f6 60%);color:#554211}
+html.light h1 span{color:#b98107}
+html.light .sub{color:#3f5854}
+html.light .panel{background:#e4f3f2;border:1px solid #dbeae9}
+html.light #setp summary b{color:#b98107}
+html.light .f label{color:#263b36}
+html.light input,html.light select{border:1.5px solid #dbeae9;background:#ebf6f7;color:#554211}
+html.light .btn{border:1.5px solid #dbeae9;background:#deeeed;color:#554211}
+html.light .btn.go{background:#f2b632;border-color:#f2b632;color:#1b1a14}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light .tile:focus-visible,html.light summary:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #cddfdd}
+html.light .check small{color:#3f5854}
+html.light .tabs{background:#ebf6f7}
+html.light .tab{border:0;background:transparent;color:#3f5854}
+html.light .tab[aria-selected=true]{background:#f3e7c8;color:#1b1a14}
+html.light .chip{background:#deeeed;border:1px solid #dbeae9}
+html.light .chip.gold{background:#f2b632;color:#1b1a14;border-color:#f2b632}
+html.light .oil i{background:#f2b632}
+html.light .oil i.off{background:#ffffff22}
+html.light .turn b{color:#b98107}
+html.light .rule{background:#f6eddf;border:1px dashed #f2b632;color:#765200}
+html.light .tile{border:0;background:#f3e7c8;color:#1b1a14}
+html.light .tile.found{background:#f2b632}
+html.light .tile.camp{background:#3fa7a0;color:#1f1f1f}
+html.light .tile .tk span{background:#f2f1ed;color:#554211}
+html.light .tile.k-t{background:#f2b632}
+html.light .tile.k-x{background:#c2364b;color:#1f1f1f}
+html.light .tile.k-e{background:#dccba0}
+html.light .tile.k-c{background:#3fa7a0;color:#1f1f1f}
+html.light .tile.split{background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);color:#1f1f1f}
+html.light .legend{color:#3f5854}
+html.light .end.win{background:#f3ead6}
+html.light .end.lose{background:#f2d5d9}
+html.light .cover{background:repeating-linear-gradient(135deg,#e2f0ef 0 16px,#deeeed 16px 32px)}
+html.light .modal{background:#000b}
+html.light .mbox{background:#f3e7c8;color:#1b1a14}
+html.light .mbox ol li{background:#fff;border:1.5px solid #e4d6b4}
+html.light .mbox ol li b.n{background:#eadab8;color:#1f1f1f}
+html.light .box{background:#fff6dc;border:1.5px dashed #c8962c}
+html.light .box.alt{background:#e6f4f2;border-color:#3fa7a0}
+html.light .mbox label{color:#4d554f}
+html.light .fsz{background:#edf7f9;border:1px solid #dbeae9}
+html.light .fsz button{border:0;background:transparent;color:#554211}
+html.light body{background:radial-gradient(circle,rgba(242,182,50,.10) 1.5px,transparent 2px) 0 0/22px 22px,radial-gradient(800px 460px at 50% -10%,#daefee 0,#e7f3f6 60%) !important}
+html.light .th-rib{background:#f2b632;color:#1b1a14}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-hero{background:linear-gradient(135deg,#f2b63233,#ccf0ed);border:2px solid #f2b63288}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">🧭</span><span style="left:88%;top:12%;animation-delay:0.9s">🗝️</span><span style="left:6%;top:44%;animation-delay:1.8s">💎</span><span style="left:90%;top:50%;animation-delay:2.7s">🌴</span><span style="left:46%;top:4%;animation-delay:3.6s">🐍</span><span style="left:3%;top:82%;animation-delay:4.5s">🗺️</span><span style="left:84%;top:86%;animation-delay:5.4s">🏺</span><span style="left:52%;top:94%;animation-delay:6.3s">🔦</span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">🧭 ออกผจญภัยกันเถอะ!</div>
+<h1>💎 ล่าสมบัติ<span>คู่หู</span></h1>
+      <p class="sub">เกมร่วมมือ 2–4 คน นักสำรวจสองฝั่งถือแผนที่วิหารคนละครึ่ง ช่วยกันหาขุมทรัพย์ 16 แห่งก่อนตะเกียงดับ</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🧭</span><span>🗺️</span><span>💎</span><span>🐍</span><span>🏺</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสห้อง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น GOLD77"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="game">วิหารที่</label><div class="step"><button class="btn sm" id="gMinus" aria-label="วิหารก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="วิหารถัดไป">+</button></div></div>
+      <div class="f"><label for="pack">ชุดคำ</label><select id="pack"><option value="mix">🎯 ผสม</option><option value="gen">🌏 ทั่วไป</option><option value="med">🩺 สายแพทย์</option></select></div>
+      <div class="f"><label for="oilSel">น้ำมันตะเกียง (ความยาก)</label><select id="oilSel"><option value="12">12 ตา · สบาย ๆ</option><option value="10" selected>10 ตา · มาตรฐาน</option><option value="8">8 ตา · โหด</option></select></div>
+      <div class="f"><label>&nbsp;</label><label class="toggle"><input type="checkbox" id="chal"> 🎴 โหมดท้าทาย (สุ่มข้อห้ามคำใบ้ทุกตา)</label></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>รหัสห้อง วิหารที่ และชุดคำ ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="board" aria-selected="true">🗺️ กระดานกลาง</button>
+    <button class="tab" role="tab" data-v="A" aria-selected="false">📜 แผนที่ A</button>
+    <button class="tab" role="tab" data-v="B" aria-selected="false">📜 แผนที่ B</button>
+  </div>
+
+  <section class="panel" id="view"></section>
+  <p class="sub" style="text-align:center">อยากเล่นวิหารใหม่ กด + ที่ “วิหารที่” จะได้คำและแผนที่ชุดใหม่ทันที</p>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น ล่าสมบัติคู่หู</h2>
+    <h3>🔧 เตรียมเครื่อง</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกเครื่องใส่ <b>รหัสห้อง วิหารที่ และชุดคำ</b> ให้ตรงกัน แล้วเช็กว่า <b>อีโมจิยืนยัน</b> ตรงกัน</span></li>
+      <li><b class="n">2</b><span>นักสำรวจคนหนึ่งเปิด <b>📜 แผนที่ A</b> อีกคนเปิด <b>📜 แผนที่ B</b> ห้ามให้อีกฝ่ายเห็น (เล่น 3–4 คน แบ่งเป็น 2 ทีม ทีมละแผนที่)</span></li>
+      <li><b class="n">3</b><span>เปิด <b>🗺️ กระดานกลาง</b> ไว้กลางโต๊ะ (มี 2 เครื่องก็เปิดในเครื่องใดก็ได้ กระดานไม่เผยแผนที่ของใคร)</span></li>
+    </ol>
+    <h3>📜 แผนที่บอกอะไร</h3>
+    <div class="box">
+      <p>💎 <b>ขุมทรัพย์</b> ห้องที่อยากให้คู่หูขุด (ฝั่งละ 10 ห้อง)</p>
+      <p>🐍 <b>รังงูพิษ</b> ถ้าคู่หูขุดห้องนี้ตอนเราใบ้ <b>ทั้งทีมแพ้ทันที</b> (ฝั่งละ 2 ห้อง)</p>
+      <p>⛺ <b>แคมป์พัก</b> เจอแล้วได้น้ำมันตะเกียงคืน 1 ตา (มี 2 ห้อง ทั้งสองแผนที่ตรงกัน)</p>
+      <p>🏜️ <b>ห้องว่าง</b> ขุดแล้วจบตา</p>
+      <p>แผนที่สองฝั่ง <b>ไม่เหมือนกัน</b> บางห้องมีสมบัติทั้งสองฝั่ง บางห้องเป็นสมบัติฝั่งหนึ่งแต่เป็นรังงูอีกฝั่ง รวมแล้วมีขุมทรัพย์ <b>16 ห้อง</b></p>
+    </div>
+    <h3>🎮 แต่ละตาเล่นยังไง</h3>
+    <ol>
+      <li><b class="n">1</b><span>กระดานบอกว่าตานี้ฝั่งไหนเป็น <b>คนใบ้</b> คนใบ้ดูแผนที่ตัวเอง แล้วพูด <b>คำใบ้หนึ่งคำ</b> พร้อมแตะ <b>ตัวเลข</b> บนกระดาน ว่าคำใบ้นี้หมายถึงขุมทรัพย์กี่ห้อง</span></li>
+      <li><b class="n">2</b><span>คู่หูขุดได้ไม่เกิน <b>ตัวเลข + 1 ห้อง</b> แตะคำบนกระดานทีละคำ ระบบตรวจกับแผนที่ของคนใบ้ให้</span></li>
+      <li><b class="n">3</b><span>💎 เจอสมบัติ ขุดต่อได้ · 🏜️ ห้องว่าง จบตา · ⛺ แคมป์ เติมน้ำมันแล้วจบตา · 🐍 รังงู แพ้ หรือกด <b>“พอแล้ว กลับแคมป์”</b> เพื่อหยุดเองก็ได้</span></li>
+      <li><b class="n">4</b><span>จบตาแล้วน้ำมันตะเกียงลด 1 แล้วสลับคนใบ้ ถ้าฝั่งไหนหาสมบัติของตัวเองครบแล้ว อีกฝั่งจะใบ้ต่อคนเดียว</span></li>
+      <li><b class="n">5</b><span>หาขุมทรัพย์ครบ <b>16 ห้อง</b> = ชนะ 🎉 ถ้าตะเกียงดับก่อน แต่ละฝั่งได้ <b>ขุดครั้งสุดท้ายคนละหนึ่งห้อง</b> โดยไม่มีคำใบ้ พลาดแม้แต่ห้องเดียวแพ้</span></li>
+    </ol>
+    <h3>🚫 กติกาคำใบ้</h3>
+    <div class="box alt">
+      <p>• คำใบ้ต้องเป็น <b>คำเดียว</b> ห้ามเป็นคำบนกระดาน หรือส่วนหนึ่งของคำบนกระดาน</p>
+      <p>• ห้ามทำท่าทาง ห้ามบอกตำแหน่ง ห้ามใบ้เรื่องจำนวนตัวอักษร</p>
+      <p>• ป้าย <b>A</b> หรือ <b>B</b> บนห้องแปลว่าเป็นห้องว่างในแผนที่ฝั่งนั้น แต่ยังอาจเป็นสมบัติของอีกฝั่งได้</p>
+      <p>• 🎴 <b>โหมดท้าทาย</b>: ทุกตาจะสุ่มข้อห้ามพิเศษ เช่น “คำใบ้ห้ามเป็นของกิน” คนใบ้ต้องทำตาม</p>
+    </div>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box">
+      <p>แผนที่ A มีสมบัติที่ห้อง <b>ทุเรียน</b>, <b>มะม่วง</b> และ <b>ตลาด</b></p>
+      <p>A พูดว่า <b>“ผลไม้”</b> แล้วแตะเลข <b>2</b> → B ขุดได้ไม่เกิน 3 ห้อง</p>
+      <p>B ขุด <b>ทุเรียน</b> 💎 ขุด <b>มะม่วง</b> 💎 แล้วใช้สิทธิ์ห้องที่สามเสี่ยงขุด <b>ตลาด</b> 💎 ได้ 3 ห้องในตาเดียว!</p>
+    </div>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว ออกสำรวจ 🔦</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const GEN=[...new Set(`แมว หมา ช้าง เสือ ลิง งู ปลา นก ไก่ หมู วัว ม้า กบ เต่า ปู กุ้ง ผึ้ง มด ยุง ผีเสื้อ ค้างคาว นกฮูก ไดโนเสาร์ มังกร ยูนิคอร์น ผี นางฟ้า แม่มด ราชา ราชินี เจ้าชาย ทหาร ตำรวจ หมอ พยาบาล ครู นักบิน ชาวนา โจรสลัด นินจา ซามูไร หุ่นยนต์ เอเลี่ยน นักบินอวกาศ ดวงจันทร์ ดวงอาทิตย์ ดาว ดาวอังคาร หลุมดำ จรวด เครื่องบิน รถไฟ เรือ จักรยาน ตุ๊กตุ๊ก มอเตอร์ไซค์ รถพยาบาล เฮลิคอปเตอร์ สะพาน ถนน อุโมงค์ ภูเขา ทะเล แม่น้ำ น้ำตก เกาะ ทะเลทราย ป่า ถ้ำ ภูเขาไฟ หิมะ ฝน ฟ้าผ่า รุ้ง ลม พายุ ไฟ น้ำแข็ง ทราย หิน เพชร ทอง เหล็ก แก้ว กระจก ประตู หน้าต่าง กุญแจ กล่อง กระเป๋า ร่ม หมวก รองเท้า ถุงมือ แว่นตา นาฬิกา แหวน มงกุฎ ดาบ โล่ ธนู ระเบิด กับดัก แผนที่ เข็มทิศ สมบัติ ปิรามิด ปราสาท วัด โรงเรียน โรงพยาบาล ตลาด ห้องสมุด สนามบิน คุก ธนาคาร โรงแรม ร้านกาแฟ ห้องครัว ห้องน้ำ เตียง หมอน ผ้าห่ม โต๊ะ เก้าอี้ ทีวี โทรศัพท์ คอมพิวเตอร์ กล้อง ไมค์ กีตาร์ กลอง เปียโน ระฆัง เทียน ไฟฉาย หลอดไฟ แบตเตอรี่ แม่เหล็ก เข็ม กรรไกร มีด ช้อน ตะเกียบ จาน ชาม ขวด หม้อ กระทะ เตาอบ ตู้เย็น ข้าว ก๋วยเตี๋ยว ไข่ ขนมปัง พิซซ่า ไอติม เค้ก ช็อกโกแลต น้ำผึ้ง เกลือ พริก กระเทียม มะนาว กล้วย มะม่วง ทุเรียน แตงโม สับปะรด มะพร้าว ส้ม แอปเปิล องุ่น สตรอว์เบอร์รี ข้าวโพด แครอท เห็ด ชา กาแฟ นม เบียร์ ไวน์ หัวใจ สมอง กระดูก เลือด ฟัน ตา หู จมูก มือ เท้า ผม ปอด ไต ตับ ยา เข็มฉีดยา วัคซีน ไวรัส หน้ากาก ผ้าพันแผล ฟุตบอล มวย ว่ายน้ำ โยคะ หมากรุก ไพ่ ลูกเต๋า ลูกโป่ง ว่าว ตุ๊กตา การ์ตูน หนัง เพลง ละคร ข่าว ภาพวาด รูปถ่าย จดหมาย หนังสือ ปากกา ดินสอ กระดาษ กระดาน การบ้าน ข้อสอบ เกรด ปริญญา เงินเดือน ภาษี เหรียญ ธนบัตร ของขวัญ งานแต่ง วันเกิด ปีใหม่ สงกรานต์ ลอยกระทง ฮาโลวีน คริสต์มาส ซานต้า ผีปอบ กระสือ พระ ครุฑ พญานาค ยักษ์ ฤๅษี ตำนาน ความฝัน ความลับ เวทมนตร์ คาถา ยาพิษ ปีศาจ เงา ภาพลวงตา เวลา อดีต อนาคต วงกลม สามเหลี่ยม สีแดง สีดำ สีขาว ตะวันตก ทิศเหนือ ฤดูร้อน ฤดูหนาว เช้า กลางคืน เสียง กลิ่น รสชาติ ความรัก ความกลัว เสียงหัวเราะ น้ำตา ฝันร้าย เพื่อน แฟน ศัตรู สายลับ นักสืบ ฆาตกร พยาน ศาล คุกกี้ หมากฝรั่ง ลูกอม ป๊อปคอร์น ชานม ส้มตำ หมูกระทะ ต้มยำ ซูชิ แฮมเบอร์เกอร์ กาว เทป ไม้บรรทัด เครื่องคิดเลข สะพานลอย ป้ายรถเมล์ ลิฟต์ บันได หลังคา สวน ดอกไม้ ต้นไม้ ใบไม้ หญ้า กระบองเพชร ไผ่ บัว กุหลาบ แอร์ พัดลม เครื่องซักผ้า ไมโครเวฟ หูฟัง ลำโพง เกม แชมป์ เหรียญทอง ถ้วยรางวัล สนาม เวที ผ้าม่าน หน้าจอ อินเทอร์เน็ต ไวไฟ รหัสผ่าน อีเมล กระรอก หมาป่า จระเข้ ยีราฟ ม้าลาย เพนกวิน วาฬ ฉลาม ปลาหมึก แมงมุม แมลงสาบ ไส้เดือน หอยทาก ตุ๊กแก นกยูง หงส์ อีกา กระต่าย หนู แพนด้า โคอาล่า จิงโจ้ อูฐ แรด ฮิปโป ค้อน ตะปู เลื่อย ไขควง สว่าน เชือก โซ่ ตาข่าย นกหวีด แตร ไวโอลิน แคน ระนาด ขลุ่ย ไม้กวาด ถังขยะ สบู่ แปรงสีฟัน ยาสีฟัน ผ้าเช็ดตัว ทิชชู่ ไม้แขวนเสื้อ ปลั๊ก สายชาร์จ รีโมท นาฬิกาปลุก ปฏิทิน กระปุกออมสิน บัตรประชาชน พาสปอร์ต ตั๋ว แท็กซี่ รถเมล์ รถไฟฟ้า เรือดำน้ำ ยานอวกาศ ดาวเทียม ดาวหาง อุกกาบาต กาแล็กซี โลก ขั้วโลก ทะเลสาบ หนองน้ำ ทุ่งนา สวนสัตว์ สวนสนุก ชายหาด ประภาคาร กังหันลม เขื่อน บ่อน้ำ น้ำพุร้อน ภูเขาน้ำแข็ง หมอก ฟ้าร้อง แผ่นดินไหว สึนามิ ไฟป่า ควัน ถ่าน ดอกไม้ไฟ ประทัด เทศกาล งานวัด ตลาดน้ำ ตลาดนัด ห้างสรรพสินค้า ร้านสะดวกซื้อ ร้านตัดผม ฟิตเนส คอนโด หอพัก คาราโอเกะ ปาร์ตี้ คอนเสิร์ต แฟชั่น นางแบบ ช่างภาพ นักร้อง นักแสดง ผู้กำกับ นักเขียน นักวิทยาศาสตร์ นักมายากล ตัวตลก ละครสัตว์ หมอดู ลูกแก้ว ราศี ลอตเตอรี่ เศรษฐี โจร ไฟแดง ทางม้าลาย ใบสั่ง กระท่อม เต็นท์ กองไฟ เข็มขัด กางเกง กระโปรง เสื้อกันหนาว ผ้าพันคอ ต่างหู สร้อย ลิปสติก น้ำหอม หวี กระจกเงา ไดอารี่ โปสการ์ด แสตมป์ ซองจดหมาย ไปรษณีย์ แผนผัง ปริศนา จิ๊กซอว์ เขาวงกต`.trim().split(/\s+/))];
+const MED=[...new Set(`ม้าม ตับอ่อน กระเพาะอาหาร ลำไส้ ไส้ติ่ง ไขสันหลัง เส้นประสาท กะโหลก ซี่โครง กระดูกสันหลัง ข้อเข่า กล้ามเนื้อ เอ็น ผิวหนัง เกล็ดเลือด เม็ดเลือดขาว ฮีโมโกลบิน ฮอร์โมน อินซูลิน อะดรีนาลีน ไทรอยด์ ต่อมใต้สมอง รก สะดือ ทารก ครรภ์ ไข้ ไอ จาม ผื่น บวม ช็อก ชัก โคม่า หอบหืด เบาหวาน ความดันสูง มะเร็ง เนื้องอก แบคทีเรีย เชื้อรา พยาธิ ยุงลาย ไข้เลือดออก มาลาเรีย วัณโรค ไข้หวัด อีสุกอีใส หัด ยาปฏิชีวนะ พาราเซตามอล แอสไพริน มอร์ฟีน ยาชา ยาสลบ เซรุ่ม น้ำเกลือ ออกซิเจน หูฟังแพทย์ ปรอทวัดไข้ เอกซเรย์ อัลตราซาวด์ คลื่นหัวใจ เครื่องช่วยหายใจ เครื่องกระตุกหัวใจ เฝือก ไม้ค้ำ รถเข็น เปลหาม ถุงมือยาง มีดผ่าตัด ไหมเย็บแผล ห้องผ่าตัด ไอซียู ห้องฉุกเฉิน วอร์ด ห้องแล็บ ร้านขายยา ราวด์ อยู่เวร อินเทิร์น อาจารย์ใหญ่ ซักประวัติ ตรวจร่างกาย วินิจฉัย ใบสั่งยา ใบรับรองแพทย์ ศัลยแพทย์ กุมารแพทย์ จิตแพทย์ ทันตแพทย์ เภสัชกร กายวิภาค สรีรวิทยา ชีวเคมี เภสัชวิทยา พยาธิวิทยา จุลชีววิทยา ภูมิคุ้มกัน พันธุกรรม ดีเอ็นเอ โครโมโซม เซลล์ ไมโทคอนเดรีย เอนไซม์ โปรตีน กลูโคส คอเลสเตอรอล วิตามิน แคลเซียม ธาตุเหล็ก เหงื่อ น้ำลาย ปัสสาวะ ชีพจร ลมหายใจ อุณหภูมิ ความเจ็บปวด ภูมิแพ้ แผลกดทับ กระดูกหัก แผลไฟไหม้ จมน้ำ งูกัด เสื้อกาวน์ ห้องเลกเชอร์ ข้อสอบ ใบประกอบวิชาชีพ หัวใจ สมอง กระดูก เลือด ฟัน ตา หู จมูก ปอด ไต ตับ ยา เข็มฉีดยา วัคซีน ไวรัส หน้ากาก ผ้าพันแผล หมอ พยาบาล รถพยาบาล โรงพยาบาล`.trim().split(/\s+/))];
+const PACK={gen:GEN,med:MED,mix:[...new Set([...GEN,...MED])]};
+const RULES=["คำใบ้ห้ามเป็นชื่อสัตว์","คำใบ้ต้องเป็นคำภาษาอังกฤษ","คำใบ้ต้องเป็นชื่อคนดังหรือตัวละคร","คำใบ้ต้องมีพยางค์เดียว","คำใบ้ห้ามเป็นของกิน","คำใบ้ต้องเป็นชื่อสถานที่","คำใบ้ต้องเป็นคำกริยา (คำแสดงการกระทำ)","คำใบ้ต้องเป็นสิ่งที่มองเห็นได้ในห้องนี้ตอนนี้","ตัวเลขห้ามเกิน 2","คำใบ้ต้องเป็นชื่อเพลง หนัง หรือการ์ตูน","คำใบ้ต้องมีตัว ร อยู่ในคำ","คำใบ้ต้องเป็นอาชีพ","คำใบ้ต้องเกี่ยวกับมหาลัย","คำใบ้ต้องเป็นคำที่มีความหมายในทางลบ","ไม่มีข้อห้าม พักหายใจได้ 😌"];
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const rep=(x,n)=>Array(n).fill(x);
+// [A,B]: t treasure, x snake nest, e empty room, c camp
+const PAIRS=[...rep('tt',4),...rep('te',5),'tx',...rep('et',5),'xt','xe','ex',...rep('ee',10),'cc','cc'];
+const ICON={t:'💎',x:'🐍',e:'',c:'⛺'};
+const S={code:'',game:1,pack:'mix',oil:10,chal:false,view:'board'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('trs-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('trs-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.pack}|t${S.game}`;
+function deal(){const words=shuffle(PACK[S.pack],rng(base()+'|w')).slice(0,30);const keys=shuffle(PAIRS,rng(base()+'|k'));return {words,keys}}
+const bkey=()=>'trs-b|'+base()+'|o'+S.oil+(S.chal?'|c':'');
+function fresh(){return {found:[],camps:[],by:{},oil:S.oil,giver:'A',over:null,final:null,turn:1,last:'',num:null,left:0}}
+let B=fresh(),peek=false,marks={},showAll=false;
+function loadB(){B=fresh();try{const s=JSON.parse(localStorage.getItem(bkey())||'null');if(s)B=Object.assign(fresh(),s)}catch(e){}}
+function saveB(){try{localStorage.setItem(bkey(),JSON.stringify(B))}catch(e){}}
+function loadM(){marks={};try{marks=JSON.parse(localStorage.getItem('trs-m|'+base()+'|'+S.view)||'{}')}catch(e){}}
+function saveM(){try{localStorage.setItem('trs-m|'+base()+'|'+S.view,JSON.stringify(marks))}catch(e){}}
+const si=s=>s==='A'?0:1, other=s=>s==='A'?'B':'A';
+const total=D=>D.keys.filter(k=>k.includes('t')).length;
+const remain=(D,s)=>D.keys.filter((k,i)=>k[si(s)]==='t'&&!B.found.includes(i)).length;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rule(){return RULES[Math.floor(rng(base()+'|rule'+B.turn)()*RULES.length)]}
+function checkWin(D){if(B.found.length>=total(D)){B.over='win';B.last='🎉 ขุดเจอขุมทรัพย์ครบ 16 ห้องแล้ว!';return true}return false}
+function endTurn(D,why){
+  if(B.over)return;
+  B.oil--;B.num=null;B.left=0;B.last=why||'';
+  if(B.oil<=0){B.oil=0;const order=['A','B'].filter(s=>remain(D,s)>0);B.final=order.length?order:null;if(!B.final){B.over='lose'}else{B.giver=B.final[0];B.last+=' 🕯️ ตะเกียงดับ! เหลือโอกาสขุดครั้งสุดท้าย'}}
+  else{const o=other(B.giver);B.giver=remain(D,o)>0?o:B.giver;B.turn++}
+}
+function finalStep(D){B.final.shift();while(B.final.length&&remain(D,B.final[0])===0)B.final.shift();if(!B.final.length){B.final=null;B.over='lose';B.last+=' ตะเกียงดับก่อนหาครบ 😢'}else B.giver=B.final[0]}
+function dig(i){
+  const D=deal();if(B.over||B.found.includes(i)||B.camps.includes(i))return;
+  if(!B.final&&B.num===null){B.last='ให้คนใบ้แตะตัวเลขก่อนเริ่มขุด';render();return}
+  const g=B.giver,k=D.keys[i][si(g)],w=D.words[i];
+  if(!B.final&&(B.by[i]||[]).includes(g)){B.last=`“${w}” เป็นห้องว่างในแผนที่ ${g} อยู่แล้ว ลองห้องอื่น`;render();return}
+  if(B.final){
+    if(k==='t'){B.found.push(i);B.last=`💎 “${w}” ขุดเจอสมบัติ!`;if(!checkWin(D))finalStep(D)}
+    else{B.over='lose';B.last=`${k==='x'?'🐍 รังงูพิษ':'🏜️ ห้องว่าง'}! โอกาสสุดท้ายพลาด`}
+    saveB();render();return}
+  if(k==='t'){B.found.push(i);B.left--;B.last=`💎 “${w}” เจอสมบัติ!`;
+    if(!checkWin(D)){if(remain(D,g)===0)endTurn(D,`💎 “${w}” เจอสมบัติ แผนที่ ${g} หาครบแล้ว`);else if(B.left<=0)endTurn(D,`💎 “${w}” เจอสมบัติ ใช้สิทธิ์ขุดครบแล้ว`);else B.last+=` ขุดต่อได้อีก ${B.left} ห้อง`}}
+  else if(k==='x'){B.over='lose';B.last=`🐍 “${w}” คือรังงูพิษในแผนที่ ${g}!`}
+  else if(k==='c'){B.camps.push(i);B.oil++;endTurn(D,`⛺ “${w}” คือแคมป์! เติมน้ำมันแล้วพักจบตา (ตานี้ไม่เสียน้ำมัน)`)}
+  else{B.by[i]=[...(B.by[i]||[]),g];endTurn(D,`🏜️ “${w}” เป็นห้องว่างในแผนที่ ${g} จบตา`)}
+  saveB();render();
+}
+function vBoard(D){
+  const col={t:'#c9901a',x:'#a02a3d',e:'#9c8e6c',c:'#2f8a84'};
+  const tiles=D.words.map((w,i)=>{
+    const f=B.found.includes(i),cp=B.camps.includes(i),by=B.by[i]||[];
+    if(showAll&&B.over){const [a,b]=D.keys[i];return `<button class="tile split" disabled style="--a:${col[a]};--b:${col[b]}" title="A ${a} B ${b}">${esc(w)}</button>`}
+    const dim=!f&&by.includes('A')&&by.includes('B');
+    return `<button class="tile ${f?'found':''} ${cp?'camp':''} ${dim?'dim':''}" data-i="${i}">${by.length&&!f?`<span class="tk">${by.map(s=>`<span>${s}</span>`).join('')}</span>`:''}${f?'💎 ':cp?'⛺ ':''}${esc(w)}</button>`}).join('');
+  const oil=Array.from({length:S.oil+2},(_,k)=>k<B.oil?'<i></i>':k<S.oil?'<i class="off"></i>':'').join('');
+  let turn='',nums='';
+  if(!B.over){
+    if(B.final)turn=`🕯️ <b>โอกาสสุดท้าย</b> · ฝั่ง <b>${other(B.giver)}</b> ขุดหนึ่งห้อง (ตรวจกับแผนที่ <b>${B.giver}</b>) ไม่มีคำใบ้`;
+    else if(B.num===null){turn=`ตาที่ ${B.turn} · คนใบ้ฝั่ง <b>${B.giver}</b> พูดคำใบ้ แล้วแตะตัวเลข`;nums=`<div class="nums">${[1,2,3,4,5].map(n=>`<button class="btn go" data-n="${n}">${n}</button>`).join('')}</div>`}
+    else turn=`ตาที่ ${B.turn} · ฝั่ง <b>${other(B.giver)}</b> ขุดได้อีก <b>${B.left}</b> ห้อง (ใบ้เลข ${B.num})`;
+  }
+  return `<div class="bar"><span class="chip gold">💎 ${B.found.length}/${total(D)}</span><span class="chip oil" title="น้ำมันตะเกียง">🔦 ${oil} ${B.oil}</span><span class="chip">A เหลือ ${remain(D,'A')} · B เหลือ ${remain(D,'B')}</span></div>
+  <p class="turn">${turn}</p>
+  ${S.chal&&!B.over&&!B.final?`<p class="rule">🎴 ข้อห้ามตานี้: ${esc(rule())}</p>`:''}
+  ${nums}
+  <div class="board">${tiles}</div>
+  <p class="msg">${esc(B.last)}</p>
+  ${B.over?`<div class="end ${B.over}">${B.over==='win'?'🏆 ชนะ! ทีมนักสำรวจขนสมบัติกลับบ้านได้ครบ':'💀 การสำรวจล้มเหลว ลองวิหารใหม่!'}</div>`:''}
+  <div class="acts">
+    ${B.over?`<button class="btn" id="showAll">${showAll?'🙈 ซ่อนเฉลย':'👀 ดูเฉลยทั้งสองแผนที่'}</button><button class="btn go" id="nextGame">วิหารถัดไป →</button>`:
+    `<button class="btn go" id="endTurn" ${B.final||B.num===null?'disabled':''}>⛺ พอแล้ว กลับแคมป์</button><button class="btn" id="swap" ${B.final||B.num!==null?'disabled':''}>🔄 สลับคนใบ้</button>`}
+    <button class="btn" id="resetB">↺ เริ่มวิหารนี้ใหม่</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--gold)"></i>สมบัติที่เจอแล้ว</span><span><i style="background:var(--camp)"></i>แคมป์</span><span><b style="background:var(--ink);color:var(--cream);border-radius:4px;padding:0 4px;font-size:11px">A</b>/<b style="background:var(--ink);color:var(--cream);border-radius:4px;padding:0 4px;font-size:11px">B</b> ห้องว่างในแผนที่ฝั่งนั้น</span>${B.over&&showAll?'<span>เฉลย: มุมซ้ายบน = แผนที่ A · มุมขวาล่าง = แผนที่ B (ทอง = สมบัติ แดง = งู เขียว = แคมป์)</span>':''}</div>`;
+}
+function vKey(D,s){
+  if(!peek)return `<div class="cover" id="peek" role="button" tabindex="0"><div><b>📜 แผนที่ลับฝั่ง ${s}</b>แตะเพื่อกางแผนที่ · อย่าให้อีกฝ่ายเห็นจอ</div></div>`;
+  const ix=si(s);
+  const tiles=D.words.map((w,i)=>{const k=D.keys[i][ix];return `<button class="tile k-${k} ${marks[i]?'done':''}" data-m="${i}">${ICON[k]?ICON[k]+' ':''}${esc(w)}</button>`}).join('');
+  return `<div class="bar"><span class="chip gold">💎 สมบัติของคุณ 10 ห้อง</span><span class="chip" style="background:var(--snake)">🐍 รังงู 2 ห้อง</span><span class="chip" style="background:var(--camp)">⛺ แคมป์ 2 ห้อง</span></div>
+  <div class="board">${tiles}</div>
+  <div class="legend"><span>แตะห้องเพื่อขีดฆ่าห้องที่ขุดไปแล้ว (จดเองในเครื่องนี้)</span></div>
+  <div class="acts"><button class="btn" id="hideKey">🙈 ม้วนแผนที่เก็บ</button><button class="btn" id="clearM">ล้างขีดฆ่า</button></div>`;
+}
+function render(){
+  $('#code').value=S.code;$('#game').value=S.game;$('#pack').value=S.pack;$('#oilSel').value=S.oil;$('#chal').checked=S.chal;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===S.view));
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#view').innerHTML='<div class="cover"><div><b>ใส่รหัสห้องก่อน</b>อย่างน้อย 3 ตัวอักษร ทุกเครื่องใช้รหัสเดียวกัน หรือกด 🎲 สุ่ม แล้วบอกเพื่อน</div></div>';return}
+  const r=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(r()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ ห้อง <b>${esc(norm(S.code))}</b> · วิหารที่ ${S.game} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  const D=deal();$('#view').innerHTML=S.view==='board'?vBoard(D):vKey(D,S.view);
+}
+function reload(){loadB();loadM();peek=false;showAll=false;render()}
+$('#code').addEventListener('input',e=>{S.code=e.target.value;save();loadB();loadM();peek=false;showAll=false;render();$('#code').focus()});
+$('#newCode').onclick=()=>{const w=['GOLD','JADE','RUBY','TOMB','LOTUS','TIGER','COMET','INCA'];S.code=w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90));S.game=1;save();reload()};
+$('#game').onchange=e=>{S.game=Math.max(1,parseInt(e.target.value)||1);save();reload()};
+$('#gMinus').onclick=()=>{S.game=Math.max(1,S.game-1);save();reload()};
+$('#gPlus').onclick=()=>{S.game++;save();reload()};
+$('#pack').onchange=e=>{S.pack=e.target.value;save();reload()};
+$('#oilSel').onchange=e=>{S.oil=+e.target.value;save();reload()};
+$('#chal').onchange=e=>{S.chal=e.target.checked;save();reload()};
+document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('[data-v]');if(!t)return;S.view=t.dataset.v;save();loadM();peek=false;render()};
+let armed=0;
+$('#view').addEventListener('click',e=>{
+  if(!ready())return;const D=deal();
+  const t=e.target.closest('[data-i]');if(t){dig(+t.dataset.i);return}
+  const n=e.target.closest('[data-n]');if(n){B.num=+n.dataset.n;B.left=B.num+1;B.last=`คนใบ้ฝั่ง ${B.giver} ใบ้เลข ${B.num} ขุดได้ไม่เกิน ${B.left} ห้อง`;saveB();render();return}
+  const m=e.target.closest('[data-m]');if(m){const i=m.dataset.m;marks[i]?delete marks[i]:marks[i]=1;saveM();render();return}
+  if(e.target.closest('#peek')){peek=true;render();return}
+  const id=e.target.closest('button')?.id;
+  if(id==='hideKey'){peek=false;render()}
+  if(id==='clearM'){marks={};saveM();render()}
+  if(id==='endTurn'){endTurn(D,`ฝั่ง ${other(B.giver)} ขอกลับแคมป์ จบตา`);saveB();render()}
+  if(id==='swap'){B.giver=other(B.giver);B.last=`สลับให้ฝั่ง ${B.giver} เป็นคนใบ้`;saveB();render()}
+  if(id==='resetB'){const now=Date.now();if(now-armed<3000){armed=0;B=fresh();saveB();showAll=false;render()}else{armed=now;B.last='แตะ “เริ่มวิหารนี้ใหม่” อีกครั้งภายใน 3 วินาทีเพื่อยืนยัน';render()}}
+  if(id==='showAll'){showAll=!showAll;render()}
+  if(id==='nextGame'){S.game++;save();reload()}
+});
+$('#view').addEventListener('keydown',e=>{if(e.target.id==='peek'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();peek=true;render()}});
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('trs-skip','1'):localStorage.removeItem('trs-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('trs-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('trs-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('trs-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+setFs(fs);loadB();loadM();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('trs-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

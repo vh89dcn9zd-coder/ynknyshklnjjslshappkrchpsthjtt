@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใครแต่งเรื่อง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: วงเล่าเรื่องยามดึก อบอุ่น ขำ และระแวงเบา ๆ ว่าใครกำลังโม้
+IDEA: ไมโครโฟนบนเวทีเล่าเรื่อง กับซองคำสั่งลับที่บอกว่าคุณต้องพูดความจริงหรือแต่งเรื่อง
+PICTURE: การ์ดหัวข้อเรื่องตัวใหญ่ ซองคำสั่งลับแตะเปิด และลำดับคนเล่าพร้อมนาฬิกา
+COLOUR and TYPE: แดงม่านเวทีเข้ม ครีม ทองไฟสปอตไลต์ / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า (ย่อได้) → หัวข้อ → ซองคำสั่ง → ลำดับเล่า + นาฬิกา → เฉลย
+*/
+:root{--fs:1;color-scheme:dark;--bg:#2a0d14;--panel:#3a1520;--line:#5a2633;--cream:#fbf1de;--ink:#24130f;--gold:#f6c453;--rose:#ff6f7d;--teal:#56c9b5;--muted:#e0bfc4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(700px 420px at 50% -6%,#7a2a37 0,var(--bg) 62%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#f3dfe2}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#200a10;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#4a1c28;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.env:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:calc(15px*var(--fs))}
+.toggle input{width:22px;height:22px;min-height:22px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #7a3a48;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.resume{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:12px;background:#5a1f2b;border:1px solid #8a3446}
+.topic{background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,4vw,28px);text-align:center;box-shadow:0 20px 40px -18px #000c;margin-bottom:14px}
+.topic small{display:block;font:600 calc(13px*var(--fs)) Mitr;color:#8a5a50;letter-spacing:.5px}
+.topic .q{font:600 calc(clamp(22px,5vw,32px)*var(--fs))/1.25 Mitr;margin:8px 0 6px;text-wrap:balance}
+.topic .cat{display:inline-block;font:600 calc(13px*var(--fs)) Mitr;background:#f3dcc0;border-radius:999px;padding:2px 12px}
+.env{border-radius:20px;background:repeating-linear-gradient(135deg,#f0e2c6 0 18px,#f6ead3 18px 36px);color:var(--ink);min-height:200px;display:grid;place-items:center;text-align:center;padding:22px;cursor:pointer;user-select:none}
+.env.open{background:var(--cream)}
+.env .stamp{font:600 calc(18px*var(--fs)) Mitr;color:#b02a3a;border:3px solid #b02a3a;border-radius:8px;padding:3px 12px;transform:rotate(-5deg);display:inline-block;margin-bottom:10px}
+.env .big{font:600 calc(clamp(26px,6vw,36px)*var(--fs))/1.15 Mitr;margin:4px 0}
+.env.fake .big{color:#c42b3d}.env.true .big{color:#1f8a6f}
+.env .tip{font-size:calc(15px*var(--fs));color:#5a4038;max-width:42ch;margin:8px auto 0}
+.env .word{display:inline-block;margin-top:10px;font:600 calc(16px*var(--fs)) Mitr;background:var(--ink);color:var(--cream);border-radius:999px;padding:4px 14px}
+.env .hint{font-size:calc(13px*var(--fs));color:#8a6a60;margin-top:8px}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.seat{font:600 calc(14px*var(--fs)) Mitr;border-radius:999px;padding:4px 12px;background:#4a1c28;border:1px solid var(--line)}
+.seat.now{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.seat.done{opacity:.45;text-decoration:line-through}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clock{font:600 calc(clamp(48px,13vw,76px)*var(--fs))/1 Mitr;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--rose)}
+.phase{font:600 calc(16px*var(--fs)) Mitr;margin:0 0 6px;color:var(--gold)}
+.ans{margin-top:12px;border-radius:14px;background:#1e3b35;border:1px solid #2f6b5f;padding:14px 16px}
+.ans b{color:#a8f0df}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:560px;background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #ecd9c0;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#b02a3a;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff1dc;border:1.5px dashed #c98d2c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e3f5f0;border-color:#2f9c86}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#5a4a44;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#16060a;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(420px 320px at 50% 0,rgba(255,240,200,.16),transparent 70%),radial-gradient(700px 420px at 50% -6%,#7a2a37 0,#2a0d14 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#f6c453;color:#24130f;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(246,196,83,.45)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+.th-top{position:relative;z-index:1;height:34px;background:repeating-linear-gradient(90deg,#5c0f1d 0 22px,#821a2c 22px 44px);border-bottom:4px solid #f3c14b;box-shadow:0 6px 14px rgba(0,0,0,.45)}.th-top::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:4px;background:radial-gradient(circle at 11px 0,#821a2c 10px,transparent 11px) 0 0/22px 14px repeat-x}
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#f6c45333,#7a2a37);border:2px solid #f6c45388;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#f7e5ea;--panel:#f4e0e6;--line:#edd4da;--cream:#4c3407;--ink:#24130f;--gold:#f6c453;--rose:#ff6f7d;--teal:#56c9b5;--muted:#51262c}
+html.light body{background:radial-gradient(700px 420px at 50% -6%,#ecc7cd 0,#f7e5ea 62%);color:#4c3407}
+html.light h1 span{color:#a57405}
+html.light .sub{color:#51262c}
+html.light .panel{background:#f4e0e6;border:1px solid #edd4da}
+html.light #setp summary b{color:#a57405}
+html.light .f label{color:#41171d}
+html.light input,html.light select{border:1.5px solid #edd4da;background:#f8e9ed;color:#4c3407}
+html.light .btn{border:1.5px solid #edd4da;background:#f1dae0;color:#4c3407}
+html.light .btn.go{background:#f6c453;border-color:#f6c453;color:#24130f}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .env:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #e5c8ce}
+html.light .check small{color:#51262c}
+html.light .resume{background:#f0d3d9;border:1px solid #e8c1c9}
+html.light .topic{background:#fbf1de;color:#24130f}
+html.light .topic small{color:#8a5a50}
+html.light .topic .cat{background:#f3dcc0}
+html.light .env{background:repeating-linear-gradient(135deg,#f0e2c6 0 18px,#f6ead3 18px 36px);color:#24130f}
+html.light .env.open{background:#fbf1de}
+html.light .env .stamp{color:#b02a3a;border:3px solid #e9b5bb}
+html.light .env.fake .big{color:#c42b3d}
+html.light .env.true .big{color:#1f8a6f}
+html.light .env .tip{color:#5a4038}
+html.light .env .word{background:#f6ebe8;color:#4c3407}
+html.light .env .hint{color:#8a6a60}
+html.light .seat{background:#f1dae0;border:1px solid #edd4da}
+html.light .seat.now{background:#f6c453;color:#24130f;border-color:#f6c453}
+html.light .clock.low{color:#94000e}
+html.light .phase{color:#a57405}
+html.light .ans{background:#e0efec;border:1px solid #cde9e4}
+html.light .ans b{color:#106b55}
+html.light .modal{background:#000b}
+html.light .mbox{background:#fbf1de;color:#24130f}
+html.light .mbox ol li{background:#fff;border:1.5px solid #ecd9c0}
+html.light .mbox ol li b.n{background:#e9b5bb;color:#1f1f1f}
+html.light .box{background:#fff1dc;border:1.5px dashed #c98d2c}
+html.light .box.alt{background:#e3f5f0;border-color:#baeae0}
+html.light .mbox label{color:#5a4a44}
+html.light .fsz{background:#faedf0;border:1px solid #edd4da}
+html.light .fsz button{border:0;background:transparent;color:#4c3407}
+html.light body{background:radial-gradient(420px 320px at 50% 0,rgba(255,240,200,.16),transparent 70%),radial-gradient(700px 420px at 50% -6%,#ecc7cd 0,#f7e5ea 62%) !important}
+html.light .th-rib{background:#f6c453;color:#24130f}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-top{background:repeating-linear-gradient(90deg,#f3d6db 0 22px,#efc7ce 22px 44px);border-bottom:4px solid #f3c14b}
+html.light .th-top::after{background:radial-gradient(circle at 11px 0,#efc7ce 10px,transparent 11px) 0 0/22px 14px repeat-x}
+html.light .th-hero{background:linear-gradient(135deg,#f6c45333,#ecc7cd);border:2px solid #f6c45388}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">🎤</span><span style="left:88%;top:12%;animation-delay:0.9s">🎭</span><span style="left:6%;top:44%;animation-delay:1.8s">💬</span><span style="left:90%;top:50%;animation-delay:2.7s">✨</span><span style="left:46%;top:4%;animation-delay:3.6s">🎬</span><span style="left:3%;top:82%;animation-delay:4.5s">🍿</span><span style="left:84%;top:86%;animation-delay:5.4s">🎙️</span><span style="left:52%;top:94%;animation-delay:6.3s">🌟</span></div>
+<div class="th-top" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">🎭 ขึ้นเวทีเล่าเรื่อง</div>
+<h1>🎤 ใครแต่ง<span>เรื่อง</span></h1>
+      <p class="sub">ทุกคนเล่าเรื่องจริงจากชีวิตตัวเองตามหัวข้อ แต่มีบางคนได้คำสั่งลับให้แต่งเรื่องขึ้นมา จับให้ได้ว่าใคร</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🎤</span><span>🎭</span><span>🍿</span><span>💬</span><span>🌟</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น แก๊งหมอปี2"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="mode">คนแต่งเรื่องต่อรอบ</label><select id="mode"><option value="1">1 คน</option><option value="2">2 คน (แนะนำเมื่อ 6 คนขึ้นไป)</option><option value="r">🎲 ไม่บอกว่ากี่คน (อาจไม่มีเลย หรือหลายคน)</option></select></div>
+      <div class="f"><label for="pack">หมวดหัวข้อ</label><select id="pack"><option value="mix">🎯 ผสม</option><option value="gen">🌏 ชีวิตทั่วไป</option><option value="med">🩺 ชีวิตสายแพทย์</option></select></div>
+      <div class="f"><label for="secs">เวลาเล่าต่อคน</label><select id="secs"><option value="45">45 วินาที</option><option value="60" selected>1 นาที</option><option value="90">1 นาทีครึ่ง</option><option value="120">2 นาที</option></select></div>
+      <div class="f"><label for="round">รอบที่</label><div class="step"><button class="btn sm" id="rMinus" aria-label="รอบก่อนหน้า">−</button><input id="round" inputmode="numeric" value="1"><button class="btn sm" id="rPlus" aria-label="รอบถัดไป">+</button></div></div>
+      <div class="f full"><label class="toggle"><input type="checkbox" id="wordOn"> 🎯 โหมดคำลับ: ทุกคนได้คำลับหนึ่งคำที่ต้องแทรกในเรื่องให้เนียน</label></div>
+    </div>
+    <div class="resume" id="resume"></div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small id="cap"></small></div>
+  </details>
+
+  <section class="topic" id="topic"></section>
+  <div class="row" style="justify-content:center;margin:-4px 0 14px"><button class="btn" id="skip">⏭ ข้ามหัวข้อนี้</button></div>
+
+  <section class="panel">
+    <h2>🔒 คำสั่งลับของคุณ</h2>
+    <div class="env" id="env" role="button" tabindex="0" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <p class="phase" id="phase"></p>
+    <div class="order" id="order"></div>
+    <div class="timer"><div class="clock" id="clock">01:00</div><div class="row" style="flex-wrap:wrap"><button class="btn go" id="tStart">▶ เริ่มเล่า</button><button class="btn" id="tNext">คนถัดไป ⏭</button></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>🗳️ โหวตแล้วเฉลย</h2>
+    <div class="row" style="flex-wrap:wrap"><button class="btn" id="reveal">👀 เฉลยรอบนี้</button><button class="btn go" id="next">รอบถัดไป →</button></div>
+    <div id="ans"></div>
+  </section>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น ใครแต่งเรื่อง</h2>
+    <h3>🔧 เริ่มเกม</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกคนเปิดหน้านี้บนมือถือตัวเอง ใส่ <b>รหัสแก๊ง จำนวนผู้เล่น โหมด หมวด และรอบที่</b> ให้ตรงกัน แล้วเช็ก <b>อีโมจิยืนยัน</b></span></li>
+      <li><b class="n">2</b><span>แต่ละคนเลือก <b>เลขที่นั่งไม่ซ้ำกัน</b> (นับวนรอบวง)</span></li>
+      <li><b class="n">3</b><span>ทุกคนเห็น <b>หัวข้อเดียวกัน</b> เช่น “ครั้งที่ทักผิดคน” แล้วแตะซองดู <b>คำสั่งลับ</b> คนเดียว ว่าต้อง <b>🟢 เล่าเรื่องจริง</b> หรือ <b>🔴 แต่งเรื่อง</b></span></li>
+    </ol>
+    <h3>🎤 ระหว่างเล่า</h3>
+    <ol>
+      <li><b class="n">1</b><span>เล่าตามลำดับที่ขึ้นบนจอ คนละไม่เกินเวลาที่ตั้งไว้ กด <b>▶ เริ่มเล่า</b> แล้วกด <b>คนถัดไป</b> เมื่อเล่าจบ</span></li>
+      <li><b class="n">2</b><span>เล่าจบแต่ละคน คนอื่น <b>ถามจี้ได้คนละ 1 คำถาม</b> เช่น “ตอนนั้นใส่เสื้อสีอะไร” คนแต่งต้องตอบให้เนียน คนเล่าจริงก็ต้องตอบให้น่าเชื่อ</span></li>
+      <li><b class="n">3</b><span>เล่าครบทุกคน นับ 3 แล้ว <b>ชี้พร้อมกัน</b> ว่าคิดว่าใครแต่ง จากนั้นกด <b>👀 เฉลยรอบนี้</b></span></li>
+    </ol>
+    <h3>🏆 คะแนนแนะนำ</h3>
+    <div class="box">
+      <p>• ชี้ถูกว่าใครแต่ง <b>+1</b></p>
+      <p>• คนแต่งเรื่อง: มีคนเชื่อว่าเป็นเรื่องจริงกี่คน ได้คนละ <b>+1</b> (หลอกได้ทั้งวงรับโบนัสอีก +2)</p>
+      <p>• คนเล่าจริงที่โดนชี้ว่าแต่ง: <b>+1</b> ปลอบใจ เพราะชีวิตจริงน่าเหลือเชื่อเกินไป 😆</p>
+      <p>• 🎯 โหมดคำลับ: เดาคำลับของคนอื่นถูก <b>+1</b> ถ้าไม่มีใครเดาคำลับของเราออก เราได้ <b>+1</b></p>
+    </div>
+    <h3>💡 เคล็ดลับ</h3>
+    <div class="box alt">
+      <p>• คนเล่าจริง ถ้าไม่มีประสบการณ์ตรงหัวข้อ ให้เล่าเรื่องที่ใกล้เคียงที่สุด แต่ต้องเป็นเรื่องจริง</p>
+      <p>• คนแต่ง ใส่รายละเอียดเล็ก ๆ อย่างชื่อร้าน สีเสื้อ หรือเวลา ให้ฟังดูจริง แต่อย่าเยอะจนน่าสงสัย</p>
+      <p>• โหมด <b>🎲 ไม่บอกว่ากี่คน</b> บางรอบอาจไม่มีคนแต่งเลย บางรอบอาจแต่งกันครึ่งวง ใครคิดมากเกินไปจะแพ้</p>
+      <p>• เล่นได้ไม่ซ้ำหัวข้อนาน ๆ: ใช้ <b>รหัสแก๊งเดิม</b> ทุกครั้ง แล้วเล่น <b>รอบต่อจากครั้งก่อน</b> เครื่องจะเตือนว่าเล่นถึงรอบไหนแล้ว หัวข้อจะไม่ซ้ำจนกว่าจะเล่นครบทุกหัวข้อในหมวด</p>
+      <p>• เคารพกันเสมอ เรื่องไหนไม่อยากเล่า เปลี่ยนเป็นเรื่องใกล้เคียงที่สบายใจได้ ไม่มีใครต้องเปิดเผยเกินที่อยากเล่า</p>
+      <p>• <b>⏭ ข้ามหัวข้อ</b>: ถ้าใครไม่อยากเล่าหัวข้อนี้ บอกวงได้เลยโดยไม่ต้องอธิบายเหตุผล แล้วให้ <b>ทุกคนกด “ข้ามหัวข้อนี้” พร้อมกัน</b> จะได้หัวข้อใหม่และสุ่มคนแต่งใหม่ทันที (หัวข้อที่ข้ามจะไม่วนกลับมาจนกว่าจะเล่นครบทุกหัวข้อ)</p>
+    </div>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เริ่มเล่าเลย 🎤</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const GEN=[
+["🧸 วัยเด็ก","ของเล่นชิ้นที่รักที่สุดตอนเด็ก และตอนนี้มันอยู่ที่ไหน"],["🧸 วัยเด็ก","ครั้งแรกที่โดนพ่อแม่ดุหนักที่สุด"],["🧸 วัยเด็ก","ความเชื่อแปลก ๆ ตอนเด็กที่เพิ่งรู้ว่าไม่จริง"],["🧸 วัยเด็ก","ตอนเด็กฝันอยากเป็นอะไร แล้วทำไมเปลี่ยนใจ"],["🧸 วัยเด็ก","ครั้งที่พลัดหลงหรือหลงทาง"],["🧸 วัยเด็ก","ขนมหน้าโรงเรียนที่ติดใจที่สุด"],["🧸 วัยเด็ก","การ์ตูนหรือรายการที่เคยติดงอมแงม"],["🧸 วัยเด็ก","ครั้งแรกที่ขี่จักรยานหรือว่ายน้ำเป็น"],["🧸 วัยเด็ก","สัตว์เลี้ยงตัวแรกในชีวิต"],["🧸 วัยเด็ก","แผลเป็นที่มีเรื่องเล่า"],["🧸 วัยเด็ก","วันเกิดที่จำได้มากที่สุด"],["🧸 วัยเด็ก","ฉายาตอนเด็กและที่มาของมัน"],["🧸 วัยเด็ก","สิ่งที่แอบทำตอนพ่อแม่ไม่อยู่บ้าน"],["🧸 วัยเด็ก","ครั้งแรกที่ไปทะเลหรือภูเขา"],["🧸 วัยเด็ก","เกมที่เล่นกับเพื่อนในซอยบ่อยที่สุด"],
+["🏫 สมัยเรียน","ครูที่จำได้ไม่มีวันลืม"],["🏫 สมัยเรียน","ครั้งที่โดนทำโทษที่โรงเรียน"],["🏫 สมัยเรียน","วิชาที่เกลียดที่สุดและเพราะอะไร"],["🏫 สมัยเรียน","เหตุการณ์วันกีฬาสีที่จำได้"],["🏫 สมัยเรียน","ทัศนศึกษาที่วุ่นวายที่สุด"],["🏫 สมัยเรียน","เพื่อนสนิทคนแรกและเจอกันยังไง"],["🏫 สมัยเรียน","ครั้งที่โดดเรียนหรือเกือบโดด"],["🏫 สมัยเรียน","ข้อสอบที่ทำแย่ที่สุดในชีวิต"],["🏫 สมัยเรียน","ชมรมหรือกิจกรรมที่เคยเข้า"],["🏫 สมัยเรียน","เหตุการณ์ขายหน้าหน้าเสาธง"],["🏫 สมัยเรียน","ข้ออ้างตอนทำการบ้านไม่ทัน"],["🏫 สมัยเรียน","วันที่ตื่นสายที่สุดและเกิดอะไรขึ้น"],["🏫 สมัยเรียน","รางวัลแรกที่เคยได้รับ"],["🏫 สมัยเรียน","ค่ายที่เคยไปแล้วจำได้ที่สุด"],["🏫 สมัยเรียน","เรื่องวุ่น ๆ ในห้องเรียนช่วงมัธยม"],
+["🎓 มหาลัย","คืนก่อนสอบที่โหดที่สุด"],["🎓 มหาลัย","กิจกรรมรับน้องที่จำได้"],["🎓 มหาลัย","คืนแรกที่อยู่หอหรืออยู่คนเดียว"],["🎓 มหาลัย","รูมเมตหรือเพื่อนร่วมห้องที่มีนิสัยแปลก"],["🎓 มหาลัย","งานกลุ่มที่ต้องทำแทบคนเดียว"],["🎓 มหาลัย","เมนูประจำช่วงสิ้นเดือน"],["🎓 มหาลัย","ครั้งที่หลับในห้องเรียนแล้วโดนจับได้"],["🎓 มหาลัย","อาจารย์ที่มีคำพูดเด็ดจนจำได้"],["🎓 มหาลัย","การนำเสนองานที่พังที่สุด"],["🎓 มหาลัย","ครั้งที่ลืมส่งงานหรือส่งผิดไฟล์"],
+["💘 ความรัก","เดตแรกที่จำได้"],["💘 ความรัก","ครั้งที่ส่งข้อความผิดคน"],["💘 ความรัก","วิธีจีบที่ล้มเหลวที่สุด (ของเราหรือของเพื่อน)"],["💘 ความรัก","ของขวัญที่ได้รับแล้วงงที่สุด"],["💘 ความรัก","ครั้งที่โดนเทนัด"],["💘 ความรัก","ครั้งที่เป็นแม่สื่อพ่อสื่อให้คนอื่น"],["💘 ความรัก","เพลงที่ทำให้นึกถึงใครบางคน"],["💘 ความรัก","ครั้งแรกที่แอบชอบใครจริงจัง"],
+["🍜 อาหาร","อาหารที่แปลกที่สุดที่เคยกิน"],["🍜 อาหาร","เมนูที่ทำเองแล้วพังที่สุด"],["🍜 อาหาร","ร้านลับที่ชอบและไม่ค่อยบอกใคร"],["🍜 อาหาร","ครั้งที่กินเผ็ดจนน้ำตาไหล"],["🍜 อาหาร","อาหารที่เกลียดตอนเด็กแต่ตอนนี้ชอบ"],["🍜 อาหาร","บุฟเฟต์ที่กินคุ้มที่สุด"],["🍜 อาหาร","ขนมหรืออาหารฝีมือคนในครอบครัวที่คิดถึง"],["🍜 อาหาร","ครั้งที่สั่งอาหารผิดแล้วต้องกินให้หมด"],
+["✈️ เดินทาง","ทริปที่วุ่นวายที่สุด"],["✈️ เดินทาง","ครั้งที่ตกรถ ตกเรือ หรือเกือบตกเครื่อง"],["✈️ เดินทาง","สถานที่ที่อยากกลับไปอีกครั้ง"],["✈️ เดินทาง","คนแปลกหน้าที่เจอระหว่างเดินทาง"],["✈️ เดินทาง","ครั้งที่หลงทางในที่ไม่คุ้นเคย"],["✈️ เดินทาง","ของฝากที่ซื้อแล้วเสียดาย"],["✈️ เดินทาง","ที่พักที่แย่หรือแปลกที่สุด"],["✈️ เดินทาง","ครั้งที่นั่งรถผิดสายหรือไปผิดที่"],
+["🏠 ครอบครัว","ธรรมเนียมแปลก ๆ ในบ้านของเรา"],["🏠 ครอบครัว","ญาติที่ฮาที่สุดในงานรวมญาติ"],["🏠 ครอบครัว","คำสอนของที่บ้านที่จำขึ้นใจ"],["🏠 ครอบครัว","เรื่องที่เคยทะเลาะกับพี่น้องหรือญาติ"],["🏠 ครอบครัว","ครั้งที่ทำของในบ้านพังแล้วแอบซ่อน"],["🏠 ครอบครัว","ทริปครอบครัวที่จำได้"],["🏠 ครอบครัว","ความลับเล็ก ๆ ที่ที่บ้านยังไม่รู้ (ที่เล่าได้)"],
+["💸 งานและเงิน","งานพาร์ตไทม์หรืองานแรก"],["💸 งานและเงิน","เงินก้อนแรกที่หาได้เอง"],["💸 งานและเงิน","ของที่ซื้อแล้วเสียดายเงินที่สุด"],["💸 งานและเงิน","ครั้งที่โดนหลอกหรือเกือบโดน"],["💸 งานและเงิน","ลูกค้าหรือคนที่เจอแล้วจำไม่ลืม"],["💸 งานและเงิน","วิธีประหยัดเงินแบบสุดโต่งที่เคยทำ"],
+["👻 เรื่องแปลก","เหตุการณ์ที่อธิบายไม่ได้จนถึงวันนี้"],["👻 เรื่องแปลก","ความฝันที่แปลกที่สุด"],["👻 เรื่องแปลก","ครั้งที่รู้สึกว่าโชคดีสุด ๆ"],["👻 เรื่องแปลก","เรื่องบังเอิญที่สุดในชีวิต"],["👻 เรื่องแปลก","ครั้งที่เจอคนดังตัวจริง"],["👻 เรื่องแปลก","ครั้งที่เจอสัตว์ในที่ที่ไม่ควรเจอ"],["👻 เรื่องแปลก","ความสามารถพิเศษแปลก ๆ ที่ไม่ค่อยมีใครรู้"],
+["😳 เรื่องเขิน","สิ่งที่กลัวแบบไม่มีเหตุผล"],["😳 เรื่องเขิน","ครั้งที่อายที่สุดในที่สาธารณะ"],["😳 เรื่องเขิน","ครั้งที่พูดผิดจนอยากมุดดิน"],["😳 เรื่องเขิน","ครั้งที่ล้มต่อหน้าคนเยอะ ๆ"],["😳 เรื่องเขิน","ครั้งที่ทักผิดคน"],["😳 เรื่องเขิน","ครั้งที่แต่งตัวผิดแล้วรู้ตัวทีหลัง"],["😳 เรื่องเขิน","ครั้งที่โทรศัพท์ดังผิดจังหวะ"],["😳 เรื่องเขิน","ครั้งที่หัวเราะผิดเวลา"],
+["📱 โซเชียล","โพสต์ที่อยากลบที่สุด"],["📱 โซเชียล","ช่วงที่ติดเกมหรือซีรีส์หนักที่สุด"],["📱 โซเชียล","ครั้งที่มือถือหายหรือพัง"],["📱 โซเชียล","คลิปที่ดูซ้ำมากที่สุด"],["📱 โซเชียล","ครั้งที่ส่งสติกเกอร์หรือข้อความผิดกลุ่ม"],
+["🏆 ความภูมิใจ","สิ่งที่ภูมิใจที่สุดแต่คนไม่ค่อยรู้"],["🏆 ความภูมิใจ","ครั้งที่ทำสิ่งที่กลัวได้สำเร็จ"],["🏆 ความภูมิใจ","ทักษะที่ฝึกนานที่สุด"],["🏆 ความภูมิใจ","ครั้งที่ชนะอะไรแบบไม่คาดคิด"],["🏆 ความภูมิใจ","ครั้งที่ช่วยเหลือคนแปลกหน้า"],["🏆 ความภูมิใจ","ครั้งที่คนแปลกหน้าช่วยเรา"],
+["🎉 เทศกาล","สงกรานต์ที่จำได้ที่สุด"],["🎉 เทศกาล","ลอยกระทงที่มีเรื่องวุ่น"],["🎉 เทศกาล","ปีใหม่ที่ฉลองแปลกที่สุด"],["🎉 เทศกาล","งานแต่งที่ไปแล้วมีเรื่องเล่า"],["🎉 เทศกาล","คอนเสิร์ตหรืองานอีเวนต์ที่จำได้"],["🎉 เทศกาล","ของขวัญจับฉลากที่แย่ที่สุด"]
+];
+const MED=[
+["🩺 สายแพทย์","ครั้งแรกที่ซักประวัติผู้ป่วยจริง"],["🩺 สายแพทย์","ครั้งแรกที่เจาะเลือดหรือให้น้ำเกลือ"],["🩺 สายแพทย์","ครั้งแรกที่เข้าห้องผ่าตัด"],["🩺 สายแพทย์","บทเรียนจากอาจารย์ใหญ่ที่จำได้"],["🩺 สายแพทย์","เวรที่หนักที่สุด"],["🩺 สายแพทย์","ผู้ป่วยที่ทำให้ประทับใจ (ไม่ระบุตัวตน)"],["🩺 สายแพทย์","สถานี OSCE ที่พลาดที่สุด"],["🩺 สายแพทย์","ครั้งที่ตอบคำถามอาจารย์ตอนราวด์ไม่ได้"],["🩺 สายแพทย์","เหตุผลจริง ๆ ที่เลือกเรียนสายนี้"],["🩺 สายแพทย์","ครั้งที่เกือบเป็นลมในห้องเรียนหรือห้องผ่าตัด"],["🩺 สายแพทย์","ศัพท์แพทย์ที่ท่องเท่าไรก็ไม่จำ"],["🩺 สายแพทย์","วิธีอ่านหนังสือสอบที่แปลกที่สุด"],["🩺 สายแพทย์","ครั้งที่ญาติถามเรื่องสุขภาพในงานรวมญาติ"],["🩺 สายแพทย์","ครั้งแรกที่ใส่ชุดผ่าตัดหรือถุงมือปลอดเชื้อ"],["🩺 สายแพทย์","ร้านข้าวหน้าโรงพยาบาลที่ฝากท้องประจำ"],["🩺 สายแพทย์","ครั้งที่หลับในห้องเลกเชอร์"],["🩺 สายแพทย์","โรคที่เคยคิดว่าตัวเองเป็นหลังเรียนจบบท"],["🩺 สายแพทย์","เคสที่ทำให้รู้สึกว่ากำลังเป็นหมอจริง ๆ"],["🩺 สายแพทย์","ชีทสรุปหรือเทคนิคที่ช่วยชีวิตตอนสอบ"],["🩺 สายแพทย์","ครั้งที่การทดลองในห้องแล็บพัง"],["🩺 สายแพทย์","ผู้ป่วยที่พูดอะไรตลกจนกลั้นขำแทบไม่อยู่"],["🩺 สายแพทย์","ครั้งแรกที่มีคนเรียกเราว่า “หมอ”"],["🩺 สายแพทย์","การสอบใหญ่ที่จำได้ที่สุด"],["🩺 สายแพทย์","สิ่งที่ไม่คาดคิดในคาบกายวิภาค"],["🩺 สายแพทย์","กิจกรรมคณะที่ประทับใจที่สุด"],["🩺 สายแพทย์","ครั้งที่ต้องอธิบายโรคให้คนไข้เข้าใจ"],["🩺 สายแพทย์","เรื่องแปลกที่เจอตอนอยู่เวรดึก"],["🩺 สายแพทย์","ครั้งที่อาจารย์ชมจนตัวลอย"],["🩺 สายแพทย์","ครั้งที่พรีเซนต์เคสแล้วติดกลางทาง"],["🩺 สายแพทย์","รุ่นพี่ที่เป็นแรงบันดาลใจ"],["🩺 สายแพทย์","คำถามที่คนนอกถามนักศึกษาแพทย์บ่อยที่สุด"],["🩺 สายแพทย์","ครั้งแรกที่ฟังเสียงผิดปกติจากหูฟังได้เอง"],["🩺 สายแพทย์","ตารางชีวิตช่วงสอบที่โหดที่สุด"],["🩺 สายแพทย์","ของที่ต้องพกติดกระเป๋าตอนขึ้นวอร์ด"],["🩺 สายแพทย์","ครั้งที่ลืมของสำคัญก่อนราวด์"],["🩺 สายแพทย์","ครั้งแรกที่ได้เห็นการคลอด"],["🩺 สายแพทย์","สิ่งที่คนคณะอื่นเข้าใจผิดเกี่ยวกับนักศึกษาแพทย์"],["🩺 สายแพทย์","ครั้งที่เพื่อนในกลุ่มวอร์ดช่วยชีวิตเรา"],["🩺 สายแพทย์","ครั้งที่จำชื่อยาหรือขนาดยาสลับกัน (แล้วรู้ตัวทัน)"],["🩺 สายแพทย์","เรื่องฮาในห้องสอบหรือห้องติวที่จำได้"]
+];
+const PACK={gen:GEN,med:MED,mix:[...GEN,...MED]};
+const WORDS="ร่ม แมว กล้วย รองเท้าแตะ พัดลม ไดโนเสาร์ ชานม กระเป๋าตังค์ ลิฟต์ ยุง ไฟฉาย กุญแจ ตุ๊กตา จักรยาน ป้ายรถเมล์ หมอน ไอติม นาฬิกา แว่นตา ช้อน ทุเรียน ฝนตก ลูกโป่ง เต่า กระจก ถุงเท้า ส้มตำ เซเว่น หมาจร ปากกา ไมค์ กล้อง ผีเสื้อ ข้าวเหนียว ไก่ทอด ประตู บันได กระดาษทิชชู่ แท็กซี่ หนังสือ ดอกไม้ เทียน ลูกเต๋า มะม่วง ขนมปัง รีโมท พวงกุญแจ ผ้าห่ม กาแฟ ชุดนักเรียน หูฟัง ตะเกียบ กบ แตงโม ปลาทอง ถังขยะ มอเตอร์ไซค์ แสตมป์ พระจันทร์ ฟ้าผ่า ซูชิ ทะเล หมวก ยาดม รถไฟ ไข่ดาว".split(" ");
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={code:'',players:5,seat:1,mode:'1',pack:'mix',secs:60,round:1,word:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('fib-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('fib-set',JSON.stringify(S))}catch(e){}};
+let PROG={};try{PROG=JSON.parse(localStorage.getItem('fib-prog')||'{}')}catch(e){}
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.players}|${S.mode}|${S.pack}|${S.word?'w':''}`;
+const pkey=()=>norm(S.code)+'|'+S.pack;
+const SEEN=new Set();
+function mark(){if(!ready())return;const k=pkey();SEEN.add(k+'#'+S.round);if(!(PROG[k]>=S.round)){PROG[k]=S.round;try{localStorage.setItem('fib-prog',JSON.stringify(PROG))}catch(e){}}}
+function game(){
+  const P=PACK[S.pack],cyc=Math.floor((S.round-1)/P.length);
+  const order=shuffle(P.map((_,i)=>i),rng(`${norm(S.code)}|${S.pack}|order${cyc?'|c'+cyc:''}`));
+  const topic=P[order[(S.round-1)%P.length]];
+  const r=rng(base()+'|round'+S.round);
+  const seats=Array.from({length:S.players},(_,i)=>i+1);
+  let fakes;
+  if(S.mode==='r')fakes=seats.filter(()=>r()<0.3);
+  else fakes=shuffle(seats,r).slice(0,Math.min(+S.mode,S.players-1)).sort((a,b)=>a-b);
+  const start=1+Math.floor(r()*S.players);
+  const tell=seats.map((_,k)=>((start-1+k)%S.players)+1);
+  const words={};const wl=shuffle(WORDS,r);seats.forEach((s,k)=>words[s]=wl[k%wl.length]);
+  return {topic,fakes,tell,words};
+}
+let open=false,hideT=null,revealed=false,armed=false,cur=0,left=0,tick=null;
+function fillSel(){
+  $('#players').innerHTML=Array.from({length:9},(_,i)=>i+3).map(n=>`<option value="${n}">${n} คน</option>`).join('');
+  seatOpts();
+}
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+function drawClock(){const m=Math.floor(left/60),s=left%60;$('#clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('#clock').classList.toggle('low',left<=10);$('#tStart').textContent=tick?'⏸ หยุด':'▶ เริ่มเล่า'}
+function stopT(){clearInterval(tick);tick=null}
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.3].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=740;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.2,A.currentTime+t);o.start(A.currentTime+t);o.stop(A.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}}
+function resetRound(){open=false;revealed=false;clearTimeout(hideT);stopT();cur=0;left=S.secs;drawClock()}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#mode').value=S.mode;$('#pack').value=S.pack;$('#secs').value=S.secs;$('#round').value=S.round;$('#wordOn').checked=S.word;
+  const P=PACK[S.pack];
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#cap').textContent='';$('#resume').style.display='none';
+    $('#topic').innerHTML='<small>หัวข้อรอบนี้</small><p class="q">ใส่รหัสแก๊งก่อนนะ</p><span class="cat">อย่างน้อย 3 ตัวอักษร</span>';
+    $('#env').className='env';$('#env').innerHTML='<div><span class="stamp">TOP SECRET</span><div class="hint">ตั้งค่าห้องให้ครบก่อน</div></div>';$('#order').innerHTML='';$('#phase').textContent='';$('#ans').innerHTML='';return}
+  const fr=rng(base()+'|fp'+S.round),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');
+  $('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · รอบที่ ${S.round} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  const cyc=Math.floor((S.round-1)/P.length);
+  $('#cap').textContent=cyc?`หัวข้อรอบที่ ${cyc+1} (สลับลำดับใหม่แล้ว)`:`รอบที่ ${S.round} / ${P.length} หัวข้อไม่ซ้ำ`;
+  const last=PROG[pkey()];
+  const rh=last&&last>=S.round&&!SEEN.has(pkey()+'#'+S.round)?`<span>🔁 แก๊ง <b>${esc(norm(S.code))}</b> เครื่องนี้เคยเล่นถึง <b>รอบที่ ${last}</b> แล้ว</span><button class="btn sm go" id="goNext">ไปรอบที่ ${last+1}</button>`:'';
+  if($('#resume').innerHTML!==rh)$('#resume').innerHTML=rh;$('#resume').style.display=rh?'flex':'none';
+  const g=game(),fake=g.fakes.includes(S.seat);
+  $('#topic').innerHTML=`<small>หัวข้อรอบที่ ${S.round}</small><p class="q">“${esc(g.topic[1])}”</p><span class="cat">${esc(g.topic[0])}</span>`;
+  const env=$('#env');
+  const modeNote=S.mode==='r'?'รอบนี้ไม่มีใครรู้ว่ามีคนแต่งกี่คน':S.mode==='2'?'รอบนี้มีคนแต่ง 2 คน':'รอบนี้มีคนแต่ง 1 คน';
+  if(!open){env.className='env';env.innerHTML=`<div><span class="stamp">TOP SECRET</span><div style="font:600 calc(18px*var(--fs)) Mitr">👆 แตะเพื่อเปิดคำสั่งลับ</div><div class="hint">ที่นั่ง ${S.seat} · รอบที่ ${S.round} · อย่าให้ใครเห็นจอ</div></div>`}
+  else if(fake){env.className='env open fake';env.innerHTML=`<div><div style="font-size:calc(46px*var(--fs))">🎭</div><div class="big">แต่งเรื่องขึ้นมา!</div><div class="tip">คิดเรื่องตามหัวข้อให้เนียนที่สุด เหมือนเกิดขึ้นจริงกับคุณ ใส่รายละเอียดเล็ก ๆ ให้ดูน่าเชื่อ (${modeNote})</div>${S.word?`<span class="word">🎯 คำลับที่ต้องแทรก: ${esc(g.words[S.seat])}</span>`:''}<div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  else{env.className='env open true';env.innerHTML=`<div><div style="font-size:calc(46px*var(--fs))">🟢</div><div class="big">เล่าเรื่องจริง</div><div class="tip">เล่าประสบการณ์จริงของคุณตามหัวข้อ ถ้าไม่มีตรง ๆ ให้เล่าเรื่องจริงที่ใกล้เคียงที่สุด (${modeNote})</div>${S.word?`<span class="word">🎯 คำลับที่ต้องแทรก: ${esc(g.words[S.seat])}</span>`:''}<div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  const now=g.tell[cur];
+  $('#phase').textContent=cur>=g.tell.length?'🗳️ เล่าครบแล้ว นับ 3 แล้วชี้พร้อมกันว่าใครแต่ง!':`🎤 ตอนนี้ถึงตา ที่นั่ง ${now} เล่า · เล่าจบแล้วคนอื่นถามจี้ได้คนละ 1 คำถาม`;
+  $('#order').innerHTML=g.tell.map((s,k)=>`<span class="seat ${k===cur?'now':''} ${k<cur?'done':''}">${k+1}. ที่นั่ง ${s}${s===S.seat?' (คุณ)':''}</span>`).join('');
+  $('#tNext').disabled=cur>=g.tell.length;$('#tStart').disabled=cur>=g.tell.length;
+  $('#ans').innerHTML=revealed?`<div class="ans">📢 คนแต่งเรื่องรอบนี้: <b>${g.fakes.length?g.fakes.map(s=>'ที่นั่ง '+s).join(', '):'ไม่มีเลย! ทุกคนเล่าเรื่องจริง 😱'}</b>${S.word?`<br>🎯 คำลับ: ${g.tell.map(s=>`ที่นั่ง ${s} = <b>${esc(g.words[s])}</b>`).join(' · ')}`:''}</div>`:'';
+  $('#reveal').textContent=revealed?'🙈 ซ่อนเฉลย':'👀 เฉลยรอบนี้';
+}
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();if(k==='secs'){stopT();left=S.secs;drawClock()}else if(k!=='seat')resetRound();save();render()};
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>{S.seat=+e.target.value;open=false;save();render()};
+$('#mode').onchange=e=>set('mode',e.target.value);
+$('#pack').onchange=e=>set('pack',e.target.value);
+$('#secs').onchange=e=>set('secs',+e.target.value);
+$('#wordOn').onchange=e=>set('word',e.target.checked);
+$('#round').onchange=e=>set('round',Math.max(1,parseInt(e.target.value)||1));
+$('#rMinus').onclick=()=>set('round',Math.max(1,S.round-1));
+$('#rPlus').onclick=()=>set('round',S.round+1);
+let skipArm=false;
+$('#skip').onclick=()=>{if(!ready())return;if(!skipArm){skipArm=true;$('#skip').textContent='ให้ทุกคนกดข้ามพร้อมกันนะ แตะอีกครั้งเพื่อยืนยัน';setTimeout(()=>{skipArm=false;$('#skip').textContent='⏭ ข้ามหัวข้อนี้'},3500);return}skipArm=false;$('#skip').textContent='⏭ ข้ามหัวข้อนี้';mark();set('round',S.round+1)};
+$('#next').onclick=()=>{mark();set('round',S.round+1);window.scrollTo({top:0,behavior:'smooth'})};
+$('#resume').addEventListener('click',e=>{if(e.target.id==='goNext')set('round',(PROG[pkey()]||0)+1)});
+$('#newCode').onclick=()=>{const w=['STORY','TALE','MANGO','LOTUS','TIGER','PANDA','COMET','OTTER'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+function toggle(){if(!ready())return;open=!open;clearTimeout(hideT);if(open){mark();hideT=setTimeout(()=>{open=false;render()},12000)}render()}
+$('#env').onclick=toggle;$('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+$('#tStart').onclick=()=>{if(tick)stopT();else{if(left<=0)left=S.secs;tick=setInterval(()=>{left--;if(left<=0){left=0;stopT();beep()}drawClock()},1000)}drawClock()};
+$('#tNext').onclick=()=>{stopT();cur++;left=S.secs;drawClock();render()};
+$('#reveal').onclick=()=>{if(revealed){revealed=false;render();return}if(!armed){armed=true;$('#reveal').textContent='แน่ใจนะ? แตะอีกครั้งเพื่อเฉลย';setTimeout(()=>{armed=false;if(!revealed)$('#reveal').textContent='👀 เฉลยรอบนี้'},3000);return}armed=false;revealed=true;render()};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('fib-skip','1'):localStorage.removeItem('fib-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('fib-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('fib-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('fib-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+setFs(fs);fillSel();left=S.secs;drawClock();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('fib-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

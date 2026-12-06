@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขโมยในเมือง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: คืนวุ่นในเมืองใหญ่ ขโมยหนึ่งคนหลบซ่อน ทีมนักสืบไล่ล่าด้วยการตั้งคำถามเฉียบ ๆ
+IDEA: แผนที่เมืองยามค่ำกับกระดานสืบสวนที่ขีดฆ่าช่องทีละช่อง
+PICTURE: กริด 7×7 ย่านสี่สี ตึก ท่าเรือ สถานที่สำคัญ หมุดตำรวจ และหมอกช่องที่ขโมยอาจซ่อน
+COLOUR and TYPE: กรมท่ายามค่ำ เหลืองไฟถนน ฟ้าตำรวจ แดงขโมย / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า+เลือกบทบาท → แถบสถานะรอบ → แผนที่ → แผงขั้นตอนของรอบ → เครื่องมือ → บันทึก
+*/
+:root{--fs:1;color-scheme:dark;--bg:#0f1224;--panel:#181c36;--line:#2c3260;--cream:#f0f0fa;--ink:#141626;--gold:#ffd23f;--cop:#4ea8ff;--red:#ff5470;--mint:#4fe0b0;--muted:#a9aed2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#2a2f66 0,var(--bg) 62%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,10px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#e6e7f7}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0b0d1c;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#242a52;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.cop{background:var(--cop);border-color:var(--cop);color:#06162b}
+.btn.red{background:var(--red);border-color:var(--red);color:#2b0610}
+.btn.on{outline:3px solid var(--gold);outline-offset:1px}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.cell:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.roles .btn{min-height:64px;line-height:1.25}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #444b86;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.status{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.status span{background:#0b0d1c;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font:600 calc(14px*var(--fs)) Mitr}
+.status span.hot{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mapwrap{display:grid;grid-template-columns:22px repeat(7,minmax(0,1fr));gap:3px;max-width:520px;margin:0 auto}
+.lab{display:grid;place-items:center;font:600 calc(13px*var(--fs)) Mitr;color:var(--muted)}
+.cell{position:relative;aspect-ratio:1;border-radius:8px;border:1.5px solid transparent;display:grid;place-items:center;font-size:clamp(16px,5vw,26px);cursor:pointer;padding:0;color:var(--cream);background:#1d2244}
+.cell.d0{background:#3a2430}.cell.d1{background:#2f2a46}.cell.d2{background:#1f3044}.cell.d3{background:#1d3a3a}
+.cell.blk{background:#07080f;cursor:default}
+.cell.poss::after{content:"";position:absolute;inset:0;border-radius:6px;background:rgba(255,210,63,.28);box-shadow:inset 0 0 0 2px rgba(255,210,63,.75)}
+.cell.reach{border-color:var(--mint);box-shadow:inset 0 0 0 2px var(--mint)}
+.cell.sel{border-color:#fff}
+.cell .x{position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font:600 clamp(18px,6vw,30px) Mitr;opacity:.85}
+.cell .tok{position:absolute;right:1px;bottom:1px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;font:600 12px Mitr;color:#06162b;padding:0 3px;z-index:2}
+.cell .th{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,6vw,30px);z-index:3;background:rgba(255,84,112,.35);border-radius:6px}
+.cell .pn{position:absolute;left:2px;top:0;font:600 11px Mitr;color:var(--gold);z-index:4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:calc(12px*var(--fs));color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.act{display:grid;gap:10px}
+.say{background:var(--gold);color:var(--ink);border-radius:14px;padding:12px 14px;font:600 calc(16px*var(--fs))/1.45 Mitr}
+.say small{display:block;font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai"}
+.ansbig{border-radius:16px;padding:16px;text-align:center;font:600 calc(34px*var(--fs)) Mitr}
+.ansbig.y{background:#1d5e45}.ansbig.n{background:#6b2232}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qtext{background:#0b0d1c;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font:600 calc(15px*var(--fs)) Mitr}
+.note{font-size:calc(13px*var(--fs));color:var(--muted);margin:0}
+.log{display:grid;gap:4px;font-size:calc(14px*var(--fs))}
+.log div{background:#0b0d1c;border-radius:10px;padding:6px 10px}
+.end{border-radius:18px;padding:18px;text-align:center;font:600 calc(22px*var(--fs)) Mitr;animation:pop .3s ease}
+.end.t{background:linear-gradient(135deg,#ff5470,#ffb03f);color:var(--ink)}
+.end.c{background:linear-gradient(135deg,#4ea8ff,#4fe0b0);color:var(--ink)}
+.cover{display:grid;place-items:center;min-height:240px;border-radius:14px;background:repeating-linear-gradient(135deg,#1d2244 0 16px,#232955 16px 32px);cursor:pointer;font:600 calc(17px*var(--fs)) Mitr;text-align:center;padding:20px}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:580px;background:#f4f4fb;color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #dcdcee;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#2a2f66;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff6d8;border:1.5px dashed #c9962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e3f1ff;border-color:#3b7fc4}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5070;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#090b18;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1.5px 1.5px at 72% 9%,#fff8,transparent),radial-gradient(1px 1px at 40% 26%,#fff8,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff7,transparent),radial-gradient(760px 440px at 50% -8%,#2a2f66 0,#0f1224 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#ffd23f;color:#141626;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(255,210,63,.4)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+.th-top{position:relative;z-index:1;height:38px;background:repeating-linear-gradient(-45deg,#ffd23f 0 18px,#141626 18px 36px);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}.th-top span{background:#ffd23f;color:#141626;font:600 calc(13px*var(--fs)) Mitr;padding:2px 14px;border:2px solid #141626;border-radius:6px;letter-spacing:1px}.th-deco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;opacity:.5;background:linear-gradient(#0a0c1c,#0a0c1c) 2% 100%/10% 55% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 13% 100%/7% 85% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 21% 100%/12% 45% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 34% 100%/8% 100% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 43% 100%/14% 60% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 58% 100%/9% 90% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 68% 100%/13% 50% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 82% 100%/8% 78% no-repeat,linear-gradient(#0a0c1c,#0a0c1c) 91% 100%/9% 58% no-repeat}
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#ffd23f33,#2a2f66);border:2px solid #ffd23f88;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#e8eaf6;--panel:#e2e4f2;--line:#d2d5ea;--cream:#111138;--ink:#141626;--gold:#ffd23f;--cop:#4ea8ff;--red:#ff5470;--mint:#4fe0b0;--muted:#2f355d}
+html.light body{background:radial-gradient(760px 440px at 50% -8%,#cfd2eb 0,#e8eaf6 62%);color:#111138}
+html.light h1 span{color:#b08700}
+html.light .sub{color:#2f355d}
+html.light .panel{background:#e2e4f2;border:1px solid #d2d5ea}
+html.light #setp summary b{color:#b08700}
+html.light .f label{color:#13153e}
+html.light input,html.light select{border:1.5px solid #d2d5ea;background:#ebedf7;color:#111138}
+html.light .btn{border:1.5px solid #d2d5ea;background:#d7daed;color:#111138}
+html.light .btn.go{background:#ffd23f;border-color:#ffd23f;color:#141626}
+html.light .btn.cop{background:#4ea8ff;border-color:#4ea8ff;color:#06162b}
+html.light .btn.red{background:#ff5470;border-color:#ff5470;color:#2b0610}
+html.light .btn.on{outline:3px solid #ffd23f}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .cell:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #c4c7e1}
+html.light .check small{color:#2f355d}
+html.light .status span{background:#ebedf7;border:1px solid #d2d5ea}
+html.light .status span.hot{background:#ffd23f;color:#141626;border-color:#ffd23f}
+html.light .lab{color:#2f355d}
+html.light .cell{border:1.5px solid transparent;color:#111138;background:#dcdff0}
+html.light .cell.d0{background:#ece1e7}
+html.light .cell.d1{background:#dfdcea}
+html.light .cell.d2{background:#dce5ef}
+html.light .cell.d3{background:#e0f0f0}
+html.light .cell.blk{background:#f1f2f8}
+html.light .cell.poss::after{background:rgba(255,210,63,.28)}
+html.light .cell.reach{border-color:#4fe0b0}
+html.light .cell.sel{border-color:#fff}
+html.light .cell .x{color:#a4001b}
+html.light .cell .tok{color:#06162b}
+html.light .cell .th{background:rgba(255,84,112,.35)}
+html.light .cell .pn{color:#b08700}
+html.light .legend{color:#2f355d}
+html.light .say{background:#ffd23f;color:#141626}
+html.light .ansbig.y{background:#d2f1e5}
+html.light .ansbig.n{background:#efcdd4}
+html.light .qtext{background:#ebedf7;border:1px dashed #d2d5ea}
+html.light .note{color:#2f355d}
+html.light .log div{background:#ebedf7}
+html.light .end.t{background:linear-gradient(135deg,#ff5470,#ffb03f);color:#141626}
+html.light .end.c{background:linear-gradient(135deg,#4ea8ff,#4fe0b0);color:#141626}
+html.light .cover{background:repeating-linear-gradient(135deg,#dcdff0 0 16px,#d6d9ee 16px 32px)}
+html.light .modal{background:#000b}
+html.light .mbox{background:#f4f4fb;color:#141626}
+html.light .mbox ol li{background:#fff;border:1.5px solid #dcdcee}
+html.light .mbox ol li b.n{background:#cfd2eb;color:#1f1f1f}
+html.light .box{background:#fff6d8;border:1.5px dashed #c9962c}
+html.light .box.alt{background:#e3f1ff;border-color:#3b7fc4}
+html.light .mbox label{color:#4d5070}
+html.light .fsz{background:#edeef8;border:1px solid #d2d5ea}
+html.light .fsz button{border:0;background:transparent;color:#111138}
+html.light body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1.5px 1.5px at 72% 9%,#fff8,transparent),radial-gradient(1px 1px at 40% 26%,#fff8,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff7,transparent),radial-gradient(760px 440px at 50% -8%,#cfd2eb 0,#e8eaf6 62%) !important}
+html.light .th-rib{background:#ffd23f;color:#141626}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-top{background:repeating-linear-gradient(-45deg,#ffd23f 0 18px,#e8e9f3 18px 36px)}
+html.light .th-top span{background:#ffd23f;color:#141626;border:2px solid #e8e9f3}
+html.light .th-deco::after{background:linear-gradient(#ebecf8,#ebecf8) 2% 100%/10% 55% no-repeat,linear-gradient(#ebecf8,#ebecf8) 13% 100%/7% 85% no-repeat,linear-gradient(#ebecf8,#ebecf8) 21% 100%/12% 45% no-repeat,linear-gradient(#ebecf8,#ebecf8) 34% 100%/8% 100% no-repeat,linear-gradient(#ebecf8,#ebecf8) 43% 100%/14% 60% no-repeat,linear-gradient(#ebecf8,#ebecf8) 58% 100%/9% 90% no-repeat,linear-gradient(#ebecf8,#ebecf8) 68% 100%/13% 50% no-repeat,linear-gradient(#ebecf8,#ebecf8) 82% 100%/8% 78% no-repeat,linear-gradient(#ebecf8,#ebecf8) 91% 100%/9% 58% no-repeat}
+html.light .th-hero{background:linear-gradient(135deg,#ffd23f33,#cfd2eb);border:2px solid #ffd23f88}
+html.light .cell.blk{background:#454a73}
+html.light .legend span:nth-child(1) i{background:#ece1e7!important;outline:1px solid #0002}
+html.light .legend span:nth-child(2) i{background:#dfdcea!important;outline:1px solid #0002}
+html.light .legend span:nth-child(3) i{background:#dce5ef!important;outline:1px solid #0002}
+html.light .legend span:nth-child(4) i{background:#e0f0f0!important;outline:1px solid #0002}
+html.light .cell.d0{background:#f8d3dc}
+html.light .legend span:nth-child(1) i{background:#f8d3dc!important}
+html.light .cell.d1{background:#e0d6f8}
+html.light .legend span:nth-child(2) i{background:#e0d6f8!important}
+html.light .cell.d2{background:#cfe4f8}
+html.light .legend span:nth-child(3) i{background:#cfe4f8!important}
+html.light .cell.d3{background:#cdf0e2}
+html.light .legend span:nth-child(4) i{background:#cdf0e2!important}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">🚨</span><span style="left:88%;top:12%;animation-delay:0.9s">🔦</span><span style="left:6%;top:44%;animation-delay:1.8s">👣</span><span style="left:90%;top:50%;animation-delay:2.7s">🌙</span><span style="left:46%;top:4%;animation-delay:3.6s">🗝️</span><span style="left:3%;top:82%;animation-delay:4.5s">🚓</span><span style="left:84%;top:86%;animation-delay:5.4s">💰</span><span style="left:52%;top:94%;animation-delay:6.3s">🕵️</span></div>
+<div class="th-top" aria-hidden="true"><span>🚧 เขตไล่ล่า · ห้ามผ่าน 🚧</span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">🚨 คืนนี้มีการไล่ล่า</div>
+<h1>🦹 ขโมย<span>ในเมือง</span></h1>
+      <p class="sub">2–6 คน ขโมย 1 คนซ่อนตัวในเมือง ทีมนักสืบตั้งคำถามใช่/ไม่ใช่ทีละข้อ เพื่อบีบวงล้อมให้ทันก่อนขโมยหนีขึ้นเรือ</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🦹</span><span>🚨</span><span>🏙️</span><span>🔦</span><span>👮</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label>บทบาทของเครื่องนี้</label><div class="roles"><button class="btn" id="roleB">📋 กระดานนักสืบ<br><small style="font-weight:400">วางกลางวง / แชร์จอ</small></button><button class="btn" id="roleT">🦹 มือถือขโมย<br><small style="font-weight:400">ห้ามใครเห็นจอ</small></button></div></div>
+      <div class="f full"><label for="code">รหัสแก๊ง (ทั้งกระดานและมือถือขโมยใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น NIGHT5"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="nd">จำนวนหมุดตำรวจ</label><select id="nd"><option value="2">👮 2 หมุด · ขโมยได้เปรียบ</option><option value="3" selected>👮 3 หมุด · มาตรฐาน</option></select></div>
+      <div class="f"><label for="mx">ขโมยต้องรอดกี่รอบ</label><select id="mx"><option value="10">10 รอบ</option><option value="12" selected>12 รอบ</option><option value="14">14 รอบ</option></select></div>
+      <div class="f full"><label for="game">เกมที่ (แผนที่ใหม่ทุกเกม)</label><div class="step"><button class="btn sm" id="gMinus" aria-label="เกมก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="เกมถัดไป">+</button></div></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นบทบาท ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <div id="main"></div>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น ขโมยในเมือง</h2>
+    <h3>🎭 ใครเป็นใคร</h3>
+    <div class="box"><p><b>🦹 ขโมย 1 คน</b> ใช้มือถือตัวเอง เลือก “มือถือขโมย” ตำแหน่งจริงจะอยู่ในมือถือนี้เท่านั้น</p><p><b>👮 ที่เหลือเป็นทีมนักสืบ</b> ใช้เครื่องเดียวเลือก “กระดานนักสืบ” (วางกลางวง หรือแชร์จอในวิดีโอคอล) ช่วยกันบังคับหมุดตำรวจ 2–3 หมุด</p></div>
+    <h3>🏆 ใครชนะ</h3>
+    <div class="box alt"><p>👮 <b>นักสืบชนะ</b> ถ้าหมุดตำรวจเดินไปทับช่องที่ขโมยอยู่</p><p>🦹 <b>ขโมยชนะ</b> ถ้ารอดครบจำนวนรอบ หรือเดินถึง ⚓ ท่าเรือ ตั้งแต่รอบ 8 เป็นต้นไป</p></div>
+    <h3>🔁 แต่ละรอบ</h3>
+    <ol>
+      <li><b class="n">1</b><span><b>ขโมยเดิน</b> 1 ช่อง (บน ล่าง ซ้าย ขวา) ห้ามเข้าตึก 🏢 และช่องที่มีตำรวจ หรือใช้ <b>🚕 แท็กซี่</b> เดินได้ 2 ช่อง (มี 3 ใบต่อเกม) แล้ว <b>ประกาศ</b> ว่าเดินเท้าหรือนั่งแท็กซี่</span></li>
+      <li><b class="n">2</b><span><b>รอบ 3, 6, 9, 12 มีกล้อง CCTV 📹</b> ขโมยต้องประกาศว่าอยู่ย่านไหน</span></li>
+      <li><b class="n">3</b><span><b>นักสืบถาม 1 คำถาม</b> จากรายการในกระดาน เช่น “อยู่ห่าง 🏥 ไม่เกิน 2 ช่องไหม” มือถือขโมยคำนวณคำตอบจริงให้ ขโมยต้องพูดตามจอ (ขโมยมีสิทธิ์ 🚫 ไม่ตอบ 2 ครั้งต่อเกม)</span></li>
+      <li><b class="n">4</b><span><b>ตำรวจเดิน</b> แต่ละหมุดเดินได้ 1 ช่องหรืออยู่กับที่ ขโมยแตะช่องที่ตำรวจอยู่ในมือถือตัวเองให้ตรงกระดาน ถ้าทับขโมย มือถือจะขึ้นว่า <b>โดนจับ!</b></span></li>
+    </ol>
+    <h3>🧠 ตัวช่วยนักสืบ</h3>
+    <div class="box"><p>กระดานจะไฮไลต์ <b>ช่องสีเหลือง = ที่ที่ขโมยอาจอยู่</b> คำนวณจากทุกคำตอบ ทุกการเดิน และกล้อง CCTV ถ้าอยากเล่นแบบยากขึ้น ปิดตัวช่วยแล้วกากบาทช่องเองได้</p><p>จุดเริ่มของขโมย: ห่างจากกลางเมือง (D4) อย่างน้อย 4 ช่อง</p></div>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box alt">
+      <p>รอบ 1: ขโมยเดินแล้วประกาศว่า “เดินเท้า” นักสืบถามว่า “อยู่ซ้ายของคอลัมน์ D ไหม” มือถือขโมยขึ้นว่า <b>ไม่ใช่</b> กระดานจะตัดฝั่งซ้ายทิ้งทั้งหมด</p>
+      <p>รอบ 3 กล้อง CCTV: ขโมยประกาศว่าอยู่ย่านริมน้ำ 🌊 ช่องเหลืองเหลือแค่มุมขวาล่าง ตำรวจรีบเดินไปปิดทาง</p>
+    </div>
+    <p style="font-size:14px;color:#4d5070">จบเกม ขโมยกด <b>🗺️ เปิดเส้นทางทั้งหมด</b> ให้ทุกคนตรวจย้อนหลังได้ว่าเล่นตรงไปตรงมา · อยากเล่นใหม่ กด + ที่ “เกมที่” จะได้แผนที่ใหม่</p>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เริ่มไล่ล่า 🚨</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const N=7,COLS='ABCDEFG',CEN=3*N+3;
+const DIST=[["🏮","ย่านตลาด"],["🛕","ย่านวัด"],["🎓","ย่านมหาลัย"],["🌊","ย่านริมน้ำ"]];
+const LMS=[["🏥","โรงพยาบาล"],["🚉","สถานีรถไฟ"],["🏦","ธนาคาร"],["🎡","สวนสนุก"],["🏫","โรงเรียน"]];
+const TOKC=['#4ea8ff','#4fe0b0','#ffb03f'];
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X=i=>i%N,Y=i=>Math.floor(i/N),name=i=>COLS[X(i)]+(Y(i)+1);
+const md=(a,b)=>Math.abs(X(a)-X(b))+Math.abs(Y(a)-Y(b));
+const dist=i=>(X(i)<4?0:1)+(Y(i)<4?0:2);
+const edge=i=>X(i)===0||Y(i)===0||X(i)===N-1||Y(i)===N-1;
+const S={code:'',nd:3,mx:12,game:1,role:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('thf-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('thf-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.nd}|${S.mx}|g${S.game}`;
+const CCTV=r=>r%3===0;
+let MAP=null;
+function genMap(){
+  const r=rng(base()+'|map');
+  const starts=[CEN,CEN-1,CEN+1].slice(0,S.nd);
+  const prot=new Set([CEN,CEN-1,CEN+1,CEN-N,CEN+N]);
+  let blocked;
+  for(let t=0;t<300;t++){
+    const cand=shuffle([...Array(N*N).keys()].filter(i=>!prot.has(i)&&!edge(i)),r);
+    blocked=new Set(cand.slice(0,7));
+    const seen=new Set([CEN]),q=[CEN];
+    while(q.length){const c=q.shift();for(const n of nbr(c,blocked))if(!seen.has(n)){seen.add(n);q.push(n)}}
+    if(seen.size===N*N-7)break;
+  }
+  const lm=[];for(const i of shuffle([...Array(N*N).keys()].filter(i=>!blocked.has(i)&&!starts.includes(i)),r)){if(lm.length<5&&lm.every(l=>md(l,i)>=3))lm.push(i)}
+  const bc=shuffle([...Array(N*N).keys()].filter(i=>edge(i)&&!blocked.has(i)&&!lm.includes(i)),r);
+  const hb=[bc[0]];for(const i of bc)if(md(i,hb[0])>=6){hb.push(i);break}
+  const sc=[...Array(N*N).keys()].filter(i=>!blocked.has(i)&&md(i,CEN)>=4&&!lm.includes(i)&&!hb.includes(i));
+  return {blocked,lm,hb,starts,sc,tstart:sc[Math.floor(r()*sc.length)]};
+}
+function nbr(i,blk){const o=[],x=X(i),y=Y(i);if(x>0)o.push(i-1);if(x<N-1)o.push(i+1);if(y>0)o.push(i-N);if(y<N-1)o.push(i+N);return o.filter(n=>!blk.has(n))}
+// cells reachable in 1 (walk) or 1..2 (taxi) steps, never through a cop
+function reach(from,taxi,cops){
+  const blk=new Set([...MAP.blocked,...cops]),out=new Set();
+  for(const a of nbr(from,blk)){out.add(a);if(taxi)for(const b of nbr(a,blk))out.add(b)}
+  if(taxi)out.delete(from);return out;
+}
+// questions
+function qOpts(t){
+  if(t==='lm')return MAP.lm.map((l,k)=>[k,LMS[k][0]+' '+LMS[k][1]+' ('+name(l)+')']);
+  if(t==='col')return [1,2,3,4,5,6].map(v=>[v,'คอลัมน์ '+COLS[v]]);
+  if(t==='row')return [1,2,3,4,5,6].map(v=>[v,'แถว '+(v+1)]);
+  if(t==='dist')return DIST.map((d,k)=>[k,d[0]+' '+d[1]]);
+  return [];
+}
+const QT=[['lm','📍 ใกล้สถานที่สำคัญ'],['col','⬅️ อยู่ซ้ายของคอลัมน์'],['row','⬆️ อยู่เหนือแถว'],['dist','🏘️ อยู่ในย่าน'],['edge','🧱 อยู่ริมขอบเมือง'],['hb','⚓ ใกล้ท่าเรือ']];
+function qText(q){
+  if(q.t==='lm')return `อยู่ห่างจาก ${LMS[q.v][0]} ${LMS[q.v][1]} ไม่เกิน 2 ช่องใช่ไหม?`;
+  if(q.t==='col')return `อยู่ซ้ายของคอลัมน์ ${COLS[q.v]} (คอลัมน์ A–${COLS[q.v-1]}) ใช่ไหม?`;
+  if(q.t==='row')return `อยู่เหนือแถว ${q.v+1} (แถว 1–${q.v}) ใช่ไหม?`;
+  if(q.t==='dist')return `อยู่ใน${DIST[q.v][1]} ${DIST[q.v][0]} ใช่ไหม?`;
+  if(q.t==='edge')return 'อยู่ช่องริมขอบแผนที่ใช่ไหม?';
+  return 'อยู่ห่างจากท่าเรือ ⚓ ท่าใดท่าหนึ่ง ไม่เกิน 3 ช่องใช่ไหม?';
+}
+function qEval(q,i){
+  if(q.t==='lm')return md(i,MAP.lm[q.v])<=2;
+  if(q.t==='col')return X(i)<q.v;
+  if(q.t==='row')return Y(i)<q.v;
+  if(q.t==='dist')return dist(i)===q.v;
+  if(q.t==='edge')return edge(i);
+  return MAP.hb.some(h=>md(i,h)<=3);
+}
+let QS={t:'lm',v:0};
+function qBuilder(){
+  const o=qOpts(QS.t);if(o.length&&!o.some(x=>x[0]===QS.v))QS.v=o[0][0];
+  return `<div class="q"><select id="qt" aria-label="ประเภทคำถาม">${QT.map(t=>`<option value="${t[0]}" ${t[0]===QS.t?'selected':''}>${t[1]}</option>`).join('')}</select>${o.length?`<select id="qv" aria-label="ตัวเลือกคำถาม">${o.map(x=>`<option value="${x[0]}" ${x[0]===QS.v?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`:'<div></div>'}</div><div class="qtext">❓ ${qText(QS)}</div>`;
+}
+// ---------- state ----------
+const bkey=()=>'thf-b|'+base(),tkey=()=>'thf-t|'+base();
+function freshB(){return {round:1,step:'move',dets:MAP.starts.slice(),moved:[],P:MAP.sc.slice(),taxi:0,pass:0,log:[],cross:[],sel:null,over:null,mode:'walk',helper:true,crossMode:false,hist:[]}}
+function freshT(){return {round:1,step:'move',pos:MAP.tstart,path:[MAP.tstart],taxi:0,pass:0,cops:MAP.starts.slice(),taxiOn:false,ann:null,ans:null,over:null,showPath:false,hide:false}}
+let B=null,T=null,armed='';
+function load(){MAP=genMap();B=freshB();T=freshT();try{const b=JSON.parse(localStorage.getItem(bkey())||'null');if(b)B=Object.assign(freshB(),b)}catch(e){}try{const t=JSON.parse(localStorage.getItem(tkey())||'null');if(t)T=Object.assign(freshT(),t)}catch(e){}}
+function store(){try{if(S.role==='b')localStorage.setItem(bkey(),JSON.stringify(B));if(S.role==='t')localStorage.setItem(tkey(),JSON.stringify(T))}catch(e){}}
+function snap(){const c=JSON.parse(JSON.stringify(B));delete c.hist;B.hist.push(c);if(B.hist.length>40)B.hist.shift()}
+// ---------- map ----------
+function mapHTML(o){
+  let h='<div class="mapwrap" role="grid" aria-label="แผนที่เมือง"><span></span>'+[...COLS].map(c=>`<span class="lab">${c}</span>`).join('');
+  for(let y=0;y<N;y++){h+=`<span class="lab">${y+1}</span>`;for(let x=0;x<N;x++){const i=y*N+x;
+    if(MAP.blocked.has(i)){h+=`<button class="cell blk" disabled aria-label="${name(i)} ตึก">🏢</button>`;continue}
+    const k=MAP.lm.indexOf(i),hb=MAP.hb.includes(i);
+    let cls='cell d'+dist(i),inner=k>=0?LMS[k][0]:hb?'⚓':'',lab=name(i)+' '+DIST[dist(i)][1]+(k>=0?' '+LMS[k][1]:'')+(hb?' ท่าเรือ':'');
+    if(o.poss&&o.poss.has(i))cls+=' poss';
+    if(o.reach&&o.reach.has(i))cls+=' reach';
+    if(o.sel===i)cls+=' sel';
+    if(o.cross&&o.cross.includes(i))inner+='<span class="x">✕</span>';
+    (o.cops||[]).forEach((c,ci)=>{if(c===i){inner+=`<span class="tok" style="background:${o.copMarks?'#4ea8ff':TOKC[ci]}">👮${o.copMarks?'':ci+1}</span>`;lab+=' ตำรวจ'}});
+    if(o.thief===i){inner+='<span class="th">🦹</span>';lab+=' ขโมยอยู่ที่นี่'}
+    if(o.path){const ps=o.path.map((p,pi)=>p===i?pi:-1).filter(v=>v>=0);if(ps.length)inner+=`<span class="pn">${ps.join(',')}</span>`}
+    h+=`<button class="${cls}" data-i="${i}" aria-label="${lab}">${inner}</button>`}}
+  return h+'</div>'+`<div class="legend">${DIST.map((d,k)=>`<span><i style="background:${['#3a2430','#2f2a46','#1f3044','#1d3a3a'][k]}"></i>${d[0]} ${d[1]}</span>`).join('')}<span>🏢 ตึก (ผ่านไม่ได้)</span><span>⚓ ท่าเรือ</span></div>`;
+}
+// ---------- board ----------
+function bApplyMove(){
+  snap();const taxi=B.mode==='taxi';const np=new Set();
+  for(const p of B.P)for(const q of reach(p,taxi,B.dets))np.add(q);
+  B.P=[...np];if(taxi)B.taxi++;
+  B.log.push(`รอบ ${B.round}: ขโมย${taxi?'นั่ง 🚕 แท็กซี่':'เดินเท้า 🚶'}`);
+  B.step='ask';B.mode='walk';
+}
+function bCctv(d){snap();B.P=B.P.filter(i=>dist(i)===d);B.log.push(`รอบ ${B.round}: 📹 กล้องจับได้ว่าอยู่${DIST[d][1]} ${DIST[d][0]}`)}
+function renderBoard(){
+  const r=B.round,cctvNeed=CCTV(r)&&B.step==='ask'&&!B.log.some(l=>l.startsWith(`รอบ ${r}: 📹`));
+  let a='';
+  if(B.over){a=`<div class="end ${B.over==='cop'?'c':'t'}">${B.over==='cop'?'🚨 นักสืบจับขโมยได้! ทีมนักสืบชนะ':B.over==='sea'?'⚓ ขโมยหนีขึ้นเรือสำเร็จ! ขโมยชนะ':'🌅 ขโมยรอดครบทุกรอบ! ขโมยชนะ'}<div style="font:400 14px 'IBM Plex Sans Thai';margin-top:6px">ให้ขโมยกด “🗺️ เปิดเส้นทางทั้งหมด” ตรวจย้อนหลังกันได้ แล้วกด + ที่ “เกมที่” เพื่อเล่นแผนที่ใหม่</div></div>`}
+  else if(B.step==='move'){a=`<div class="say">ขั้น 1: ให้ขโมยเดินในมือถือ แล้วประกาศว่าเดินแบบไหน<small>ตอนนี้ตำรวจอยู่ ${B.dets.map(name).join(', ')} ขโมยต้องเลี่ยงช่องเหล่านี้</small></div>
+    <div class="row"><button class="btn ${B.mode==='walk'?'on':''}" data-mode="walk">🚶 เดินเท้า</button><button class="btn ${B.mode==='taxi'?'on':''}" data-mode="taxi" ${B.taxi>=3?'disabled':''}>🚕 แท็กซี่ (${3-B.taxi} ใบ)</button></div>
+    <button class="btn go" id="bMoved">✅ ขโมยเดินแล้ว</button>`}
+  else if(B.step==='ask'){
+    if(cctvNeed)a=`<div class="say">📹 รอบนี้มีกล้อง CCTV! ขโมยประกาศว่าอยู่ย่านไหน แล้วกดตามนั้น</div><div class="q">${DIST.map((d,k)=>`<button class="btn" data-cctv="${k}">${d[0]} ${d[1]}</button>`).join('')}</div>`;
+    else a=`<div class="say">ขั้น 2: นักสืบเลือก 1 คำถาม แล้วถามขโมยดัง ๆ<small>ขโมยเลือกคำถามเดียวกันในมือถือ แล้วอ่านคำตอบจากจอ</small></div>${qBuilder()}
+      <div class="row"><button class="btn cop" data-ans="1">✅ ใช่</button><button class="btn red" data-ans="0">❌ ไม่ใช่</button><button class="btn" data-ans="p" ${B.pass>=2?'disabled':''}>🚫 ขโมยไม่ตอบ (${2-B.pass})</button></div>`}
+  else{a=`<div class="say">ขั้น 3: ตำรวจเดิน แตะหมุด 👮 แล้วแตะช่องติดกัน (หมุดละ 1 ช่อง หรืออยู่กับที่)<small>บอกขโมยว่าหมุดไปอยู่ไหน ให้ขโมยแตะตามในมือถือ ถ้าทับขโมย มือถือขโมยจะขึ้นว่าโดนจับ</small></div>
+    <div class="row"><button class="btn go" id="bDone">➡️ ตำรวจเดินเสร็จ ไปรอบถัดไป</button><button class="btn cop" id="bCaught">🚨 ขโมยโดนจับ!</button></div>`}
+  if(!B.over&&r>=8)a+=`<button class="btn red" id="bSea">⚓ ขโมยประกาศหนีขึ้นเรือสำเร็จ</button>`;
+  if(!B.over&&B.helper&&B.P.length===0)a+=`<p class="note" style="color:var(--red)">⚠️ ไม่เหลือช่องที่เป็นไปได้เลย อาจกดผิดหรือตอบผิด ลองกด ↶ ย้อนขั้น หรือถามขโมยให้เช็กประวัติ</p>`;
+  $('#main').innerHTML=`<section class="panel"><div class="status"><span>รอบ ${Math.min(r,S.mx)}/${S.mx}</span>${CCTV(r)?'<span class="hot">📹 รอบ CCTV</span>':''}${r>=8?'<span class="hot">⚓ ท่าเรือเปิด</span>':`<span>⚓ เปิดรอบ 8</span>`}<span>🚕 ใช้ ${B.taxi}/3</span><span>🚫 ${B.pass}/2</span>${B.helper?`<span>🟨 เหลือ ${B.P.length} ช่อง</span>`:''}</div>
+    ${mapHTML({poss:B.helper?new Set(B.P):null,cops:B.dets,sel:B.sel!=null?B.dets[B.sel]:null,cross:B.cross})}</section>
+    <section class="panel act">${a}</section>
+    <section class="panel"><h2>🧰 เครื่องมือ</h2><div class="row"><button class="btn sm ${B.helper?'on':''}" id="bHelp">🧠 ตัวช่วยช่องเหลือง: ${B.helper?'เปิด':'ปิด'}</button><button class="btn sm ${B.crossMode?'on':''}" id="bCross">✕ โหมดกากบาท: ${B.crossMode?'เปิด':'ปิด'}</button><button class="btn sm" id="bClear">ล้างกากบาท</button><button class="btn sm" id="bUndo" ${B.hist.length?'':'disabled'}>↶ ย้อนขั้น</button><button class="btn sm" id="bReset">${armed==='b'?'แตะอีกครั้งเพื่อเริ่มใหม่':'🔄 เริ่มเกมนี้ใหม่'}</button></div></section>
+    <section class="panel"><h2>📒 บันทึกการสืบสวน</h2><div class="log">${B.log.length?B.log.slice().reverse().map(l=>`<div>${esc(l)}</div>`).join(''):'<p class="note">ยังไม่มีบันทึก</p>'}</div></section>`;
+}
+function boardClick(e){
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.i!=null){const i=+t.dataset.i;
+    if(!B.over&&B.step==='cops'){const di=B.dets.indexOf(i);
+      if(di>=0&&!B.moved.includes(di)){B.sel=B.sel===di?null:di;renderBoard();return}
+      if(B.sel!=null){const from=B.dets[B.sel];if(md(from,i)===1&&!MAP.blocked.has(i)&&!B.dets.includes(i)){snap();B.dets[B.sel]=i;B.moved.push(B.sel);B.sel=null;store();renderBoard();return}}
+    }
+    if(B.crossMode){snap();B.cross=B.cross.includes(i)?B.cross.filter(c=>c!==i):[...B.cross,i];store();renderBoard()}
+    return}
+  if(t.dataset.mode){B.mode=t.dataset.mode;renderBoard();return}
+  if(t.id==='bMoved'){bApplyMove();store();renderBoard();return}
+  if(t.dataset.cctv!=null){bCctv(+t.dataset.cctv);store();renderBoard();return}
+  if(t.dataset.ans){snap();const v=t.dataset.ans;
+    if(v==='p'){B.pass++;B.log.push(`รอบ ${B.round}: ❓ ${qText(QS)} → 🚫 ขโมยไม่ตอบ`)}
+    else{const yes=v==='1';B.P=B.P.filter(i=>qEval(QS,i)===yes);B.log.push(`รอบ ${B.round}: ❓ ${qText(QS)} → ${yes?'✅ ใช่':'❌ ไม่ใช่'}`)}
+    B.step='cops';B.moved=[];B.sel=null;store();renderBoard();return}
+  if(t.id==='bDone'){snap();B.P=B.P.filter(i=>!B.dets.includes(i));B.log.push(`รอบ ${B.round}: 👮 ตำรวจอยู่ ${B.dets.map(name).join(', ')}`);
+    if(B.round>=S.mx)B.over='survive';else{B.round++;B.step='move'}B.sel=null;store();renderBoard();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(t.id==='bCaught'){snap();B.over='cop';B.log.push(`รอบ ${B.round}: 🚨 จับขโมยได้!`);store();renderBoard();return}
+  if(t.id==='bSea'){snap();B.over='sea';B.log.push(`รอบ ${B.round}: ⚓ ขโมยหนีขึ้นเรือ`);store();renderBoard();return}
+  if(t.id==='bHelp'){B.helper=!B.helper;store();renderBoard();return}
+  if(t.id==='bCross'){B.crossMode=!B.crossMode;store();renderBoard();return}
+  if(t.id==='bClear'){snap();B.cross=[];store();renderBoard();return}
+  if(t.id==='bUndo'){const p=B.hist.pop();if(p){const h=B.hist;B=Object.assign(p,{hist:h});store();renderBoard()}return}
+  if(t.id==='bReset'){if(armed!=='b'){armed='b';renderBoard();setTimeout(()=>{if(armed==='b'){armed='';if(S.role==='b')renderBoard()}},3500);return}armed='';B=freshB();store();renderBoard()}
+}
+// ---------- thief ----------
+function renderThief(){
+  const r=T.round;let a='';
+  const rc=T.step==='move'&&!T.over?reach(T.pos,T.taxiOn,T.cops):null;
+  if(T.over){a=`<div class="end ${T.over==='caught'?'c':'t'}">${T.over==='caught'?'🚨 โดนจับแล้ว! ทีมนักสืบชนะ':T.over==='sea'?'⚓ หนีขึ้นเรือสำเร็จ! คุณชนะ':'🌅 รอดครบทุกรอบ! คุณชนะ'}<div style="font:400 14px 'IBM Plex Sans Thai';margin-top:6px">ประกาศผลให้ทุกคนรู้ แล้วเปิดเส้นทางให้ตรวจ</div></div>`}
+  else if(T.step==='move'){
+    a=`<div class="say">ขั้น 1: เลือกช่องเดิน (กรอบสีเขียว)<small>ห้ามเข้าตึกและช่องที่มีตำรวจ ${r>=8?'· ถึง ⚓ ท่าเรือ = ชนะทันที':'· ท่าเรือเปิดรอบ 8'}</small></div>
+    <div class="row"><button class="btn ${!T.taxiOn?'on':''}" data-tx="0">🚶 เดินเท้า 1 ช่อง</button><button class="btn ${T.taxiOn?'on':''}" data-tx="1" ${T.taxi>=3?'disabled':''}>🚕 แท็กซี่ 2 ช่อง (${3-T.taxi} ใบ)</button></div>
+    ${rc&&rc.size===0?`<button class="btn" id="tStay">ไปไหนไม่ได้ อยู่กับที่ (ประกาศว่าเดินเท้า)</button>`:''}`}
+  else if(T.step==='ask'){
+    a=`<div class="say">📢 ประกาศ: “ขโมย${T.ann.taxi?'นั่งแท็กซี่ 🚕':'เดินเท้า 🚶'}แล้ว”${CCTV(r)?`<br>📹 รอบ CCTV ประกาศด้วยว่า: “อยู่${DIST[dist(T.pos)][1]} ${DIST[dist(T.pos)][0]}”`:''}</div>
+    <div class="say" style="background:#2a3060;color:var(--cream)">ขั้น 2: เลือกคำถามให้ตรงกับที่นักสืบถาม<small>มือถือจะคำนวณคำตอบจริงให้ ต้องตอบตามจอ</small></div>${qBuilder()}
+    ${T.ans?`<div class="ansbig ${T.ans.yes?'y':'n'}">${T.ans.pass?'🚫 ไม่ตอบ':T.ans.yes?'✅ ใช่':'❌ ไม่ใช่'}</div>`:''}
+    <div class="row"><button class="btn go" id="tAsk">🔍 ดูคำตอบ</button><button class="btn" id="tPass" ${T.pass>=2?'disabled':''}>🚫 ใช้สิทธิ์ไม่ตอบ (${2-T.pass})</button>${T.ans?'<button class="btn cop" id="tToCops">ตอบแล้ว → ตำรวจเดิน</button>':''}</div>`}
+  else{a=`<div class="say">ขั้น 3: ตำรวจกำลังเดิน แตะช่องให้หมุด 👮 ตรงกับกระดาน (${T.cops.length}/${S.nd})<small>แตะช่องที่มีหมุดเพื่อเอาออก แล้วแตะช่องใหม่</small></div>
+    <button class="btn go" id="tDone" ${T.cops.length!==S.nd?'disabled':''}>✅ ตำรวจเดินเสร็จ</button>`}
+  $('#main').innerHTML=`<section class="panel"><div class="status"><span>รอบ ${Math.min(r,S.mx)}/${S.mx}</span>${CCTV(r)?'<span class="hot">📹 รอบ CCTV</span>':''}${r>=8?'<span class="hot">⚓ ท่าเรือเปิด</span>':''}<span>🚕 เหลือ ${3-T.taxi}</span><span>🚫 เหลือ ${2-T.pass}</span><span>📍 อยู่ ${name(T.pos)}</span></div>
+    ${T.hide?`<div class="cover" id="tUnhide">🙈 ซ่อนจออยู่<br>แตะเพื่อดูแผนที่ลับ</div>`:mapHTML({thief:T.pos,reach:rc,cops:T.cops,copMarks:true,path:T.showPath?T.path:null})}</section>
+    <section class="panel act">${a}</section>
+    <section class="panel"><h2>🧰 เครื่องมือขโมย</h2><div class="row"><button class="btn sm" id="tHide">${T.hide?'👀 แสดงแผนที่':'🙈 ซ่อนจอ'}</button><button class="btn sm" id="tPath">${T.showPath?'ซ่อนเส้นทาง':armed==='p'?'แตะอีกครั้ง (ทุกคนจะเห็น)':'🗺️ เปิดเส้นทางทั้งหมด'}</button><button class="btn sm" id="tReset">${armed==='t'?'แตะอีกครั้งเพื่อเริ่มใหม่':'🔄 เริ่มเกมนี้ใหม่'}</button></div>
+    ${T.showPath?`<p class="note" style="margin-top:8px">เส้นทาง: ${T.path.map((p,k)=>k+':'+name(p)).join(' → ')}</p>`:''}</section>`;
+}
+function thiefClick(e){
+  const t=e.target.closest('button,.cover');if(!t)return;
+  if(t.dataset&&t.dataset.i!=null){const i=+t.dataset.i;if(T.over||T.hide)return;
+    if(T.step==='move'){const rc=reach(T.pos,T.taxiOn,T.cops);if(!rc.has(i))return;
+      T.pos=i;T.path.push(i);T.ann={taxi:T.taxiOn};if(T.taxiOn)T.taxi++;T.taxiOn=false;T.ans=null;
+      if(T.round>=8&&MAP.hb.includes(i))T.over='sea';else T.step='ask';store();renderThief();return}
+    if(T.step==='cops'){if(T.cops.includes(i))T.cops=T.cops.filter(c=>c!==i);else if(T.cops.length<S.nd&&!MAP.blocked.has(i))T.cops.push(i);store();renderThief();return}
+    return}
+  if(t.dataset&&t.dataset.tx!=null){T.taxiOn=t.dataset.tx==='1';renderThief();return}
+  if(t.id==='tStay'){T.path.push(T.pos);T.ann={taxi:false};T.ans=null;T.step='ask';store();renderThief();return}
+  if(t.id==='tAsk'){T.ans={yes:qEval(QS,T.pos)};store();renderThief();return}
+  if(t.id==='tPass'){if(T.pass<2&&!(T.ans&&T.ans.pass)){T.pass++;T.ans={pass:true};store();renderThief()}return}
+  if(t.id==='tToCops'){T.step='cops';T.cops=[];store();renderThief();return}
+  if(t.id==='tDone'){if(T.cops.includes(T.pos))T.over='caught';else if(T.round>=S.mx)T.over='survive';else{T.round++;T.step='move'}store();renderThief();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(t.id==='tHide'){T.hide=!T.hide;store();renderThief();return}
+  if(t.id==='tUnhide'){T.hide=false;store();renderThief();return}
+  if(t.id==='tPath'){if(T.showPath){T.showPath=false;store();renderThief();return}if(armed!=='p'){armed='p';renderThief();setTimeout(()=>{if(armed==='p'){armed='';if(S.role==='t')renderThief()}},3500);return}armed='';T.showPath=true;store();renderThief();return}
+  if(t.id==='tReset'){if(armed!=='t'){armed='t';renderThief();setTimeout(()=>{if(armed==='t'){armed='';if(S.role==='t')renderThief()}},3500);return}armed='';T=freshT();store();renderThief()}
+}
+// ---------- shell ----------
+function render(){
+  $('#code').value=S.code;$('#nd').value=S.nd;$('#mx').value=S.mx;$('#game').value=S.game;
+  $('#roleB').classList.toggle('on',S.role==='b');$('#roleT').classList.toggle('on',S.role==='t');
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#main').innerHTML='<section class="panel"><p class="note">ใส่รหัสแก๊ง (อย่างน้อย 3 ตัวอักษร) และเลือกบทบาทของเครื่องนี้ก่อน</p></section>';return}
+  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกมที่ ${S.game} · ${S.role==='b'?'📋 กระดาน':S.role==='t'?'🦹 ขโมย':'ยังไม่เลือกบทบาท'} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  if(S.role==='b')renderBoard();else if(S.role==='t')renderThief();
+  else $('#main').innerHTML='<section class="panel"><p class="note">เลือกบทบาทของเครื่องนี้ด้านบน: 📋 กระดานนักสืบ หรือ 🦹 มือถือขโมย</p></section>';
+}
+$('#main').addEventListener('click',e=>{if(!ready())return;S.role==='b'?boardClick(e):S.role==='t'?thiefClick(e):0});
+$('#main').addEventListener('change',e=>{if(e.target.id==='qt'){QS={t:e.target.value,v:0};render()}if(e.target.id==='qv'){QS.v=+e.target.value;if(T)T.ans=null;render()}});
+const set=(k,v)=>{S[k]=v;save();load();armed='';QS={t:'lm',v:0};render()};
+$('#roleB').onclick=()=>set('role','b');
+$('#roleT').onclick=()=>set('role','t');
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#nd').onchange=e=>set('nd',+e.target.value);
+$('#mx').onchange=e=>set('mx',+e.target.value);
+$('#game').onchange=e=>set('game',Math.max(1,parseInt(e.target.value)||1));
+$('#gMinus').onclick=()=>set('game',Math.max(1,S.game-1));
+$('#gPlus').onclick=()=>set('game',S.game+1);
+$('#newCode').onclick=()=>{const w=['NIGHT','CITY','THIEF','COP','NEON','ALLEY','RAIN','SIREN'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('thf-skip','1'):localStorage.removeItem('thf-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('thf-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('thf-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('thf-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+setFs(fs);load();render();if(ready()&&S.role)$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('thf-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

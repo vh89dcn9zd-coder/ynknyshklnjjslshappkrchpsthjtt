@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฟ้มคดีปริศนา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: บรรยากาศห้องนักสืบยามดึก ลึกลับแต่สนุก ชวนเพื่อนล้อมวงคิด
+IDEA: แฟ้มคดีกระดาษมะนิลาวางบนโต๊ะไม้ใต้แสงโคมไฟ
+PICTURE: ตารางแฟ้มคดีที่มีแถบหูแฟ้มและตราประทับระดับความยาก
+COLOUR and TYPE: โต๊ะไม้มะฮอกกานีเข้ม, กระดาษมะนิลา, หมึกตราประทับแดง / Mitr + IBM Plex Sans Thai
+LAYOUT: หัวเรื่องเล็ก แถบเลือกระดับ แล้วกองแฟ้มเต็มจอ กดแล้วแฟ้มเปิดเป็นแผ่นเอกสาร
+*/
+:root{--fs:1;color-scheme:dark;--desk:#1c1214;--desk2:#2b1a1c;--paper:#f3e7c9;--paper2:#e9d8ad;--ink:#2a1d14;--muted:#6d5a45;--red:#b8262c;--lt:#2f6f9f;--hs:#7a4fa0;--un:#b8262c;--light:#f6ead0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#4a2a24 0%,var(--desk2) 35%,var(--desk) 75%);background-attachment:fixed;color:var(--light);font:calc(16px*var(--fs))/1.65 "IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 60px}
+header{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+header h1{font-size:calc(clamp(32px,5vw,48px)*var(--fs))}
+header p{margin:6px 0 0;color:#d9c7a6;max-width:60ch}
+.stat{font-family:Mitr;background:rgba(243,231,201,.08);border:1px solid rgba(243,231,201,.2);border-radius:14px;padding:10px 16px;white-space:nowrap}
+.stat b{color:var(--paper);font-size:calc(22px*var(--fs))}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;align-items:center}
+.chip{font:600 calc(15px*var(--fs)) Mitr,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(243,231,201,.35);background:transparent;color:var(--light);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--paper)}
+.chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chip.rand{margin-left:auto;border-style:dashed}
+.chip:focus-visible,.btn:focus-visible,.folder:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 26px}
+.folder{position:relative;text-align:left;border:0;cursor:pointer;background:linear-gradient(170deg,var(--paper) 0%,var(--paper2) 100%);color:var(--ink);border-radius:4px 14px 14px 14px;padding:26px 22px 22px;min-height:250px;box-shadow:0 18px 30px -12px rgba(0,0,0,.7),inset 0 1px 0 #fff8;font:inherit;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.folder::before{content:"";position:absolute;top:-16px;left:0;width:44%;height:18px;background:var(--paper);border-radius:10px 10px 0 0}
+.folder:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 28px 40px -14px rgba(0,0,0,.8)}
+.folder .no{font:600 calc(13px*var(--fs)) Mitr;color:var(--muted)}
+.folder .emo{font-size:calc(46px*var(--fs));line-height:1;margin:10px 0 12px}
+.folder h3{font-size:calc(23px*var(--fs));margin-bottom:8px}
+.folder p{margin:0;color:#4b3b2b;font-size:calc(15px*var(--fs));flex:1}
+.stamp{position:absolute;top:18px;right:16px;font:600 calc(14px*var(--fs)) Mitr;padding:3px 10px;border:2.5px solid currentColor;border-radius:6px;transform:rotate(8deg);opacity:.85;white-space:nowrap}
+.lt{color:var(--lt)}.hs{color:var(--hs)}.un{color:var(--un)}
+.solved{position:absolute;bottom:18px;right:16px;font:600 calc(13px*var(--fs)) Mitr;color:#2e7d4f;background:#2e7d4f1a;padding:3px 10px;border-radius:999px}
+.dots{font-size:calc(14px*var(--fs));letter-spacing:2px;margin-top:14px;color:var(--muted)}
+/* case sheet */
+.ov{position:fixed;inset:0;background:rgba(12,6,8,.78);backdrop-filter:blur(4px);display:none;overflow-y:auto;z-index:10;padding:clamp(10px,3vw,40px) 10px}
+.ov.open{display:block}
+.sheet{max-width:780px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6);position:relative;background-image:repeating-linear-gradient(transparent 0 31px,#d9c49a55 31px 32px);animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px dashed #c9b384}
+.top .no{font:600 calc(14px*var(--fs)) Mitr;color:var(--muted)}
+.x{font:600 calc(22px*var(--fs)) Mitr;width:44px;height:44px;border-radius:50%;border:0;background:#2a1d1414;color:var(--ink);cursor:pointer}
+.in{padding:clamp(20px,4vw,40px)}
+.in .emo{font-size:calc(56px*var(--fs));line-height:1}
+.in h2{font-size:calc(clamp(28px,4.5vw,40px)*var(--fs));margin:10px 0 14px}
+.intro{font-style:italic;color:#4b3b2b;border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:0 0 24px}
+.body p{margin:0 0 14px}
+.body blockquote{margin:0 0 16px;padding:12px 16px;background:#fff6;border-radius:10px;font-weight:600}
+.body ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.body li{background:#fffaee;border:1px solid #e0cc9f;border-radius:12px;padding:12px 14px}
+.body li b{display:block;font-family:Mitr;font-weight:600;margin-bottom:2px}
+.q{margin:26px 0 22px;padding:18px 20px;border:2.5px solid var(--ink);border-radius:14px;background:#fff3}
+.q span{display:block;font:600 calc(14px*var(--fs)) Mitr;color:var(--red);margin-bottom:4px}
+.q h3{font-size:calc(clamp(20px,3vw,25px)*var(--fs))}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 calc(16px*var(--fs)) Mitr;min-height:48px;padding:10px 22px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:.15s}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.reveal{display:none;margin-top:18px;border-radius:14px;padding:18px 20px;animation:pop .35s ease}
+.reveal.show{display:block}
+.hint{background:#fff3c4;border:1.5px dashed #b89a2c}
+.ans{background:#1f1517;color:#f6ead0;position:relative;overflow:hidden}
+.ans::before{content:"เฉลย · ปิดคดี";display:inline-block;font:600 calc(13px*var(--fs)) Mitr;color:#fff;background:var(--red);padding:2px 10px;border-radius:6px;margin-bottom:10px}
+.ans p{margin:0 0 12px}.ans p:last-child{margin:0}
+.ans b{color:#ffd9a0}
+.ans table{border-collapse:collapse;width:100%;font-size:calc(14px*var(--fs));margin:6px 0 12px}
+.ans td,.ans th{border:1px solid #5a4446;padding:6px 8px;text-align:center}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-top:2px dashed #c9b384}
+.foot{margin-top:40px;text-align:center;color:#bfa98a;font-size:calc(14px*var(--fs))}
+@media(max-width:600px){.chip.rand{margin-left:0}.folder{min-height:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fsz{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#1c1214ee;border:1.5px solid rgba(243,231,201,.35);border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--light);cursor:pointer}
+.fsz button:hover:not(:disabled){background:rgba(243,231,201,.14)}
+.fsz button:disabled{opacity:.35;cursor:default}
+.fsz button:focus-visible{outline:3px solid #ffd27a}
+.fsz #fsv{min-width:64px;font-size:15px}
+.foot{margin-bottom:60px}
+
+/* ---- theme layer ---- */
+body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 2px,transparent 2px 14px),radial-gradient(1200px 700px at 50% -10%,#4a2a24 0%,#2b1a1c 35%,#1c1214 75%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#b8262c;color:#fff;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(184,38,44,.5)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#b8262c33,#5a1418);border:2px solid #b8262c88;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--desk:#f3edee;--desk2:#f0e7e8;--paper:#544111;--paper2:#e9d8ad;--ink:#2a1d14;--muted:#6d5a45;--red:#b8262c;--lt:#2f6f9f;--hs:#7a4fa0;--un:#b8262c;--light:#513c0e}
+html.light body{background:radial-gradient(1200px 700px at 50% -10%,#edddda 0%,#f0e7e8 35%,#f3edee 75%);color:#513c0e}
+html.light header p{color:#624d28}
+html.light .stat{background:rgba(243,231,201,.08);border:1px solid rgba(243,231,201,.2)}
+html.light .stat b{color:#544111}
+html.light .chip{border:1.5px solid rgba(243,231,201,.35);background:transparent;color:#513c0e}
+html.light .chip:hover{border-color:#f3e7c9}
+html.light .chip[aria-pressed=true]{background:#f3e7c9;color:#2a1d14;border-color:#f3e7c9}
+html.light .chip:focus-visible,html.light .btn:focus-visible,html.light .folder:focus-visible{outline:3px solid #ffd27a}
+html.light .folder{border:0;background:linear-gradient(170deg,#f3e7c9 0%,#e9d8ad 100%);color:#2a1d14}
+html.light .folder::before{background:#f3e7c9}
+html.light .folder .no{color:#6d5a45}
+html.light .folder p{color:#4b3b2b}
+html.light .stamp{border:2.5px solid currentColor}
+html.light .lt{color:#2f6f9f}
+html.light .hs{color:#7a4fa0}
+html.light .un{color:#b8262c}
+html.light .solved{color:#2e7d4f;background:#2e7d4f1a}
+html.light .dots{color:#6d5a45}
+html.light .ov{background:rgba(12,6,8,.78)}
+html.light .sheet{background:#f3e7c9;color:#2a1d14;background-image:repeating-linear-gradient(transparent 0 31px,#d9c49a55 31px 32px)}
+html.light .top{border-bottom:2px dashed #c9b384}
+html.light .top .no{color:#6d5a45}
+html.light .x{border:0;background:#2a1d1414;color:#2a1d14}
+html.light .intro{color:#4b3b2b;border-left:4px solid #e9b4b6}
+html.light .body blockquote{background:#fff6}
+html.light .body li{background:#fffaee;border:1px solid #e0cc9f}
+html.light .q{border:2.5px solid #f3ece6;background:#fff3}
+html.light .q span{color:#b8262c}
+html.light .btn{border:2px solid #f3ece6;background:transparent;color:#2a1d14}
+html.light .btn.main{background:#e9b4b6;border-color:#e9b4b6;color:#1f1f1f}
+html.light .hint{background:#fff3c4;border:1.5px dashed #e9ddb2}
+html.light .ans{background:#f2eced;color:#513c0e}
+html.light .ans::before{color:#1f1f1f;background:#e9b4b6}
+html.light .ans b{color:#764700}
+html.light .ans td,html.light .ans th{border:1px solid #e0d6d6}
+html.light .nav{border-top:2px dashed #c9b384}
+html.light .foot{color:#6f593b}
+html.light .fsz{background:#1c1214ee;border:1.5px solid rgba(243,231,201,.35)}
+html.light .fsz button{border:0;background:transparent;color:#513c0e}
+html.light .fsz button:hover:not(:disabled){background:rgba(243,231,201,.14)}
+html.light .fsz button:focus-visible{outline:3px solid #ffd27a}
+html.light body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 2px,transparent 2px 14px),radial-gradient(1200px 700px at 50% -10%,#edddda 0%,#f0e7e8 35%,#f3edee 75%) !important}
+html.light .th-rib{background:#e9b4b6;color:#1f1f1f}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-hero{background:linear-gradient(135deg,#b8262c33,#f3d5d6);border:2px solid #b8262c88}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">🔍</span><span style="left:88%;top:12%;animation-delay:0.9s">🗝️</span><span style="left:6%;top:44%;animation-delay:1.8s">📌</span><span style="left:90%;top:50%;animation-delay:2.7s">☕</span><span style="left:46%;top:4%;animation-delay:3.6s">🕯️</span><span style="left:3%;top:82%;animation-delay:4.5s">🧩</span><span style="left:84%;top:86%;animation-delay:5.4s">🖋️</span><span style="left:52%;top:94%;animation-delay:6.3s">🕰️</span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">📁 แฟ้มลับ · ห้ามเผยแพร่</div>
+<h1>🕵️ แฟ้มคดีปริศนา</h1>
+      <p>เลือกแฟ้ม อ่านให้ครบทุกบรรทัด ล้อมวงถกกับเพื่อน แล้วค่อยกดดูเฉลย ทุกเบาะแสอยู่ในเนื้อเรื่องแล้ว 🔎</p>
+    </div>
+    <div class="stat">📂 ปิดคดีแล้ว <b id="cnt">0</b> / <span id="tot">6</span></div>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🔍</span><span>🗝️</span><span>🕯️</span><span>📜</span><span>🧩</span></div>
+
+  <div class="bar" role="group" aria-label="เลือกระดับความยาก">
+    <button class="chip" data-f="all" aria-pressed="true">ทั้งหมด</button>
+    <button class="chip" data-f="lt" aria-pressed="false">🔍 นักสืบฝึกหัด</button>
+    <button class="chip" data-f="hs" aria-pressed="false">🕵️ สารวัตร</button>
+    <button class="chip" data-f="un" aria-pressed="false">🧠 ยอดนักสืบ</button>
+    <button class="chip rand" id="rand">🎲 สุ่มคดี</button>
+  </div>
+  <main class="grid" id="grid"></main>
+  <p class="foot" id="foot"></p>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <article class="sheet" id="sheet"></article>
+</div>
+
+<script>
+{
+const LV={lt:{n:'นักสืบฝึกหัด',d:'●○○'},hs:{n:'สารวัตร',d:'●●○'},un:{n:'ยอดนักสืบ',d:'●●●'}};
+const CASES=[
+{id:1,lv:'lt',emo:'💍',title:'แหวนเพชรกับคำพูดเกินจำเป็น',teaser:'แหวนประจำตระกูลหายไปในเช้าวันอาทิตย์ ผู้ต้องสงสัยสี่คน แต่มีคนหนึ่งพูดมากไปนิด',
+intro:'เช้าวันอาทิตย์ คุณนายพิมพ์ เศรษฐีนีวัย 70 ตื่นมาพบว่าแหวนเพชรประจำตระกูลหายไป ประตูหน้าต่างทุกบานล็อกจากด้านใน ไม่มีร่องรอยงัดแงะ ช่วง 7 ถึง 8 โมงเช้า ในบ้านมีเพียงคนงานสี่คน คนร้ายต้องเป็นหนึ่งในนั้นแน่ ๆ',
+body:`<p>นักสืบภูผามาถึงตอนแปดโมงครึ่ง เรียกคนงานทั้งสี่มารวมกันที่ห้องโถง แล้วประกาศสั้น ๆ ว่า</p>
+<blockquote>"แหวนเพชรของคุณนายหายไปจากห้องนอนเมื่อเช้านี้ ผมขอถามทีละคนว่าช่วง 7 ถึง 8 โมง คุณอยู่ที่ไหน"</blockquote>
+<ul>
+<li><b>👩‍🍳 ป้าสมศรี · แม่ครัว</b>"ฉันอยู่ในครัวตั้งแต่หกโมงครึ่ง ต้มข้าวต้มกับทอดไข่เจียวให้คุณนาย กลิ่นน้ำมันยังติดผมอยู่เลยนี่ไง"</li>
+<li><b>👨‍🌾 ลุงชาญ · คนสวน</b>"ผมกวาดใบไม้หน้าบ้าน แล้วก็ตัดกิ่งเฟื่องฟ้าข้างรั้ว ดูสิ มือยังมีรอยหนามข่วนอยู่เลยครับ"</li>
+<li><b>🧹 น้องฝน · แม่บ้าน</b>"หนูถูพื้นห้องนั่งเล่นชั้นล่างค่ะ ขึ้นไปชั้นบนแค่ตอนหกโมงครึ่งเพื่อเก็บผ้า ตอนนั้นคุณนายยังหลับอยู่เลย"</li>
+<li><b>🚗 นายเอก · คนขับรถ</b>"ผมล้างรถอยู่ในโรงรถตลอดครับ ไม่เคยขึ้นไปชั้นบนด้วยซ้ำ แล้วผมจะไปรู้ได้ยังไงว่าคุณนายถอดแหวนวางไว้บนโต๊ะเครื่องแป้ง"</li>
+</ul>
+<p>นักสืบภูผายิ้มมุมปาก แล้วหันไปบอกตำรวจว่า "เชิญคนร้ายไปที่โรงพักได้เลยครับ"</p>`,
+q:'ใครคือคนร้าย และนักสืบรู้ได้อย่างไร?',
+hint:'ย้อนกลับไปอ่านประโยคที่นักสืบประกาศอีกครั้ง เขาบอกอะไรไปบ้าง และ "ไม่ได้" บอกอะไร?',
+ans:`<p><b>คนร้ายคือนายเอก คนขับรถ 🚗</b></p>
+<p>นักสืบบอกแค่ว่าแหวน "หายไปจากห้องนอน" ไม่ได้พูดเลยว่าคุณนาย <b>ถอด</b> แหวนวางไว้ และไม่ได้บอกว่าวางอยู่บน <b>โต๊ะเครื่องแป้ง</b> คนที่ยืนยันว่าไม่เคยขึ้นชั้นบนไม่ควรรู้รายละเอียดนี้ นอกจากคนที่เห็นกับตาตอนหยิบไป</p>
+<p>💡 ตำรวจจริงใช้เทคนิคนี้ คือเก็บรายละเอียดบางอย่างของคดีไว้ไม่เปิดเผย (holdback evidence) ใครพูดรายละเอียดนั้นออกมาเอง คนนั้นน่าสงสัยทันที</p>`},
+{id:2,lv:'lt',emo:'🛗',title:'ลิฟต์ของน้องข้าวปั้น',teaser:'เด็กหญิงชั้น 15 ขึ้นลิฟต์ถึงแค่ชั้น 9 แล้วเดินบันไดต่อทุกวัน ยกเว้นวันฝนตก',
+intro:'น้องข้าวปั้น อายุ 8 ขวบ อาศัยอยู่กับแม่ที่ชั้น 15 ของคอนโดแห่งหนึ่ง ทุกเช้าเธอขึ้นลิฟต์จากชั้น 15 ลงไปชั้น 1 เพื่อไปโรงเรียนตามปกติ ไม่มีอะไรแปลก จนกระทั่งรปภ. สังเกตเห็นพฤติกรรมตอนเย็นของเธอ',
+body:`<p>ทุกเย็นหลังเลิกเรียน ข้าวปั้นจะขึ้นลิฟต์ไปแค่ <b>ชั้น 9</b> แล้วเดินขึ้นบันไดต่ออีก 6 ชั้นจนเหงื่อท่วม ทั้งที่ลิฟต์ไปถึงชั้น 15 ได้ปกติ</p>
+<ul>
+<li><b>🌧️ ข้อยกเว้นที่ 1</b>วันที่ฝนตก เธอขึ้นลิฟต์ถึงชั้น 15 ได้เลย</li>
+<li><b>👵 ข้อยกเว้นที่ 2</b>วันที่มีเพื่อนบ้านอยู่ในลิฟต์ด้วย เธอก็ขึ้นถึงชั้น 15</li>
+<li><b>🚫 สิ่งที่ไม่ใช่สาเหตุ</b>ลิฟต์ไม่เสีย เธอไม่กลัวผี ไม่ได้อยากออกกำลังกาย และไม่ได้แวะหาเพื่อนชั้น 9</li>
+</ul>
+<p>รปภ. เล่าเพิ่มว่า "ลิฟต์ตึกนี้รุ่นเก่า แผงปุ่มเรียงเป็นแถวเดียวยาวจากล่างขึ้นบน ปุ่ม 1 อยู่ล่างสุด ปุ่ม 15 อยู่บนสุด"</p>`,
+q:'ทำไมข้าวปั้นถึงขึ้นลิฟต์ถึงแค่ชั้น 9 และทำไมวันฝนตกถึงไม่ต้องเดิน?',
+hint:'คิดถึงตัวข้าวปั้นเอง เด็ก 8 ขวบมีข้อจำกัดอะไร? แล้ววันฝนตกเธอถืออะไรติดมือมาด้วย?',
+ans:`<p><b>ข้าวปั้นตัวเตี้ย เอื้อมกดได้สูงสุดแค่ปุ่มชั้น 9 😅</b></p>
+<p>ตอนเช้าไม่มีปัญหา เพราะปุ่ม 1 อยู่ล่างสุด กดง่าย ส่วนวันที่ฝนตก เธอมี <b>ร่ม ☂️</b> ใช้จิ้มปุ่ม 15 ได้ และวันที่มีเพื่อนบ้านอยู่ด้วยก็แค่ขอให้ช่วยกดให้</p>`},
+{id:3,lv:'hs',emo:'🌙',title:'พยานผู้หลงรักแสงจันทร์',teaser:'ช่างภาพยืนยันว่าเห็นคนร้ายชัดเจนภายใต้แสงจันทร์ตอนตีสาม แต่ท้องฟ้าไม่เห็นด้วย',
+intro:'รีสอร์ตกลางหุบเขาในเชียงใหม่ คืนนั้นฟ้าโปร่งไร้เมฆ ไม่มีไฟถนน พระพุทธรูปสำริดโบราณในห้องรับรองหายไปช่วงตีสาม กล้องวงจรปิดถูกตัดไฟก่อนหน้านั้น พยานคนเดียวคือแขกที่พักห้องติดกัน',
+body:`<p>ปฏิทินจันทรคติบนผนังล็อบบี้เขียนว่าวันนั้นตรงกับ <b>"ขึ้น 3 ค่ำ"</b> และพยากรณ์อากาศยืนยันว่าท้องฟ้าโปร่งตลอดทั้งคืน</p>
+<p>คุณวิน ช่างภาพอิสระ ให้การกับตำรวจด้วยท่าทีมั่นใจ</p>
+<blockquote>"ตีสามผมนอนไม่หลับ เลยออกมานั่งระเบียงถ่ายรูปพระจันทร์เสี้ยวบาง ๆ ที่ลอยเด่นอยู่กลางฟ้าทางทิศตะวันตก สวยมาก แสงจันทร์ทำให้ผมเห็นชัดเลยว่ามีผู้ชายใส่เสื้อแดงอุ้มของหนัก ๆ วิ่งไปทางลานจอดรถ"</blockquote>
+<ul>
+<li><b>📷 ตำรวจขอดูรูป</b>คุณวินบอกว่าเมมโมรีการ์ดเสีย รูปหายหมด</li>
+<li><b>👕 ผู้ต้องสงสัยเสื้อแดง</b>มีพนักงานรีสอร์ตคนหนึ่งใส่เสื้อแดงจริง แต่ยืนยันว่าหลับอยู่ในห้องพักพนักงาน</li>
+</ul>
+<p>สารวัตรมองฟ้าแล้วส่ายหัว "คุณวินครับ ผมว่าเราต้องคุยกันยาวหน่อยแล้ว"</p>`,
+q:'ทำไมสารวัตรถึงไม่เชื่อคำให้การของคุณวิน?',
+hint:'"ขึ้น 3 ค่ำ" แปลว่าดวงจันทร์เพิ่งพ้นช่วงจันทร์ดับมาแค่ 3 วัน ช่วงนั้นดวงจันทร์อยู่ใกล้ดวงอาทิตย์บนท้องฟ้าแค่ไหน แล้วมันตกตอนกี่โมง?',
+ans:`<p><b>ตอนตีสามคืนขึ้น 3 ค่ำ ดวงจันทร์ตกลับขอบฟ้าไปนานแล้ว 🌒</b></p>
+<p>ข้างขึ้นช่วงแรก ดวงจันทร์อยู่ห่างจากดวงอาทิตย์บนท้องฟ้าไม่มาก จึงขึ้นและตกตามหลังดวงอาทิตย์ไม่กี่ชั่วโมง (ดวงจันทร์ขึ้นช้าลงวันละราว 50 นาที) คืนขึ้น 3 ค่ำ จันทร์เสี้ยวจะเห็นทางทิศตะวันตกช่วงหัวค่ำ และ <b>ตกไปราวสองทุ่มกว่า</b> ตีสามจึงไม่มีดวงจันทร์ให้ถ่าย และไม่มีแสงจันทร์ให้มองเห็นคนร้าย</p>
+<p>อีกข้อ ถ้าใครเห็นจันทร์เสี้ยวตอนก่อนรุ่ง นั่นต้องเป็น <b>ข้างแรม</b> และอยู่ทาง <b>ทิศตะวันออก</b> ไม่ใช่ตะวันตก คุณวินจึงแต่งเรื่องขึ้นมาเพื่อโยนความผิดให้คนเสื้อแดง และกลายเป็นผู้ต้องสงสัยหลักเสียเอง 🕵️</p>`},
+{id:4,lv:'hs',emo:'🏺',title:'แจกันของอาจารย์ใหญ่',teaser:'เด็กสี่คน แจกันหนึ่งใบ คำให้การสี่ประโยค และมีแค่คนเดียวที่พูดความจริง',
+intro:'แจกันลายครามใบโปรดของอาจารย์ใหญ่ตกแตกกระจายในห้องพักครู ตอนนั้นมีนักเรียนสี่คนอยู่ในห้อง ภารโรงลุงเปี๊ยกเห็นเหตุการณ์ทั้งหมด แต่ไม่ยอมบอกตรง ๆ ว่าใครทำ',
+body:`<p>อาจารย์ใหญ่เรียกทั้งสี่คนมาถาม ได้คำตอบดังนี้</p>
+<ul>
+<li><b>🧑 ต้น</b>"บีมเป็นคนทำแตกครับ"</li>
+<li><b>👦 บีม</b>"ดิวต่างหากที่ทำแตก"</li>
+<li><b>🧒 แชมป์</b>"ผมไม่ได้ทำนะครับ"</li>
+<li><b>👧 ดิว</b>"บีมโกหกค่ะ"</li>
+</ul>
+<p>ลุงเปี๊ยกกระซิบกับอาจารย์ใหญ่ว่า</p>
+<blockquote>"ผมบอกได้แค่สองอย่างนะครับ หนึ่ง คนทำแตกมีแค่คนเดียว สอง ในสี่คนนี้ <u>มีคนพูดความจริงอยู่คนเดียว</u> ที่เหลือโกหกหมด"</blockquote>`,
+q:'ใครทำแจกันแตก?',
+hint:'ดูคำพูดของบีมกับดิวคู่กัน สองประโยคนี้เป็นจริงพร้อมกันได้ไหม? เป็นเท็จพร้อมกันได้ไหม?',
+ans:`<p><b>แชมป์เป็นคนทำแตก 🏺💥</b></p>
+<p>ดิวพูดว่า "บีมโกหก" ถ้าบีมพูดจริง ดิวก็โกหก ถ้าบีมโกหก ดิวก็พูดจริง สองคนนี้จึงมี <b>คนพูดจริงแน่ ๆ หนึ่งคน</b> เสมอ</p>
+<p>เมื่อคนพูดจริงมีได้คนเดียว แปลว่า <b>ต้นกับแชมป์ต้องโกหกทั้งคู่</b> แชมป์โกหกว่า "ผมไม่ได้ทำ" จึงแปลว่าแชมป์ทำ</p>
+<table><tr><th>คนทำ</th><th>ต้น</th><th>บีม</th><th>แชมป์</th><th>ดิว</th><th>คนพูดจริง</th></tr>
+<tr><td>ต้น</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td><td>2</td></tr>
+<tr><td>บีม</td><td>✓</td><td>✗</td><td>✓</td><td>✓</td><td>3</td></tr>
+<tr><td><b>แชมป์</b></td><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td><b>1 ✔</b></td></tr>
+<tr><td>ดิว</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td><td>2</td></tr></table>`},
+{id:5,lv:'un',emo:'🕰️',title:'ชั่วโมงที่เกิดขึ้นสองครั้ง',teaser:'ข้อแก้ตัวที่ใบเสร็จยืนยันด้วยเวลาแม่นยำระดับนาที แต่สารวัตรกลับพูดถึงการนอนเพิ่ม',
+intro:'ลอนดอน คืนวันเสาร์ที่ 26 ต่อเช้าวันอาทิตย์ที่ 27 ตุลาคม 2024 เอ็ดเวิร์ด เกรย์ นักเขียนนิยายสืบสวนชื่อดัง ถูกพบเสียชีวิตในบ้านย่านแฮมป์สเตด ผู้ต้องสงสัยหลักคือไมเคิล หลานชายที่จะได้มรดกทั้งหมด แต่เขามีข้อแก้ตัวที่ดูไร้ช่องโหว่',
+body:`<ul>
+<li><b>⌚ เวลาเสียชีวิต</b>สมาร์ตวอตช์ของผู้ตายบันทึกว่าหัวใจหยุดเต้นเวลา <b>01:20</b> แพทย์นิติเวชยืนยันว่าสอดคล้องกับสภาพศพ</li>
+<li><b>🍺 ข้อแก้ตัว</b>ไมเคิลอยู่ที่ผับย่านกรีนิช ใบเสร็จบัตรเครดิตระบุเวลาจ่ายเงิน <b>01:40</b> บาร์เทนเดอร์จำได้ว่าเขาเพิ่งมาถึงก่อนจ่ายเงินไม่นาน ผับนี้มีใบอนุญาตเปิดถึงตีสาม</li>
+<li><b>🚗 ระยะทาง</b>จากบ้านผู้ตายถึงผับ ขับรถตอนดึกที่ถนนโล่งที่สุดยังต้องใช้ราว <b>40 นาที</b></li>
+<li><b>🖥️ นาฬิกา</b>ทั้งสมาร์ตวอตช์และเครื่องรูดบัตรของผับ ซิงก์เวลาจากอินเทอร์เน็ตอัตโนมัติ ไม่มีใครแก้ไขได้</li>
+</ul>
+<p>ทนายของไมเคิลยิ้มเยาะ "จาก 01:20 ถึง 01:40 มีแค่ 20 นาที ต่อให้ขับเร็วแค่ไหนก็ไปไม่ทัน ลูกความผมบริสุทธิ์"</p>
+<p>สารวัตรแบล็กวูดจิบกาแฟ หาวยาว แล้วตอบว่า</p>
+<blockquote>"เมื่อคืนผมได้นอนเพิ่มตั้งหนึ่งชั่วโมงแน่ะ แต่ดูเหมือนคุณไมเคิลจะได้เวลาเพิ่มเหมือนกันนะครับ"</blockquote>`,
+q:'ทำไมสารวัตรถึงมั่นใจว่าข้อแก้ตัวของไมเคิลใช้ไม่ได้?',
+hint:'ดูวันที่ให้ดี สหราชอาณาจักรมีอะไรเกิดขึ้นทุกวันอาทิตย์สุดท้ายของเดือนตุลาคม? ทำไมคืนนั้นทุกคนได้นอนเพิ่ม 1 ชั่วโมง?',
+ans:`<p><b>คืนนั้นคือคืนสิ้นสุดเวลาออมแสง (Daylight Saving Time) ช่วงเวลา 01:00–01:59 จึงเกิดขึ้นสองรอบ ⏪</b></p>
+<p>เช้าวันอาทิตย์สุดท้ายของเดือนตุลาคม เมื่อถึง 02:00 ตามเวลาฤดูร้อน (BST) นาฬิกาจะถูกปรับถอยกลับเป็น 01:00 ตามเวลา GMT ทุกคนในอังกฤษจึง "ได้นอนเพิ่ม" หนึ่งชั่วโมง</p>
+<p>ไมเคิลวางแผนมาอย่างดี เขาฆ่าลุงตอน <b>01:20 รอบแรก (BST)</b> ขับรถ 40 นาที ถึงผับราว 02:00 BST ซึ่งตอนนั้นนาฬิกาเพิ่งถูกปรับกลับเป็น <b>01:00 GMT</b> พอดี แล้วจ่ายเงินตอน <b>01:40 รอบที่สอง</b> เวลาจริงที่ห่างกันจึงไม่ใช่ 20 นาที แต่เป็น <b>1 ชั่วโมง 20 นาที</b></p>
+<p>อุปกรณ์ที่ซิงก์อัตโนมัติเก็บเวลาภายในเป็น UTC ตำรวจตรวจข้อมูลดิบได้ทันทีว่า นาฬิกาผู้ตายบันทึก 00:20 UTC ส่วนใบเสร็จคือ 01:40 UTC 🔍</p>`},
+{id:6,lv:'un',emo:'📡',title:'สัญญาณจากอวกาศช่วงพักเที่ยง',teaser:'17 ปีที่กล้องโทรทรรศน์วิทยุยักษ์จับสัญญาณประหลาดได้ นักดาราศาสตร์ทั้งโลกถกเถียงกันว่ามันคืออะไร',
+intro:'ปี 1998 กล้องโทรทรรศน์วิทยุจานยักษ์ขนาด 64 เมตร ในชนบทของออสเตรเลีย เริ่มจับสัญญาณวิทยุประหลาด เป็นการปะทุสั้นกว่าเสี้ยววินาที ความถี่ไล่ลงคล้ายสัญญาณที่เดินทางข้ามจักรวาลมาไกลหลายพันล้านปีแสง นักวิทยาศาสตร์ตั้งชื่อให้มันอย่างเป็นทางการ และตามหาต้นตออยู่นานถึง 17 ปี',
+body:`<p>นักดาราศาสตร์บางคนเสนอว่าอาจเป็นปรากฏการณ์ในชั้นบรรยากาศ บางคนว่าเป็นฟ้าผ่า หรือวัตถุแปลกปลอมในอวกาศ ข้อมูลที่สะสมมามีดังนี้</p>
+<ul>
+<li><b>📅 วันที่เกิด</b>เกือบทั้งหมดเกิดวันจันทร์ถึงศุกร์ ในเวลาทำการ</li>
+<li><b>🕛 ช่วงเวลา</b>กระจุกตัวหนาแน่นช่วงราวเที่ยงวันเป็นพิเศษ</li>
+<li><b>📡 ตัวรับสัญญาณ</b>กล้องนี้มีตัวรับหลายตัวที่ชี้ไปคนละจุดบนฟ้า แต่สัญญาณโผล่ <b>ในทุกตัวพร้อมกัน</b> ซึ่งสิ่งที่อยู่ไกลในอวกาศทำแบบนี้ไม่ได้</li>
+<li><b>🧭 ทิศทาง</b>เกิดบ่อยเป็นพิเศษเมื่อจานชี้ไปในทิศที่มีอาคารของหอดูดาวอยู่</li>
+<li><b>📶 หลักฐานชิ้นสุดท้าย</b>ปี 2015 มีการติดตั้งเครื่องตรวจจับคลื่นรบกวนใหม่ และพบว่าทุกครั้งที่สัญญาณประหลาดเกิดขึ้น จะมีคลื่นย่าน <b>2.4 GHz</b> โผล่ขึ้นมาพร้อมกันเสมอ</li>
+<li><b>🧪 การทดลอง</b>นักวิจัยสาวคนหนึ่งสร้างสัญญาณนี้ขึ้นมาเองได้ ด้วยการกระทำง่าย ๆ ที่คนทำงานออฟฟิศทุกคนเคยทำ แต่ทำแล้วไม่ได้เกิดสัญญาณทุกครั้ง</li>
+</ul>`,
+q:'ต้นตอของสัญญาณลึกลับนี้คืออะไร? (ตอบให้เจาะจงที่สุด ว่าเกิดจากอะไร และต้องทำแบบไหน)',
+hint:'เครื่องใช้ไฟฟ้าอะไรในออฟฟิศที่ทำงานด้วยคลื่นราว 2.45 GHz และถูกใช้มากที่สุดช่วงพักเที่ยง? แล้วต้องใช้มัน "ผิดวิธี" ยังไงถึงจะเกิดสัญญาณ?',
+ans:`<p><b>ไมโครเวฟในห้องครัวพนักงาน ที่ถูกเปิดประตูก่อนหมดเวลา 🍜😂</b></p>
+<p>เรื่องนี้เกิดขึ้นจริงที่หอดูดาวพาร์กส์ (Parkes) ประเทศออสเตรเลีย สัญญาณถูกตั้งชื่อว่า <b>"เพอริตอน" (peryton)</b> ตามสัตว์ในตำนานที่มีเงาไม่ตรงกับร่างจริง เพราะมันดูเหมือนสัญญาณจากห้วงอวกาศ แต่จริง ๆ ไม่ใช่</p>
+<p>ไมโครเวฟทำงานที่ราว 2.45 GHz ซึ่งกล้องไม่ได้ฟังอยู่ แต่ถ้าใครใจร้อน <b>กดเปิดประตูก่อนเครื่องดัง "ติ๊ง"</b> แมกนีตรอนจะไม่ดับทันที และปล่อยคลื่นช่วงสั้น ๆ ที่ความถี่ไล่ลงมาถึงย่าน ~1.4 GHz ซึ่งเป็นย่านที่กล้องฟังอยู่พอดี เรื่องนี้ไขได้ในปี 2015 โดยทีมของ Emily Petroff</p>
+<p>บทเรียนสำหรับนักวิทยาศาสตร์: ก่อนประกาศว่าค้นพบปรากฏการณ์ใหม่ในจักรวาล ลองเช็กห้องครัวก่อน 🔭</p>`},
+{id:7,lv:'lt',emo:'🎂',title:'เค้กวันเกิดกับมีดสามครั้ง',teaser:'เพื่อน 8 คน เค้กกลม 1 ก้อน แต่แม่อนุญาตให้ตัดได้แค่ 3 ครั้ง',
+intro:'วันเกิดน้องพลอย มีเพื่อนมาร่วมงานรวมเจ้าของวันเกิดเป็น 8 คนพอดี แม่ซื้อเค้กช็อกโกแลตทรงกลมก้อนโตมาหนึ่งก้อน แต่แม่เป็นคนชอบท้าทาย เลยตั้งกติกาแปลก ๆ ก่อนให้กิน',
+body:`<blockquote>"ใครแบ่งเค้กให้ได้ 8 ชิ้น ขนาดเท่ากันทุกชิ้น โดยใช้มีดตัดแค่ 3 ครั้ง คนนั้นได้ชิ้นที่มีช็อกโกแลตรูปหัวใจไปเลย"</blockquote>
+<ul>
+<li><b>📏 กติกา</b>แต่ละครั้งต้องเป็นการตัดเป็นแนวตรง (ระนาบเรียบ) ห้ามงอมีด</li>
+<li><b>🚫 ห้าม</b>ห้ามขยับ ซ้อน หรือย้ายชิ้นเค้กระหว่างการตัด</li>
+<li><b>🤔 ปัญหา</b>เพื่อนทุกคนลองวาดบนกระดาษ ตัดผ่านจุดศูนย์กลาง 3 ครั้งได้แค่ 6 ชิ้น ตัดแบบอื่นก็ได้ชิ้นไม่เท่ากัน</li>
+</ul>
+<p>น้องพลอยหัวเราะ "พวกเธอคิดแบบกระดาษ แต่เค้กไม่ใช่กระดาษนะ"</p>`,
+q:'น้องพลอยตัดเค้กอย่างไรให้ได้ 8 ชิ้นเท่ากันด้วยมีด 3 ครั้ง?',
+hint:'เค้กมี 3 มิติ นอกจากความกว้างและความยาว เค้กยังมีอะไรอีก?',
+ans:`<p><b>ตัดแนวตั้งเป็นกากบาท 2 ครั้ง แล้วตัดแนวนอนผ่ากลางความหนาอีก 1 ครั้ง 🔪</b></p>
+<p>สองครั้งแรกตัดผ่านจุดศูนย์กลางตั้งฉากกัน ได้ 4 ชิ้น ครั้งที่สามสไลด์ตามแนวนอนแบ่งเค้กเป็นชั้นบนกับชั้นล่าง ได้ 4 × 2 = <b>8 ชิ้นเท่ากัน</b></p>
+<p>บทเรียน: เวลาโจทย์บอกว่า "เป็นไปไม่ได้" ลองถามตัวเองว่า เรากำลังคิดในกรอบที่โจทย์ไม่ได้บังคับอยู่หรือเปล่า</p>`},
+{id:8,lv:'lt',emo:'🪙',title:'เหรียญทองปลอมหนึ่งเหรียญ',teaser:'เหรียญทอง 9 เหรียญ มีเหรียญปลอมที่เบากว่าปนอยู่ 1 เหรียญ แต่ใช้ตาชั่งได้แค่ 2 ครั้ง',
+intro:'พ่อค้าทองคนหนึ่งได้รับเหรียญทองโบราณ 9 เหรียญที่หน้าตาเหมือนกันทุกประการ แต่มีข่าวลือว่ามีเหรียญปลอมปนมาหนึ่งเหรียญ เหรียญปลอมทำจากโลหะผสมที่เบากว่าเหรียญแท้เล็กน้อย จนจับด้วยมือไม่รู้สึก',
+body:`<p>ร้านมีเพียง <b>ตาชั่งสองแขน</b> แบบโบราณ ที่บอกได้แค่ว่าฝั่งไหนหนักกว่า หรือเท่ากัน ไม่มีตัวเลขบอกน้ำหนัก</p>
+<ul>
+<li><b>⚖️ ข้อจำกัด</b>เจ้าของตาชั่งให้ยืมใช้ได้ <b>แค่ 2 ครั้ง</b> เท่านั้น</li>
+<li><b>🪙 ข้อมูล</b>เหรียญแท้ทั้ง 8 เหรียญหนักเท่ากันเป๊ะ เหรียญปลอมเบากว่าแน่นอน</li>
+<li><b>😓 ลูกจ้าง</b>"ชั่งทีละคู่ก็ต้องชั่งตั้ง 4 ครั้ง เป็นไปไม่ได้หรอกเถ้าแก่"</li>
+</ul>`,
+q:'จะหาเหรียญปลอมให้เจอแน่นอนด้วยการชั่งเพียง 2 ครั้งได้อย่างไร?',
+hint:'การชั่งหนึ่งครั้งให้ผลได้ 3 แบบ: ซ้ายหนัก ขวาหนัก หรือเท่ากัน ลองใช้ประโยชน์จากผลลัพธ์ "เท่ากัน" ด้วย',
+ans:`<p><b>แบ่งเหรียญเป็น 3 กอง กองละ 3 เหรียญ ⚖️</b></p>
+<p><b>ครั้งที่ 1:</b> ชั่งกอง A กับกอง B ถ้าเท่ากัน เหรียญปลอมอยู่ในกอง C ที่ไม่ได้ชั่ง ถ้าไม่เท่ากัน เหรียญปลอมอยู่ในกองที่เบากว่า</p>
+<p><b>ครั้งที่ 2:</b> จากกองที่น่าสงสัย 3 เหรียญ หยิบมาชั่ง 1 ต่อ 1 ถ้าฝั่งไหนเบา นั่นคือเหรียญปลอม ถ้าเท่ากัน เหรียญที่เหลืออยู่ในมือคือเหรียญปลอม</p>
+<p>หัวใจของโจทย์: การชั่งแต่ละครั้งตัดตัวเลือกเหลือ 1 ใน 3 ไม่ใช่ 1 ใน 2 ชั่ง 2 ครั้งจึงแยกได้ถึง 3 × 3 = 9 เหรียญพอดี</p>`},
+{id:9,lv:'lt',emo:'📖',title:'ธนบัตรในหนังสือห้องสมุด',teaser:'เด็กชายอ้างว่าเงินพันบาทหายไปจากหนังสือที่เขาสอดไว้ แต่จำหน้าได้แม่นเกินไป',
+intro:'ภูมิ นักเรียน ม.2 วิ่งมาฟ้องครูบรรณารักษ์ว่าเงินค่าทัศนศึกษาของห้อง 1,000 บาทที่เขาเก็บไว้หายไป เขาบอกว่าซ่อนธนบัตรไว้ในหนังสือเล่มหนาบนชั้นห้องสมุด แต่ตอนกลับมาเอา เงินหายไปแล้ว และเขาสงสัยว่าเพื่อนชื่อเต้ยแอบหยิบไป',
+body:`<p>ภูมิให้การกับครูอย่างละเอียด</p>
+<blockquote>"ผมจำได้แม่นเลยครับครู ผมเปิดหนังสือสารานุกรมเล่มสีเขียว แล้วสอดแบงก์พันไว้ <u>ระหว่างหน้า 47 กับหน้า 48</u> เพราะ 47 เป็นเลขที่ผมชอบ พอกลับมาเปิดอีกที แบงก์หายไปแล้วครับ เต้ยนั่งโต๊ะใกล้ชั้นนั้นตลอดเลย"</blockquote>
+<ul>
+<li><b>📚 หนังสือ</b>เป็นสารานุกรมเล่มหนา พิมพ์สองหน้าแบบหนังสือทั่วไป หน้าคี่อยู่ด้านขวา หน้าคู่อยู่ด้านซ้าย</li>
+<li><b>🧑 เต้ย</b>ปฏิเสธเสียงแข็งว่าไม่เคยแตะหนังสือเล่มนั้น</li>
+</ul>
+<p>ครูบรรณารักษ์หยิบหนังสือเล่มนั้นมาพลิกดูครู่เดียว แล้วหันไปบอกภูมิว่า "ภูมิ ครูว่าเราต้องคุยกันเรื่องเงินค่าทัศนศึกษาจริง ๆ แล้วล่ะ"</p>`,
+q:'ทำไมครูถึงรู้ว่าภูมิโกหก?',
+hint:'ลองหยิบหนังสือสักเล่มที่อยู่ใกล้ตัว แล้วเปิดหาหน้า 47 กับหน้า 48 ดู',
+ans:`<p><b>หน้า 47 กับหน้า 48 คือกระดาษแผ่นเดียวกัน คนละด้าน 📄</b></p>
+<p>หน้า 47 อยู่ด้านหน้า (ขวา) และหน้า 48 อยู่ด้านหลังของแผ่นเดียวกัน จึง <b>ไม่มีช่องว่าง "ระหว่าง" สองหน้านี้</b> ให้สอดธนบัตรได้เลย ภูมิแต่งเรื่องขึ้นมาเพื่อกลบเกลื่อนว่าเงินหายไปเพราะตัวเขาเอง และโยนความผิดให้เต้ย</p>`},
+{id:10,lv:'lt',emo:'🐻',title:'หมีตัวนั้นสีอะไร',teaser:'นักสำรวจเดินใต้ 1 กม. ตะวันออก 1 กม. เหนือ 1 กม. แล้วกลับมาที่เดิม ก่อนเจอหมี',
+intro:'นักสำรวจคนหนึ่งตั้งแคมป์ไว้กลางที่ราบกว้างใหญ่ เช้าวันหนึ่งเขาออกเดินสำรวจรอบ ๆ ด้วยเข็มทิศอย่างระมัดระวัง ไม่มีหลงทาง ไม่มีเดินอ้อม แต่เส้นทางของเขากลับแปลกประหลาดจนเพื่อนที่ฟังเรื่องเล่าต้องเถียงกันทั้งคืน',
+body:`<ul>
+<li><b>⬇️ ขาที่ 1</b>เดินไปทางทิศใต้ตรง ๆ 1 กิโลเมตร</li>
+<li><b>➡️ ขาที่ 2</b>เลี้ยวไปทางทิศตะวันออก เดินตรงไปอีก 1 กิโลเมตร</li>
+<li><b>⬆️ ขาที่ 3</b>เลี้ยวไปทางทิศเหนือ เดินตรงไปอีก 1 กิโลเมตร</li>
+<li><b>⛺ ผลลัพธ์</b>เขากลับมายืนอยู่ที่หน้าเต็นท์ตัวเองพอดีเป๊ะ</li>
+</ul>
+<p>ทันใดนั้น เขาเห็นหมีตัวใหญ่กำลังคุ้ยเป้เสบียงอยู่หน้าเต็นท์ เขาค่อย ๆ ถอยออกมาอย่างเงียบที่สุด</p>`,
+q:'หมีตัวนั้นสีอะไร?',
+hint:'ปกติเดินใต้ ตะวันออก เหนือ อย่างละ 1 กม. จะได้รูปตัว U ไม่กลับมาที่เดิม แล้วบนโลกมีจุดไหนที่ทิศทางทำตัวแปลก ๆ บ้าง?',
+ans:`<p><b>หมีสีขาว เพราะเป็นหมีขั้วโลก 🐻‍❄️</b></p>
+<p>จุดที่เดินแบบนี้แล้วกลับมาที่เดิมได้คือ <b>ขั้วโลกเหนือ</b> เดินลงใต้ 1 กม. แล้วเดินไปทางตะวันออก ซึ่งตรงนั้นคือการเดินวนรอบขั้วโลกตามเส้นละติจูด ระยะห่างจากขั้วจึงยังเท่าเดิม พอเดินขึ้นเหนือ 1 กม. ก็กลับถึงขั้วโลกพอดี และแถวขั้วโลกเหนือมีหมีขาวอาศัยอยู่</p>
+<p>🤓 แถมสำหรับคนชอบเถียง: ใกล้ขั้วโลกใต้ก็มีจุดแบบนี้ได้อีกไม่จำกัด (เส้นรอบวงละติจูดยาว 1 กม. พอดี) แต่ทวีปแอนตาร์กติกาไม่มีหมีเลยสักตัว</p>`},
+{id:11,lv:'lt',emo:'👶',title:'พี่น้องที่ไม่ใช่ฝาแฝด',teaser:'เกิดวันเดียวกัน เดือนเดียวกัน ปีเดียวกัน แม่คนเดียวกัน พ่อคนเดียวกัน แต่ไม่ใช่ฝาแฝด',
+intro:'วันเปิดเทอม ครูประจำชั้น ม.1 กำลังกรอกประวัตินักเรียนใหม่ แล้วเจอเด็กสองคนที่ทำให้ครูต้องเรียกมาคุยด้วยความงงงวย',
+body:`<p>ฟ้ากับฝน ยื่นเอกสารให้ครูพร้อมกัน</p>
+<ul>
+<li><b>📄 สูติบัตร</b>ทั้งคู่เกิดวันที่ 14 กุมภาพันธ์ ปีเดียวกัน ที่โรงพยาบาลเดียวกัน</li>
+<li><b>👨‍👩‍👧 พ่อแม่</b>ชื่อพ่อและชื่อแม่ตรงกันทุกตัวอักษร เป็นพ่อแม่แท้ ๆ ทางสายเลือด ไม่ใช่ลูกบุญธรรม</li>
+<li><b>🗣️ คำยืนยัน</b>เมื่อครูถามว่า "เป็นฝาแฝดกันใช่ไหม" ทั้งสองส่ายหัวพร้อมกัน "ไม่ใช่ค่ะ"</li>
+<li><b>✅ ความจริง</b>ทั้งสองคนพูดความจริง ไม่มีใครโกหก และเอกสารถูกต้องทุกอย่าง</li>
+</ul>`,
+q:'เป็นไปได้อย่างไรที่ทั้งสองไม่ใช่ฝาแฝด?',
+hint:'ฝาแฝดคือคลอดพร้อมกันสองคน แล้วถ้าแม่คลอดพร้อมกันมากกว่าสองคนล่ะ?',
+ans:`<p><b>ฟ้ากับฝนเป็นแฝดสาม (หรือมากกว่า) ไม่ใช่ฝาแฝด 😆</b></p>
+<p>ยังมีพี่น้องอีกคนที่เกิดวันเดียวกัน อาจเรียนอยู่ห้องอื่น เช่น "ฟ้า ฝน และฟ้าใส" คำว่าฝาแฝดหมายถึงสองคน ทั้งคู่จึงตอบตามความจริงได้ว่า "ไม่ใช่ฝาแฝด"</p>`},
+{id:12,lv:'lt',emo:'⏳',title:'ไข่ลวกสูตรลับของยาย',teaser:'ต้องจับเวลาให้ได้ 9 นาทีเป๊ะ แต่มีแค่นาฬิกาทราย 4 นาทีกับ 7 นาที',
+intro:'ยายมีสูตรไข่ลวกที่หลานทุกคนติดใจ ไข่ขาวสุกนุ่ม ไข่แดงเยิ้มพอดี ยายบอกว่าความลับอยู่ที่เวลา ต้องต้ม 9 นาทีพอดี ขาดหรือเกินแม้แต่ครึ่งนาทีก็ไม่อร่อย วันนี้ยายไม่อยู่ หลานต้องต้มเอง',
+body:`<p>ในครัวไม่มีนาฬิกา ไม่มีโทรศัพท์ (แบตหมด) มีแต่ <b>นาฬิกาทรายสองอัน</b></p>
+<ul>
+<li><b>⏳ อันเล็ก</b>ทรายไหลหมดใน 4 นาทีพอดี</li>
+<li><b>⌛ อันใหญ่</b>ทรายไหลหมดใน 7 นาทีพอดี</li>
+<li><b>📌 กติกา</b>พลิกกลับได้ทุกเมื่อ ไม่มีขีดบอกเวลาบนแก้ว และต้องเริ่มจับเวลาตั้งแต่ใส่ไข่ลงน้ำเดือด</li>
+</ul>
+<p>พี่ชายบอก "7 บวก 4 ได้ 11 ลบกันได้ 3 ไม่มีทางได้ 9 หรอก" แต่น้องสาวยิ้มแล้วพลิกนาฬิกาทรายทั้งสองอันพร้อมกัน</p>`,
+q:'น้องสาวจับเวลา 9 นาทีพอดีได้อย่างไร?',
+hint:'ทรายที่ไหลลงไปแล้วในอันใหญ่ ถ้าพลิกกลับก็คือเวลาที่ "นับถอยหลัง" ได้เหมือนกัน ลองจดเวลาทีละช่วง',
+ans:`<p><b>พลิกทั้งสองอันพร้อมกันตอนใส่ไข่ แล้วพลิกตามลำดับนี้ ⏳</b></p>
+<p><b>นาทีที่ 0:</b> พลิกทั้งสองอัน<br><b>นาทีที่ 4:</b> อันเล็กหมด พลิกอันเล็กใหม่<br><b>นาทีที่ 7:</b> อันใหญ่หมด ตอนนี้อันเล็กไหลไปแล้ว 3 นาที เหลืออีก 1 นาที พลิกอันใหญ่ทันที<br><b>นาทีที่ 8:</b> อันเล็กหมด อันใหญ่เพิ่งไหลลงไปได้ 1 นาที พลิกอันใหญ่กลับ ทรายส่วนนั้นจะไหลกลับใน 1 นาที<br><b>นาทีที่ 9:</b> อันใหญ่หมด ยกไข่ขึ้นได้เลย 🥚</p>`},
+{id:13,lv:'hs',emo:'🍦',title:'รถที่แพ้ไอศกรีมวานิลลา',teaser:'ลูกค้าร้องเรียนว่ารถสตาร์ตไม่ติด เฉพาะวันที่ซื้อไอศกรีมรสวานิลลา วิศวกรหัวเราะ แต่ก็ต้องไปดู',
+intro:'เรื่องเล่าคลาสสิกในวงการวิศวกรรมยานยนต์ เล่าว่ามีจดหมายร้องเรียนส่งถึงบริษัทรถยนต์แห่งหนึ่ง เนื้อหาฟังดูไร้สาระจนทีมงานคิดว่าเป็นเรื่องล้อเล่น แต่ผู้จัดการส่งวิศวกรคนหนึ่งไปตรวจสอบ',
+body:`<blockquote>"ทุกคืนหลังอาหารเย็น ครอบครัวผมจะโหวตเลือกรสไอศกรีม แล้วผมขับรถไปซื้อที่ร้านใกล้บ้าน ทุกครั้งที่ซื้อรสช็อกโกแลต สตรอว์เบอร์รี หรือรสอื่น รถสตาร์ตติดปกติ แต่ทุกครั้งที่ซื้อ <b>วานิลลา</b> พอกลับมาที่รถ รถสตาร์ตไม่ติด!"</blockquote>
+<p>วิศวกรตามไปดูหลายคืน และพบว่าเป็นอย่างนั้นจริง ๆ เขาจดข้อมูลไว้</p>
+<ul>
+<li><b>🏪 ร้านไอศกรีม</b>รสวานิลลาขายดีที่สุด ร้านจึงแพ็กใส่กล่องวางไว้ในตู้แช่หน้าเคาน์เตอร์ หยิบจ่ายเงินได้ทันที</li>
+<li><b>🍫 รสอื่น ๆ</b>อยู่ในตู้ด้านหลังร้าน ต้องรอพนักงานตักใส่กล่องและต่อคิว</li>
+<li><b>🌡️ สภาพอากาศ</b>เป็นช่วงหน้าร้อน รถรุ่นนั้นใช้ระบบเชื้อเพลิงแบบเก่า และเครื่องยนต์ร้อนมากหลังขับมา</li>
+<li><b>⏱️ เวลา</b>วันที่สตาร์ตไม่ติด ถ้ารอสักพัก รถก็กลับมาสตาร์ตติดเอง</li>
+</ul>`,
+q:'ทำไมรถถึงสตาร์ตไม่ติดเฉพาะวันที่ซื้อไอศกรีมวานิลลา?',
+hint:'ตัดเรื่องรสชาติทิ้งไปก่อน สิ่งที่ต่างกันจริง ๆ ระหว่าง "ซื้อวานิลลา" กับ "ซื้อรสอื่น" คืออะไร แล้วสิ่งนั้นเกี่ยวกับเครื่องยนต์ที่ยังร้อนอยู่อย่างไร?',
+ans:`<p><b>ไม่ใช่เพราะรสชาติ แต่เพราะ "เวลา" ⏱️</b></p>
+<p>วานิลลาหยิบจ่ายเงินได้ภายในไม่กี่นาที เครื่องยนต์ยังร้อนจัด น้ำมันในท่อเชื้อเพลิงจึงระเหยกลายเป็นฟองไอ เรียกว่า <b>vapor lock</b> ปั๊มเชื้อเพลิงดูดได้แต่ไอ ส่งน้ำมันไปที่เครื่องยนต์ไม่ได้ รถจึงสตาร์ตไม่ติด</p>
+<p>ส่วนรสอื่นต้องรอตักและต่อคิวนานกว่า เครื่องยนต์มีเวลาเย็นลงพอ ไอในท่อกลั่นตัวกลับเป็นของเหลว รถจึงสตาร์ตติดปกติ</p>
+<p>บทเรียน: <b>correlation ไม่ใช่ causation</b> ตัวแปรที่เห็นชัด (รสชาติ) อาจเป็นแค่ตัวแทนของตัวแปรที่ซ่อนอยู่ (เวลา) 🔍</p>`},
+{id:14,lv:'hs',emo:'🎩',title:'หมวกของนักโทษสามคน',teaser:'นักโทษสามคนยืนเรียงแถว มองเห็นหมวกคนข้างหน้าแต่ไม่เห็นของตัวเอง คนที่มองไม่เห็นใครเลยกลับตอบถูก',
+intro:'ผู้คุมเรือนจำจอมเจ้าเล่ห์เสนอเกมให้นักโทษสามคน ถ้าใครบอกสีหมวกบนหัวตัวเองได้ถูกต้องพร้อมเหตุผล ทั้งสามคนจะได้รับอิสรภาพ แต่ถ้าตอบผิด จะถูกขังต่ออีก 10 ปี',
+body:`<p>ผู้คุมโชว์หมวก <b>สีขาว 3 ใบ</b> และ <b>สีดำ 2 ใบ</b> แล้วปิดตาทั้งสามคน สวมหมวกให้คนละใบ ซ่อนหมวกที่เหลือ 2 ใบไว้ จากนั้นให้ยืนเรียงแถวหันหน้าไปทางเดียวกัน</p>
+<ul>
+<li><b>🧍 ก้อง (หลังสุด)</b>มองเห็นหมวกของเบนและเอก</li>
+<li><b>🧍 เบน (กลาง)</b>มองเห็นหมวกของเอกเท่านั้น</li>
+<li><b>🧍 เอก (หน้าสุด)</b>มองไม่เห็นหมวกใครเลย</li>
+</ul>
+<p>ผู้คุมถามก้องก่อน ก้องคิดนานแล้วตอบว่า "ผมไม่รู้" ผู้คุมถามเบน เบนคิดแล้วตอบว่า "ผมก็ไม่รู้" ทันใดนั้นเอกยิ้มกว้าง</p>
+<blockquote>"ผมรู้แล้วครับ ว่าหมวกผมสีอะไร"</blockquote>
+<p>ทั้งสามคนฉลาด คิดเป็นเหตุเป็นผล และพูดความจริงทุกคำ</p>`,
+q:'หมวกของเอกสีอะไร และเขารู้ได้อย่างไร?',
+hint:'ถ้าก้องเห็นหมวกดำสองใบข้างหน้า เขาจะตอบได้ทันทีไหม? แล้วถ้าเบนเห็นว่าเอกใส่หมวกดำ เบนจะคิดต่อยังไง?',
+ans:`<p><b>หมวกของเอกเป็นสีขาว ⚪</b></p>
+<p><b>ขั้นที่ 1:</b> หมวกดำมีแค่ 2 ใบ ถ้าก้องเห็นเบนกับเอกใส่หมวกดำทั้งคู่ ก้องจะรู้ทันทีว่าตัวเองใส่สีขาว แต่ก้องตอบว่าไม่รู้ แปลว่า <b>เบนกับเอกไม่ได้ใส่หมวกดำทั้งคู่</b></p>
+<p><b>ขั้นที่ 2:</b> เบนได้ยินคำตอบของก้อง และรู้ข้อนี้เหมือนกัน ถ้าเบนเห็นเอกใส่หมวกดำ เบนจะสรุปได้ทันทีว่าตัวเองต้องใส่สีขาว แต่เบนก็ตอบว่าไม่รู้ แปลว่า <b>เอกไม่ได้ใส่หมวกดำ</b></p>
+<p>เอกจึงรู้ว่าตัวเองใส่ <b>หมวกขาว</b> ทั้งที่ไม่เห็นหมวกใครเลย คำว่า "ไม่รู้" ของคนอื่นก็เป็นข้อมูลชั้นดีได้ 🧠</p>`},
+{id:15,lv:'hs',emo:'🍹',title:'พันช์สีชมพูในงานเลี้ยง',teaser:'ทุกคนดื่มพันช์จากโถเดียวกัน คนที่ดื่มเยอะที่สุดกลับเป็นคนเดียวที่รอด',
+intro:'งานเลี้ยงฉลองการเลื่อนตำแหน่งของผู้บริหารบริษัทแห่งหนึ่ง มีโถพันช์สีชมพูใบใหญ่ตั้งกลางโต๊ะ ใส่น้ำแข็งก้อนโตไว้เต็มโถ แขกทุกคนตักดื่มจากโถเดียวกัน แต่หลังงานเลิก แขกหลายคนเริ่มล้มป่วยหนักจากยาพิษ',
+body:`<ul>
+<li><b>🕖 ทุ่มตรง</b>คุณธนา ผู้บริหารคนใหม่ มาถึงงานเป็นคนแรก ๆ กระหายน้ำมาก ดื่มพันช์รวดเดียว 5 แก้ว แล้วขอตัวกลับก่อนเพราะมีประชุมแต่เช้า</li>
+<li><b>🕘 สามทุ่ม</b>แขกคนอื่น ๆ ทยอยมาและดื่มพันช์จากโถเดียวกัน คนละแก้วสองแก้ว</li>
+<li><b>🚑 หลังเที่ยงคืน</b>แขกที่ดื่มพันช์ช่วงหลังป่วยหนักทุกคน ส่วนคุณธนาที่ดื่มไปมากที่สุดกลับปลอดภัยดี ไม่มีอาการใด ๆ</li>
+<li><b>🔬 ผลตรวจ</b>ไม่พบยาพิษในแก้วหรือทัพพี และคุณธนาไม่ได้กินยาต้านพิษล่วงหน้า</li>
+</ul>
+<p>ตำรวจสงสัยคุณธนาทันที แต่สารวัตรกลับสนใจตู้เย็นในครัวของโรงแรมมากกว่า</p>`,
+q:'ทำไมคุณธนาที่ดื่มพันช์มากที่สุดจึงรอด ทั้งที่ดื่มจากโถเดียวกับคนอื่น?',
+hint:'ตอนทุ่มตรงกับตอนสามทุ่ม พันช์ในโถต่างกันอย่างไร? มีอะไรในโถที่ค่อย ๆ เปลี่ยนไปตามเวลา?',
+ans:`<p><b>ยาพิษถูกแช่แข็งไว้ในก้อนน้ำแข็ง 🧊☠️</b></p>
+<p>ตอนหัวค่ำ น้ำแข็งยังไม่ละลาย พันช์ที่คุณธนาดื่มจึงยังไม่มีพิษ พอเวลาผ่านไป น้ำแข็งค่อย ๆ ละลาย ปล่อยยาพิษออกมาผสมในพันช์ แขกที่ดื่มทีหลังจึงได้รับพิษ</p>
+<p>คนร้ายเตรียมน้ำแข็งพิษไว้ในตู้แช่ของครัว และเลือกเวลาให้คุณธนาถูกสงสัย เพราะเขาดื่มมากที่สุดแต่กลับไม่เป็นอะไร</p>`},
+{id:16,lv:'hs',emo:'🚪',title:'ประตูที่สามของเกมโชว์',teaser:'ประตูสามบาน รถหรูหนึ่งคัน แพะสองตัว พิธีกรเปิดประตูให้ดูหนึ่งบาน แล้วถามว่าจะเปลี่ยนใจไหม',
+intro:'คุณมะปราง นักศึกษาปี 1 ได้เข้ารอบสุดท้ายของเกมโชว์ชื่อดัง เธอต้องเลือกหนึ่งในสามประตู หลังประตูบานหนึ่งมีรถยนต์คันใหม่ อีกสองบานมีแพะยืนเคี้ยวหญ้าอยู่ ผู้ชมทั้งห้องส่งเสียงเชียร์',
+body:`<ul>
+<li><b>1️⃣ ขั้นแรก</b>มะปรางเลือกประตูหมายเลข 1</li>
+<li><b>🎤 พิธีกร</b>รู้อยู่แล้วว่ารถอยู่หลังประตูไหน และตามกติกา พิธีกร <b>ต้อง</b> เปิดประตูบานที่ผู้เล่นไม่ได้เลือก และมีแพะอยู่ข้างหลังเสมอ</li>
+<li><b>🐐 ผลลัพธ์</b>พิธีกรเปิดประตูหมายเลข 3 มีแพะอยู่</li>
+<li><b>❓ ข้อเสนอ</b>"คุณจะยืนยันประตูหมายเลข 1 หรือเปลี่ยนไปเลือกประตูหมายเลข 2?"</li>
+</ul>
+<p>เพื่อนที่นั่งดูอยู่ตะโกน "ไม่ต้องเปลี่ยน! เหลือสองบาน โอกาสก็ 50:50 เท่ากันแล้ว" อีกคนเถียง "เปลี่ยนสิ! โอกาสดีกว่าตั้งเยอะ"</p>`,
+q:'มะปรางควรเปลี่ยนประตูหรือไม่ และโอกาสได้รถเป็นเท่าไรในแต่ละทางเลือก?',
+hint:'ตอนเลือกครั้งแรก โอกาสที่ประตูหมายเลข 1 จะมีรถคือเท่าไร? การที่พิธีกร "ซึ่งรู้คำตอบอยู่แล้ว" เปิดประตูแพะ เปลี่ยนโอกาสของประตูหมายเลข 1 หรือเปล่า?',
+ans:`<p><b>ควรเปลี่ยน! ถ้าเปลี่ยน โอกาสได้รถคือ 2/3 ถ้าไม่เปลี่ยน โอกาสคือแค่ 1/3 🚗</b></p>
+<p>ตอนแรกประตูหมายเลข 1 มีโอกาสมีรถ 1/3 ส่วนอีกสองบานรวมกันมีโอกาส 2/3 พิธีกรรู้คำตอบและเลือกเปิดแต่ประตูแพะเสมอ การเปิดประตูจึง <b>ไม่ได้เปลี่ยน</b> โอกาสของประตูหมายเลข 1 แต่โอกาส 2/3 ทั้งหมดของอีกสองบานไปรวมอยู่ที่ประตูหมายเลข 2 บานเดียว</p>
+<p>ลองนึกภาพประตู 100 บาน คุณเลือก 1 บาน แล้วพิธีกรเปิดแพะให้ดู 98 บาน เหลือบานเดียวที่พิธีกร "จงใจไม่เปิด" คุณจะยังยืนยันบานแรกอยู่ไหม? นี่คือปัญหา <b>Monty Hall</b> ที่แม้แต่นักคณิตศาสตร์ชื่อดังหลายคนยังเคยตอบผิด 🐐</p>`},
+{id:17,lv:'hs',emo:'📜',title:'จดหมายเก่าจากสมัยรัชกาลที่ 5',teaser:'นักสะสมได้จดหมายลงวันที่ ร.ศ. 120 ราคาหลักแสน แต่นักประวัติศาสตร์อ่านแล้วหัวเราะ',
+intro:'คุณสมชาย นักสะสมของเก่า ได้รับข้อเสนอจากพ่อค้าให้ซื้อจดหมายโบราณฉบับหนึ่ง กระดาษเหลืองกรอบ หมึกซีดจาง ลายมือสวยงาม พ่อค้ายืนยันว่าเป็นของแท้จากสมัยรัชกาลที่ 5 เรียกราคา 300,000 บาท ก่อนตัดสินใจ คุณสมชายส่งรูปให้เพื่อนนักประวัติศาสตร์ช่วยดู',
+body:`<p>เนื้อความในจดหมาย (ถอดความให้อ่านง่าย)</p>
+<blockquote>"วันที่ 12 เดือนกรกฎาคม ร.ศ. 120<br>ถึง คุณพี่ทองดี วงศ์สวัสดิ์ ที่นับถือ<br>น้องเพิ่งเดินทางกลับจากเชียงใหม่ด้วยรถไฟเมื่อวานนี้ สะดวกสบายนัก ใช้เวลาไม่ถึงสองวัน ข่าวว่าบ้านเมืองเราจะเจริญขึ้นอีกมาก ประเทศไทยของเราทุกวันนี้มีถนนหนทางใหม่ ๆ ทั่วพระนคร...<br>ลงชื่อ นายบุญมี วงศ์สวัสดิ์"</blockquote>
+<ul>
+<li><b>🧾 ข้อมูลประกอบ</b>ร.ศ. 120 ตรงกับ พ.ศ. 2444 (ค.ศ. 1901)</li>
+<li><b>🔬 ผลตรวจ</b>กระดาษเป็นกระดาษเก่าจริง แต่ผลตรวจหมึกยังไม่ออก</li>
+</ul>
+<p>นักประวัติศาสตร์ตอบกลับมาสั้น ๆ "อย่าซื้อ ผมเจอจุดผิดในจดหมายอย่างน้อยสามจุด"</p>`,
+q:'จดหมายฉบับนี้มีจุดผิดยุคสมัยอะไรบ้าง? (หาให้ครบ 3 จุด)',
+hint:'ลองตรวจทีละคำ: คนไทยเริ่มมี "นามสกุล" เมื่อไร? ทางรถไฟไปถึงเชียงใหม่ปีไหน? และเมื่อ พ.ศ. 2444 ประเทศของเราชื่ออะไร?',
+ans:`<p><b>จดหมายนี้ปลอม เพราะมีสิ่งที่ยังไม่เกิดขึ้นใน พ.ศ. 2444 อยู่ 3 อย่าง 🕵️</b></p>
+<p><b>1. นามสกุล "วงศ์สวัสดิ์"</b> คนไทยเพิ่งเริ่มใช้นามสกุลหลัง <b>พระราชบัญญัติขนานนามสกุล พ.ศ. 2456</b> สมัยรัชกาลที่ 6 ปี 2444 คนทั่วไปยังไม่มีนามสกุลใช้</p>
+<p><b>2. รถไฟไปเชียงใหม่</b> ทางรถไฟสายเหนือเพิ่งต่อถึงเชียงใหม่ราว <b>พ.ศ. 2464</b> ในปี 2444 ทางรถไฟยังไปไม่ถึงภาคเหนือตอนบนเลย</p>
+<p><b>3. คำว่า "ประเทศไทย"</b> สมัยนั้นประเทศชื่อ <b>สยาม</b> และเพิ่งเปลี่ยนชื่อเป็นประเทศไทยในปี <b>พ.ศ. 2482</b></p>
+<p>บทเรียน: ของปลอมมักพลาดที่รายละเอียดที่ผู้ปลอมคุ้นเคยจนลืมไปว่า "เมื่อก่อนยังไม่มี" 📜</p>`},
+{id:18,lv:'hs',emo:'🔦',title:'สะพานไม้กับไฟฉายดวงเดียว',teaser:'สี่คนต้องข้ามสะพานผุตอนกลางคืนภายใน 17 นาที มีไฟฉายดวงเดียว และข้ามได้ทีละไม่เกิน 2 คน',
+intro:'กลุ่มเพื่อนสี่คนเดินป่าจนมืด ต้องรีบข้ามสะพานแขวนเก่าเพื่อกลับแคมป์ เจ้าหน้าที่อุทยานเตือนผ่านวิทยุว่า อีก 17 นาที น้ำป่าจะไหลหลากมา และสะพานจะข้ามไม่ได้อีก',
+body:`<ul>
+<li><b>🏃 อาร์ม</b>ข้ามสะพานได้ใน 1 นาที</li>
+<li><b>🚶 บิว</b>ใช้เวลา 2 นาที</li>
+<li><b>🤕 แคท</b>ข้อเท้าแพลง ใช้เวลา 5 นาที</li>
+<li><b>🎒 โด่ง</b>แบกเป้หนักที่สุด ใช้เวลา 10 นาที</li>
+</ul>
+<p><b>กติกา:</b> สะพานรับน้ำหนักได้ทีละไม่เกิน 2 คน ข้ามพร้อมกันสองคนต้องเดินตามคนที่ช้ากว่า มีไฟฉายแค่ดวงเดียว ทุกครั้งที่ข้ามต้องมีไฟฉาย ห้ามโยนไฟฉายข้ามไป จึงต้องมีคนถือไฟฉายเดินกลับมาส่ง</p>
+<p>บิวคิดเร็ว ๆ "ให้อาร์มที่เร็วที่สุดพาทีละคนข้ามไป แล้วเดินกลับมารับคนต่อไป" แต่พอคำนวณแล้วได้ 19 นาที ไม่ทัน!</p>`,
+q:'ทั้งสี่คนจะข้ามสะพานให้ทันภายใน 17 นาทีได้อย่างไร?',
+hint:'ปัญหาใหญ่คือแคทกับโด่งที่ช้าที่สุด จะดีกว่าไหมถ้าให้สองคนนี้ข้ามไป "พร้อมกัน" ในรอบเดียว? แล้วใครควรรอถือไฟฉายกลับอยู่อีกฝั่ง?',
+ans:`<p><b>ให้คนช้าสองคนข้ามพร้อมกัน และให้คนเร็วสองคนรับหน้าที่เดินไฟฉายกลับ 🔦</b></p>
+<p>1. อาร์ม + บิว ข้ามไป <b>(2 นาที)</b><br>2. อาร์ม ถือไฟฉายกลับมา <b>(1 นาที)</b><br>3. แคท + โด่ง ข้ามไปพร้อมกัน <b>(10 นาที)</b><br>4. บิว ซึ่งรออยู่อีกฝั่ง ถือไฟฉายกลับมา <b>(2 นาที)</b><br>5. อาร์ม + บิว ข้ามไปอีกครั้ง <b>(2 นาที)</b></p>
+<p>รวม 2 + 1 + 10 + 2 + 2 = <b>17 นาทีพอดี</b> ✅ เคล็ดลับคือรวมเวลาของคนช้าสองคนไว้ในรอบเดียว แทนที่จะเสียเวลาของทั้งคู่แยกกัน</p>`},
+{id:19,lv:'hs',emo:'🎉',title:'อายุ 17 แต่ปีหน้าจะ 20',teaser:'ชายคนหนึ่งพูดว่า "เมื่อวานซืนผมอายุ 17 ปีหน้าผมจะอายุ 20" และเขาไม่ได้โกหก',
+intro:'ในงานเลี้ยงสังสรรค์ เพื่อนคนหนึ่งตั้งวงเล่นเกม "จับโกหก" แต่ละคนต้องพูดประโยคหนึ่งเกี่ยวกับตัวเอง แล้วให้คนอื่นเดาว่าจริงหรือโกหก ตาของต้นกล้ามาถึง เขาพูดประโยคที่ทำให้ทั้งวงเถียงกันทันที',
+body:`<blockquote>"เมื่อวานซืน ผมยังอายุ 17 ปีอยู่เลย แต่ปีหน้า ผมจะอายุ 20 ปี"</blockquote>
+<ul>
+<li><b>🗳️ เพื่อนทั้งวง</b>โหวตว่าโกหกทั้งหมด "อายุจะกระโดดสามปีภายในปีเดียวได้ยังไง"</li>
+<li><b>🪪 หลักฐาน</b>ต้นกล้ายื่นบัตรประชาชนให้ดู วันเดือนปีเกิดถูกต้อง เขาเกิดวันเดียวมาตลอดชีวิต ไม่ได้นับอายุแบบพิเศษ</li>
+<li><b>✅ ความจริง</b>ประโยคของต้นกล้าเป็นความจริงทุกคำ</li>
+</ul>`,
+q:'ต้นกล้าเกิดวันที่เท่าไร และงานเลี้ยงนี้จัดขึ้นวันไหน?',
+hint:'"ปีหน้า" หมายถึงปีปฏิทินถัดไป ไม่ใช่อีก 365 วัน ลองเอาวันเกิดไปไว้ใกล้ ๆ รอยต่อระหว่างปี',
+ans:`<p><b>ต้นกล้าเกิดวันที่ 31 ธันวาคม และงานเลี้ยงจัดวันที่ 1 มกราคม 🎆</b></p>
+<p><b>30 ธ.ค. (เมื่อวานซืน):</b> อายุ 17<br><b>31 ธ.ค. (เมื่อวาน):</b> วันเกิด อายุ 18<br><b>31 ธ.ค. ของปีนี้:</b> จะอายุ 19<br><b>31 ธ.ค. ของปีหน้า:</b> จะอายุ <b>20</b></p>
+<p>ประโยคจึงจริงทุกคำ แค่ฟังดูเหมือนเป็นไปไม่ได้เพราะคำว่า "ปีหน้า" ใช้ปีปฏิทิน 😆</p>`},
+{id:20,lv:'hs',emo:'🏔️',title:'ไข่ต้มบนยอดเอเวอเรสต์',teaser:'นักปีนเขาอ้างว่าพิชิตยอดเขาได้ พร้อมหลักฐานเป็นบันทึกการต้มไข่ แต่บันทึกนั้นกลับมัดตัวเขาเอง',
+intro:'นักปีนเขาสมัครเล่นคนหนึ่งประกาศว่าเขาพิชิตยอดเขาเอเวอเรสต์ (8,849 เมตร) ได้สำเร็จโดยลำพัง แต่ไม่มีรูปถ่ายบนยอดเพราะกล้องแข็งตัวจากความเย็น สื่อมวลชนสงสัย เขาจึงเปิดสมุดบันทึกเพื่อยืนยัน',
+body:`<p>ข้อความในสมุดบันทึกที่เขาเขียน</p>
+<blockquote>"บนยอดเขา ลมสงบชั่วครู่ ผมตั้งเตาแก๊สพกพา ใช้หม้ออะลูมิเนียมใบเล็ก (หม้อธรรมดา มีฝาปิดหลวม ๆ) ต้มน้ำจากหิมะจนเดือดปุด ๆ ใส่ไข่ลงไป 2 ฟอง ต้ม 5 นาที ได้ไข่ต้มสุกแข็งทั้งฟอง ไข่แดงร่วนกำลังดี เป็นมื้อที่อร่อยที่สุดในชีวิต"</blockquote>
+<ul>
+<li><b>🧪 ข้อสังเกต</b>เตาแก๊สของเขาใช้งานได้จริงในที่สูง ผู้เชี่ยวชาญยืนยัน</li>
+<li><b>⏱️ เวลา</b>บนพื้นราบ ไข่ต้มในน้ำเดือด 5 นาทีจะได้ไข่ยางมะตูม ต้องราว 10 นาทีขึ้นไปถึงจะสุกแข็ง</li>
+</ul>
+<p>นักวิทยาศาสตร์คนหนึ่งอ่านแล้วพูดว่า "บันทึกนี้ไม่ได้พิสูจน์ว่าเขาขึ้นไปถึง แต่กลับพิสูจน์ว่าเขาแต่งเรื่อง"</p>`,
+q:'ทำไมบันทึกเรื่องไข่ต้มถึงพิสูจน์ว่านักปีนเขาแต่งเรื่อง?',
+hint:'น้ำเดือดที่อุณหภูมิ 100°C เสมอจริงไหม? ความดันอากาศบนยอดเขาสูงกว่า 8,000 เมตร ต่างจากที่ระดับน้ำทะเลแค่ไหน?',
+ans:`<p><b>บนยอดเอเวอเรสต์ น้ำเดือดที่อุณหภูมิเพียงราว 70°C ไข่จึงสุกแข็งใน 5 นาทีไม่ได้ 🥚</b></p>
+<p>ความดันอากาศบนยอดเขาเหลือเพียงราว 1 ใน 3 ของระดับน้ำทะเล จุดเดือดของน้ำจึงลดลงเหลือประมาณ 70°C น้ำ "เดือดปุด ๆ" ก็จริง แต่ไม่ร้อนพอ โปรตีนในไข่ขาวบางชนิดต้องใช้อุณหภูมิราว 80°C จึงจะแข็งตัวเต็มที่ ต้มในหม้อธรรมดา (ไม่ใช่หม้ออัดแรงดัน) ต่อให้ 5 นาทีหรือนานกว่านั้น ก็ไม่ได้ไข่ต้มสุกแข็งร่วน</p>
+<p>คนที่แต่งเรื่องนี้ไม่เคยทำอาหารในที่สูงจริง เลยเขียนตามประสบการณ์บนพื้นราบ และแถมยังเขียนว่าสุกเร็วกว่าปกติด้วย 🏔️</p>`},
+{id:21,lv:'hs',emo:'🏨',title:'เสียงเคาะประตูห้อง 512',teaser:'ชายแปลกหน้าเคาะห้อง ขอโทษว่าเข้าใจผิดคิดว่าเป็นห้องตัวเอง แล้วเดินจากไป เธอโทรแจ้ง รปภ. ทันที',
+intro:'คืนวันศุกร์ในโรงแรมกลางเมือง คุณแพรวาเข้าพักห้อง 512 คนเดียวเพื่อไปสัมมนาวันรุ่งขึ้น ไม่กี่วันก่อนหน้านั้น โรงแรมเพิ่งมีข่าวขโมยงัดห้องแขกหลายครั้ง จนต้องติดป้ายเตือนทุกชั้น',
+body:`<ul>
+<li><b>🕙 สี่ทุ่มครึ่ง</b>มีเสียงเคาะประตูสามครั้ง คุณแพรวาเปิดประตูแง้มไว้โดยคล้องโซ่</li>
+<li><b>🧥 ชายแปลกหน้า</b>ใส่สูท ถือกระเป๋าเดินทาง ทำหน้าตกใจ แล้วพูดว่า "ขอโทษครับ ผมเข้าใจผิด นึกว่าห้องนี้เป็นห้องของผม ห้องผมน่าจะอยู่อีกชั้น" แล้วเดินกลับไปทางลิฟต์อย่างสุภาพ</li>
+<li><b>😌 ท่าทาง</b>ชายคนนั้นสุภาพ ไม่ได้พยายามดันประตู ไม่ได้พูดอะไรแปลก ๆ</li>
+</ul>
+<p>คุณแพรวาปิดประตู ล็อกทุกชั้น แล้วยกหูโทรศัพท์แจ้ง รปภ. ทันที ไม่กี่นาทีต่อมา รปภ. จับชายคนนั้นได้พร้อมเครื่องมืองัดประตูในกระเป๋า</p>`,
+q:'อะไรทำให้คุณแพรวาสงสัยชายคนนั้นทันที?',
+hint:'ลองนึกภาพตัวเองกลับห้องโรงแรมที่เข้าใจว่าเป็น "ห้องของเราเอง" ตอนดึก ๆ คุณจะทำอะไรเป็นอย่างแรก?',
+ans:`<p><b>ไม่มีใครเคาะประตูห้องของตัวเอง 🚪</b></p>
+<p>ถ้าเขาคิดว่าห้อง 512 เป็นห้องของเขาจริง เขาต้องหยิบคีย์การ์ดเปิดประตูเลย ไม่ใช่เคาะ การเคาะแปลว่าเขาอยากรู้ว่ามีคนอยู่ในห้องหรือไม่ ซึ่งเป็นวิธีที่ขโมยใช้ตรวจหาห้องว่างก่อนลงมือ</p>`},
+{id:22,lv:'hs',emo:'💡',title:'สวิตช์สามตัวกับห้องใต้หลังคา',teaser:'สวิตช์ 3 ตัวอยู่ชั้นล่าง หลอดไฟ 3 ดวงอยู่ห้องใต้หลังคาปิดทึบ ขึ้นไปดูได้แค่ครั้งเดียว',
+intro:'บ้านไม้หลังเก่าของปู่ที่เพิ่งได้รับมรดกมา มีสวิตช์ไฟสามตัวเรียงอยู่ที่ผนังชั้นล่าง ส่วนหลอดไฟสามดวงที่มันควบคุม อยู่ในห้องใต้หลังคาที่ปิดทึบ มองจากข้างล่างไม่เห็นแสงไฟเลย',
+body:`<ul>
+<li><b>🔌 ชั้นล่าง</b>สวิตช์ A, B, C แต่ละตัวควบคุมหลอดไฟหนึ่งดวง แต่ไม่มีใครรู้ว่าตัวไหนคุมดวงไหน</li>
+<li><b>💡 ห้องใต้หลังคา</b>หลอดไฟ 1, 2, 3 เป็นหลอดไส้แบบเก่า ตอนนี้ทุกดวงดับอยู่</li>
+<li><b>🪜 ข้อจำกัด</b>บันไดขึ้นห้องใต้หลังคาผุมาก ปีนขึ้นไปได้ <b>ครั้งเดียว</b> แล้วต้องรีบลงมา</li>
+<li><b>🚫 สิ่งที่ไม่มี</b>ไม่มีคนช่วย ไม่มีกล้อง ไม่มีโทรศัพท์วิดีโอคอล</li>
+</ul>
+<p>หลานชายบอก "เปิดดูทีละตัวก็ต้องขึ้นไปสองรอบ" แต่หลานสาวเดินไปที่สวิตช์ แล้วพูดว่า "รอ 10 นาทีนะ"</p>`,
+q:'หลานสาวจับคู่สวิตช์ทั้งสามกับหลอดไฟได้ถูกต้อง ด้วยการขึ้นไปดูเพียงครั้งเดียวได้อย่างไร?',
+hint:'หลอดไฟให้ข้อมูลได้มากกว่าแค่ "ติด" กับ "ดับ" หลอดไส้แบบเก่าที่เปิดไว้นาน ๆ มีอะไรเปลี่ยนไปอีก?',
+ans:`<p><b>ใช้ความร้อนของหลอดไส้เป็นข้อมูลอย่างที่สาม 🔥</b></p>
+<p>เปิดสวิตช์ A ทิ้งไว้ 10 นาที แล้วปิด จากนั้นเปิดสวิตช์ B แล้วรีบขึ้นไปดู</p>
+<p>หลอดที่ <b>ติดอยู่</b> → สวิตช์ B<br>หลอดที่ <b>ดับแต่ยังอุ่น</b> → สวิตช์ A<br>หลอดที่ <b>ดับและเย็น</b> → สวิตช์ C</p>
+<p>เหตุผลที่โจทย์ระบุว่าเป็นหลอดไส้: หลอดไส้เปลี่ยนพลังงานไฟฟ้าเป็นความร้อนเยอะมาก ถ้าเป็นหลอด LED จะอุ่นน้อยจนแยกยาก 💡</p>`},
+{id:23,lv:'un',emo:'📸',title:'ภรรยาผู้ยิง กดน้ำ และแขวนคอ',teaser:'เธอยิงสามี กดเขาจมน้ำ 5 นาที แขวนเขาไว้ 10 นาที แล้วทั้งคู่ก็ไปกินข้าวเย็นด้วยกันอย่างมีความสุข',
+intro:'ปี 1985 ในเมืองเล็ก ๆ แห่งหนึ่ง เพื่อนบ้านได้ยินบทสนทนาจากบ้านหลังข้าง ๆ และแจ้งตำรวจด้วยความตกใจ แต่เมื่อตำรวจมาถึง กลับพบสามีภรรยานั่งกินสปาเกตตีกันอย่างอารมณ์ดี',
+body:`<p>เพื่อนบ้านให้การกับตำรวจ</p>
+<blockquote>"ฉันได้ยินเธอพูดกับเพื่อนในโทรศัพท์ชัดเจนเลยว่า 'วันนี้ฉันยิงเขาไปแล้ว เดี๋ยวเอาไปจุ่มน้ำสัก 5 นาที แล้วก็แขวนไว้อีก 10 นาที เสร็จแล้วจะได้ออกไปกินข้าวกับเขา'"</blockquote>
+<ul>
+<li><b>👩 ภรรยา</b>ยอมรับทุกอย่างว่าทำจริง ทั้งยิง กดน้ำ และแขวน</li>
+<li><b>👨 สามี</b>ไม่มีบาดแผล ไม่เปียก ไม่มีรอยช้ำที่คอ ยืนยันว่าภรรยาทำจริงและเขามีความสุขมาก</li>
+<li><b>🏠 บ้าน</b>มีห้องเล็ก ๆ ห้องหนึ่งที่ติดหลอดไฟสีแดง มีถาดน้ำยาหลายถาด และมีเชือกขึงพร้อมไม้หนีบ</li>
+<li><b>🎁 โอกาส</b>วันนั้นเป็นวันครบรอบแต่งงาน</li>
+</ul>`,
+q:'ภรรยาทำอะไรกับสามี?',
+hint:'คำว่า "ยิง" ในภาษาอังกฤษ (shoot) ไม่ได้ใช้กับปืนอย่างเดียว ปี 1985 ยังไม่มีกล้องดิจิทัล แล้วห้องไฟแดงคือห้องอะไร?',
+ans:`<p><b>เธอเป็นช่างภาพ "ยิง" คือถ่ายรูปสามี แล้วล้างฟิล์มในห้องมืด 📷</b></p>
+<p><b>ยิง (shoot)</b> คือกดชัตเตอร์ถ่ายรูป<br><b>กดจมน้ำ 5 นาที</b> คือแช่กระดาษอัดรูปในถาดน้ำยาล้างรูป<br><b>แขวน 10 นาที</b> คือหนีบรูปตากไว้บนเชือกให้แห้ง</p>
+<p>ห้องไฟแดงคือ <b>ห้องมืด (darkroom)</b> สำหรับอัดรูปจากฟิล์ม เธอทำรูปเป็นของขวัญวันครบรอบ แล้วก็ไปกินข้าวกันอย่างมีความสุข 💕</p>`},
+{id:24,lv:'un',emo:'🐟',title:'ศพของมะลิกับทองคำ',teaser:'พบมะลิกับทองคำนอนตายอยู่บนพื้น รอบตัวมีน้ำนองและเศษแก้ว ในห้องมีแค่แมวตัวหนึ่ง',
+intro:'คุณป้าวรรณีกลับจากตลาดตอนสาย เปิดประตูห้องนั่งเล่นแล้วกรีดร้องลั่นบ้าน เพื่อนบ้านวิ่งมาดู ทุกคนเห็นภาพเดียวกัน มะลิกับทองคำนอนแน่นิ่งอยู่บนพื้นกระเบื้อง เสียชีวิตแล้วทั้งคู่',
+body:`<ul>
+<li><b>🔍 ที่เกิดเหตุ</b>รอบตัวทั้งสองมีน้ำนองเป็นวงกว้าง และมีเศษแก้วกระจายอยู่เต็มพื้น</li>
+<li><b>🪟 หน้าต่าง</b>เปิดค้างไว้ ผ้าม่านปลิวไหว เมื่อคืนลมพายุแรงมาก</li>
+<li><b>🐈 พยานคนเดียว</b>แมวลายส้มชื่อ "ส้มฉุน" นั่งเลียอุ้งเท้าอยู่บนชั้นวางของข้าง ๆ อุ้งเท้ายังเปียกน้ำ</li>
+<li><b>🩺 ศพ</b>ไม่มีบาดแผลจากอาวุธ ไม่พบยาพิษ ทั้งคู่ไม่ได้สวมเสื้อผ้า</li>
+<li><b>🤔 ข้อสังเกต</b>เพื่อนบ้านเล่าว่ามะลิกับทองคำอยู่ด้วยกันในบ้านนี้มาสามปี ไม่เคยออกไปไหน และไม่เคยพูดกับใครเลยสักคำ</li>
+</ul>
+<p>ตำรวจตัดสินว่าไม่ใช่คดีฆาตกรรม และไม่มีใครต้องถูกดำเนินคดี</p>`,
+q:'มะลิกับทองคำเป็นใคร และตายเพราะอะไร?',
+hint:'ไม่เคยพูด ไม่เคยออกไปไหน ไม่ใส่เสื้อผ้า ตายเพราะ "ขาดน้ำ" ทั้งที่รอบตัวมีน้ำนองเต็มพื้น',
+ans:`<p><b>มะลิกับทองคำเป็นปลาทอง 🐠🐠</b></p>
+<p>โหลแก้วของพวกมันตกแตก อาจเพราะลมพายุพัดผ้าม่านปัด หรือเพราะส้มฉุนเอื้อมอุ้งเท้าไปเขี่ย (ดูจากอุ้งเท้าที่เปียก) ปลาสองตัวจึงตกลงบนพื้นและตายเพราะขาดน้ำ ไม่ใช่การฆาตกรรม แค่อาจต้องตัดขนมแมวหนึ่งอาทิตย์ 🐈</p>`},
+{id:25,lv:'un',emo:'🔫',title:'ขอบคุณที่จ่อปืนใส่ผม',teaser:'ชายคนหนึ่งเดินเข้าบาร์ขอน้ำเปล่าหนึ่งแก้ว บาร์เทนเดอร์ชักปืนจ่อหน้า ชายคนนั้นพูดว่า "ขอบคุณครับ" แล้วเดินออกไป',
+intro:'บาร์เล็ก ๆ ริมทางหลวงตอนสองทุ่ม ชายวัยกลางคนเปิดประตูเข้ามาอย่างรีบร้อน ลูกค้าคนอื่นหันมามองเพราะท่าทางแปลก ๆ ของเขา',
+body:`<ul>
+<li><b>🗣️ ชายคนนั้น</b>เดินตรงไปที่เคาน์เตอร์ ตัวกระตุกเป็นจังหวะ ๆ พูดติดขัด แล้วขอ "น้ำเปล่าหนึ่งแก้วครับ"</li>
+<li><b>🍸 บาร์เทนเดอร์</b>มองหน้าเขาครู่หนึ่ง แล้วล้วงใต้เคาน์เตอร์ ชักปืนออกมาจ่อหน้าเขาทันที</li>
+<li><b>😳 ชั่วขณะนั้น</b>ชายคนนั้นสะดุ้งสุดตัว ยืนนิ่งไปสามวินาที</li>
+<li><b>🙏 จากนั้น</b>เขายิ้มกว้าง พูดว่า "ขอบคุณมากครับ" วางทิปไว้บนเคาน์เตอร์ แล้วเดินออกไปโดยไม่ได้ดื่มน้ำเลยสักหยด</li>
+<li><b>🔫 ปืน</b>ไม่มีกระสุน บาร์เทนเดอร์ไม่ได้ขู่เอาเงิน และทั้งสองไม่เคยรู้จักกันมาก่อน</li>
+</ul>`,
+q:'ทำไมชายคนนั้นถึงขอบคุณบาร์เทนเดอร์ที่จ่อปืนใส่เขา?',
+hint:'ตัวกระตุกเป็นจังหวะ พูดติดขัด อยากดื่มน้ำ แต่สุดท้ายไม่ต้องดื่มแล้ว อะไรที่หายได้ด้วยการ "ตกใจ"?',
+ans:`<p><b>ชายคนนั้นสะอึกอย่างหนัก 😮‍💨</b></p>
+<p>เขาตั้งใจขอน้ำมาดื่มเพื่อแก้อาการสะอึก บาร์เทนเดอร์สังเกตเห็นจังหวะกระตุกและเสียงสะอึก เลยเลือกใช้วิธีที่ได้ผลเร็วกว่า คือ <b>ทำให้ตกใจ</b> ด้วยปืนเปล่า พออาการสะอึกหายไป ชายคนนั้นก็ไม่ต้องใช้น้ำอีกต่อไป จึงขอบคุณแล้วเดินออกไป</p>
+<p>🩺 ในทางสรีรวิทยา อาการสะอึกคือการหดเกร็งของกะบังลมเป็นจังหวะโดยไม่ตั้งใจ ร่วมกับการปิดของกล่องเสียงจนเกิดเสียง "ฮึก" วิธีพื้นบ้านอย่างการทำให้ตกใจหรือกลั้นหายใจ เชื่อกันว่าไปรบกวนวงจรรีเฟล็กซ์ผ่านเส้นประสาทเวกัสและเฟรนิก แต่หลักฐานทางวิทยาศาสตร์ยังมีไม่มากนัก</p>`},
+{id:26,lv:'un',emo:'⚖️',title:'เหรียญปลอมที่ไม่รู้ว่าหนักหรือเบา',teaser:'12 เหรียญ ปลอม 1 เหรียญ ไม่รู้ด้วยว่าหนักกว่าหรือเบากว่า ใช้ตาชั่งได้ 3 ครั้ง ต้องบอกให้ได้ทั้งตัวและชนิด',
+intro:'นี่คือเวอร์ชันโหดของปริศนาเหรียญปลอมในแฟ้มคดีที่ 008 ที่ทำให้นักคณิตศาสตร์ในยุคสงครามโลกครั้งที่ 2 เสียเวลาไปมากมาย จนมีเรื่องเล่าขำ ๆ ว่าน่าจะส่งโจทย์นี้ไปให้ฝ่ายตรงข้ามเพื่อถ่วงเวลาข้าศึก',
+body:`<ul>
+<li><b>🪙 เหรียญ</b>มี 12 เหรียญ หมายเลข 1 ถึง 12 หน้าตาเหมือนกันทุกประการ</li>
+<li><b>❓ เหรียญปลอม</b>มี 1 เหรียญ ที่น้ำหนักต่างจากเหรียญแท้ แต่ <b>ไม่รู้ว่าหนักกว่าหรือเบากว่า</b></li>
+<li><b>⚖️ ตาชั่งสองแขน</b>บอกได้แค่ ซ้ายหนัก ขวาหนัก หรือเท่ากัน ใช้ได้ <b>3 ครั้ง</b></li>
+<li><b>🎯 เป้าหมาย</b>ต้องบอกได้แน่นอนว่าเหรียญไหนปลอม และปลอมแบบหนักกว่าหรือเบากว่า</li>
+</ul>
+<p>คำนวณเร็ว ๆ: ความเป็นไปได้มี 12 × 2 = 24 แบบ ส่วนการชั่ง 3 ครั้งให้ผลได้ 3 × 3 × 3 = 27 แบบ ในทางทฤษฎีจึง "พอดีเฉียดฉิว" แต่ต้องวางแผนการชั่งให้ฉลาดมาก</p>`,
+q:'วางแผนการชั่ง 3 ครั้งอย่างไร ให้หาเหรียญปลอมและบอกได้ว่าหนักหรือเบา ในทุกกรณี?',
+hint:'ครั้งแรกชั่ง 4 ต่อ 4 ถ้าไม่เท่ากัน ในการชั่งครั้งที่สอง ลองสลับเหรียญบางเหรียญข้ามฝั่ง เอาบางเหรียญออก และเติมเหรียญที่รู้แล้วว่าแท้เข้าไปแทน',
+ans:`<p><b>ครั้งที่ 1: ชั่ง [1,2,3,4] กับ [5,6,7,8]</b></p>
+<p><b>กรณี A: เท่ากัน</b> → 1–8 แท้ทั้งหมด เหรียญปลอมอยู่ใน 9–12<br>ครั้งที่ 2: ชั่ง [9,10,11] กับ [1,2,3] (เหรียญแท้)<br>• เท่ากัน → 12 ปลอม ครั้งที่ 3 ชั่ง 12 กับ 1 เพื่อดูว่าหนักหรือเบา<br>• [9,10,11] หนักกว่า → ปลอมหนักอยู่ใน 9–11 ครั้งที่ 3 ชั่ง 9 กับ 10 ฝั่งที่หนักคือปลอม ถ้าเท่ากัน 11 คือปลอมหนัก<br>• [9,10,11] เบากว่า → ทำแบบเดียวกัน แต่หาฝั่งที่เบา</p>
+<p><b>กรณี B: [1,2,3,4] หนักกว่า</b> → เหลือ 8 ความเป็นไปได้: 1–4 อาจปลอมหนัก หรือ 5–8 อาจปลอมเบา<br>ครั้งที่ 2: ชั่ง <b>[1,2,5] กับ [3,6,9]</b> (9 แท้)<br>• ซ้ายหนัก → 1 หนัก, 2 หนัก หรือ 6 เบา ครั้งที่ 3 ชั่ง 1 กับ 2 ฝั่งที่หนักคือปลอม ถ้าเท่ากัน 6 คือปลอมเบา<br>• ขวาหนัก → 3 หนัก หรือ 5 เบา ครั้งที่ 3 ชั่ง 3 กับ 9 ถ้า 3 หนักคือปลอมหนัก ถ้าเท่ากัน 5 คือปลอมเบา<br>• เท่ากัน → 4 หนัก, 7 เบา หรือ 8 เบา ครั้งที่ 3 ชั่ง 7 กับ 8 ฝั่งที่เบาคือปลอม ถ้าเท่ากัน 4 คือปลอมหนัก</p>
+<p><b>กรณี C: [1,2,3,4] เบากว่า</b> → ทำเหมือนกรณี B แต่สลับคำว่าหนักกับเบาทั้งหมด</p>
+<p>หัวใจคือครั้งที่สอง: ทุกการชั่งต้องแบ่งความเป็นไปได้ที่เหลือออกเป็น 3 กลุ่มให้ใกล้เคียงกันที่สุด (8 → 3/2/3) ⚖️</p>`},
+{id:27,lv:'un',emo:'🪪',title:'นักโทษที่มาถึงคุกเป็นครั้งที่สอง',teaser:'ปี 1903 นักโทษใหม่ปฏิเสธว่าไม่เคยมาที่คุกนี้ แต่ประวัติที่วัดตัวไว้ตรงกับเขาเป๊ะทุกจุด รวมถึงชื่อ',
+intro:'ปี 1903 ที่เรือนจำแห่งหนึ่งในรัฐแคนซัส สหรัฐอเมริกา ยุคนั้นตำรวจทั่วโลกระบุตัวคนร้ายด้วย "ระบบแบร์ติยง" (Bertillon system) คือการวัดสัดส่วนร่างกาย 11 จุด เช่น ความยาวศีรษะ ความกว้างศีรษะ ความยาวแขน ความยาวหูขวา ร่วมกับรูปถ่าย เชื่อกันว่าไม่มีคนสองคนในโลกที่สัดส่วนตรงกันทุกจุด',
+body:`<ul>
+<li><b>🚶 นักโทษใหม่</b>ชายผิวดำชื่อ <b>วิล เวสต์</b> (Will West) ถูกส่งตัวมาถึงเรือนจำ</li>
+<li><b>🗂️ เจ้าหน้าที่</b>ทักว่า "นายเคยมาที่นี่แล้วนี่" เขาปฏิเสธเสียงแข็งว่าไม่เคย</li>
+<li><b>📏 การวัดตัว</b>เจ้าหน้าที่วัดสัดส่วนแบร์ติยง แล้วค้นแฟ้มเจอบันทึกของ <b>วิลเลียม เวสต์</b> (William West) ที่สัดส่วนตรงกันแทบทุกจุด รูปถ่ายก็หน้าตาเหมือนกันอย่างกับคนคนเดียว</li>
+<li><b>😨 ปัญหา</b>ชื่อคล้ายกัน หน้าเหมือนกัน สัดส่วนตรงกัน แต่ชายคนนี้ยืนยันว่าไม่เคยติดคุกที่นี่มาก่อน</li>
+</ul>
+<p>เจ้าหน้าที่หยิบแฟ้มของวิลเลียมขึ้นมาอ่านต่อ แล้วต้องหน้าซีดเมื่อเห็นบรรทัดหนึ่งในแฟ้ม</p>`,
+q:'วิล เวสต์โกหกหรือไม่? บรรทัดในแฟ้มที่ทำให้เจ้าหน้าที่หน้าซีดคืออะไร และคดีนี้เปลี่ยนวงการนิติวิทยาศาสตร์อย่างไร?',
+hint:'ถ้าวิลเลียม เวสต์ในแฟ้มยังไม่ได้ออกจากคุกล่ะ? แล้ววิธีระบุตัวบุคคลแบบไหนที่ไม่ขึ้นกับสัดส่วนร่างกายหรือหน้าตา?',
+ans:`<p><b>วิลพูดความจริง เขากับวิลเลียมเป็นคนละคนกัน และบรรทัดนั้นบอกว่า วิลเลียม เวสต์ "กำลังรับโทษจำคุกตลอดชีวิตอยู่ในเรือนจำแห่งนี้" 😱</b></p>
+<p>เจ้าหน้าที่เรียกตัววิลเลียมมายืนเทียบกัน ทั้งสองคนหน้าตาเหมือนกันมาก สัดส่วนแบร์ติยงแทบไม่ต่างกัน ระบบที่เชื่อว่าแยกคนได้ทุกคนจึงพังลงต่อหน้าต่อตา</p>
+<p>สิ่งที่แยกทั้งสองคนออกจากกันได้คือ <b>ลายนิ้วมือ</b> ซึ่งต่างกันโดยสิ้นเชิง คดีนี้กลายเป็นเรื่องเล่าคลาสสิกที่ใช้อธิบายว่าทำไมวงการตำรวจจึงหันมาใช้ลายนิ้วมือแทนระบบแบร์ติยงในเวลาต่อมา</p>
+<p>🧬 ภายหลังมีผู้ศึกษาเพิ่มเติมและเสนอว่าทั้งสองอาจเป็น <b>แฝดแท้</b> ที่ไม่รู้จักกัน ซึ่งยิ่งตอกย้ำว่าลายนิ้วมือไม่ได้ถูกกำหนดด้วยพันธุกรรมทั้งหมด แม้แต่แฝดแท้ที่ DNA เหมือนกันก็มีลายนิ้วมือต่างกัน เพราะสภาพแวดล้อมในครรภ์มีผลต่อการเกิดลายนิ้วมือด้วย</p>`},
+{id:28,lv:'un',emo:'🧬',title:'แม่ที่ DNA บอกว่าไม่ใช่แม่',teaser:'เธอคลอดลูกเองทั้งสามคน มีพยานเห็นตอนคลอด แต่ผลตรวจ DNA ทุกครั้งยืนยันว่าเธอไม่ใช่แม่ของเด็ก',
+intro:'ปี 2002 ที่รัฐวอชิงตัน สหรัฐอเมริกา หญิงสาวคนหนึ่งยื่นขอรับสวัสดิการเลี้ยงดูบุตร หน่วยงานรัฐขอให้ตรวจ DNA เพื่อยืนยันความเป็นพ่อแม่ตามขั้นตอนปกติ แต่ผลที่ได้ทำให้ชีวิตเธอแทบพังทลาย',
+body:`<ul>
+<li><b>🧪 ผลตรวจครั้งแรก</b>DNA ของลูกทั้งสองคนตรงกับพ่อ แต่ <b>ไม่ตรงกับเธอ</b> ผลระบุว่าเธอไม่ใช่แม่ทางสายเลือด</li>
+<li><b>⚖️ ทางการ</b>สงสัยว่าเธอเป็นแม่อุ้มบุญหรือลักพาตัวเด็ก และขู่ว่าจะพรากลูกไปจากเธอ</li>
+<li><b>🤰 ขณะนั้น</b>เธอกำลังตั้งครรภ์ลูกคนที่สาม ศาลจึงส่งเจ้าหน้าที่ไปเป็นพยานในห้องคลอด และเก็บตัวอย่างเลือดของทารกทันทีหลังคลอด</li>
+<li><b>😳 ผลตรวจทารก</b>DNA ของทารกที่เพิ่งคลอดต่อหน้าพยาน <b>ก็ไม่ตรงกับเธออีก</b></li>
+<li><b>🔬 ตัวอย่างที่ใช้</b>DNA ของเธอเก็บจากเลือดและกระพุ้งแก้ม ซึ่งให้ผลตรงกันเองทุกครั้ง</li>
+</ul>
+<p>ผลแล็บถูกต้อง ไม่มีการสลับตัวอย่าง ไม่มีใครโกหก และเธอคือแม่ที่ให้กำเนิดเด็กทั้งสามจริง ๆ</p>`,
+q:'อธิบายได้อย่างไรว่าเธอเป็นแม่ที่แท้จริง แต่ DNA กลับไม่ตรงกับลูก?',
+hint:'ถ้าคนคนหนึ่งมี DNA "มากกว่าหนึ่งชุด" ในร่างกายเดียวล่ะ? เลือดกับกระพุ้งแก้มอาจมาจากเซลล์ชุดหนึ่ง แต่รังไข่อาจมาจากอีกชุด',
+ans:`<p><b>เธอเป็น "ไคเมรา" (chimera) มนุษย์ที่มีเซลล์สองชุดพันธุกรรมอยู่ในร่างเดียว 🧬</b></p>
+<p>ตอนเธอยังเป็นตัวอ่อนในครรภ์แม่ มีไข่สองใบที่ปฏิสนธิแยกกัน (ซึ่งควรโตเป็นแฝดเทียม) แต่ตัวอ่อนทั้งสอง <b>หลอมรวมกันในระยะแรกเริ่ม</b> กลายเป็นคนเพียงคนเดียว อวัยวะต่าง ๆ ในร่างกายจึงมาจากเซลล์ต่างชุดกันได้</p>
+<p>เลือดและกระพุ้งแก้มของเธอมาจากเซลล์ชุดที่หนึ่ง ส่วนไข่ในรังไข่ที่ให้กำเนิดลูกมาจากเซลล์ชุดที่สอง ซึ่งเปรียบเหมือน "พี่น้องฝาแฝด" ของเธอเอง ผลตรวจจึงออกมาเหมือนเธอเป็นป้าของลูก ไม่ใช่แม่</p>
+<p>คดีจริงนี้คือคดีของ <b>ลิเดีย แฟร์ไชลด์</b> (Lydia Fairchild) ซึ่งพิสูจน์ได้สำเร็จเมื่อตรวจ DNA จากเนื้อเยื่อปากมดลูกแล้วพบเซลล์ชุดที่สองที่ตรงกับลูก ทำให้วงการนิติเวชตระหนักว่า DNA จากเนื้อเยื่อเดียวอาจไม่ได้บอกเรื่องราวทั้งหมดของคนคนหนึ่ง 🔬</p>`},
+{id:29,lv:'un',emo:'🚗',title:'ยางแตกในเช้าวันสอบ',teaser:'สองเพื่อนซี้ขาดสอบไฟนอล อ้างว่ายางรถแตก อาจารย์ใจดีให้สอบใหม่ ด้วยข้อสอบที่มีแค่ข้อเดียว',
+intro:'คืนก่อนสอบไฟนอลวิชาเคมีอินทรีย์ บอสกับเจมส์ไปปาร์ตี้จนเช้า ตื่นไม่ทันสอบ ทั้งคู่ตกลงกันแต่งเรื่องว่าขับรถมาด้วยกัน แล้วยางรถแตกกลางทาง ช่วยกันเปลี่ยนยางจนมาไม่ทันสอบ',
+body:`<ul>
+<li><b>👨‍🏫 อาจารย์</b>ฟังเรื่องแล้วพยักหน้าอย่างเห็นใจ "เคราะห์ร้ายจริง ๆ ไม่เป็นไร ครูให้สอบใหม่พรุ่งนี้เช้า"</li>
+<li><b>🏫 วันสอบใหม่</b>อาจารย์จับทั้งสองแยกห้องสอบคนละห้อง ห้ามคุยกัน ห้ามใช้โทรศัพท์</li>
+<li><b>📝 ข้อสอบ</b>หน้าแรกเป็นโจทย์เคมีง่ายมาก 1 ข้อ คะแนน 5 คะแนน ทั้งคู่ยิ้มออก</li>
+<li><b>📄 หน้าถัดไป</b>มีคำถามอีก 1 ข้อ คะแนน 95 คะแนน</li>
+</ul>
+<p>ผลสอบออกมา ทั้งคู่ได้ศูนย์คะแนนในข้อที่สอง และถูกเรียกไปพบคณบดี</p>`,
+q:'คำถามข้อที่สองที่มีคะแนน 95 คะแนนคืออะไร และทำไมจึงจับโกหกได้แทบจะแน่นอน?',
+hint:'ทั้งสองแต่งเรื่องร่วมกันไว้คร่าว ๆ แต่ไม่ได้ซ้อมรายละเอียด รถยนต์มียางกี่เส้น?',
+ans:`<p><b>"ยางล้อไหนที่แตก?" (หน้าซ้าย หน้าขวา หลังซ้าย หรือหลังขวา) 🛞</b></p>
+<p>ถ้าเรื่องจริง ทั้งคู่จะตอบตรงกันแน่นอน แต่ถ้าแต่งเรื่องโดยไม่ได้ตกลงรายละเอียดกันไว้ ก็ต้องเดาเอา โอกาสที่จะเดาตรงกันโดยบังเอิญมีแค่ราว <b>1 ใน 4</b></p>
+<p>นี่คือหลักการเดียวกับที่ตำรวจใช้สอบปากคำผู้ต้องสงสัยแยกห้อง: เรื่องจริงมีรายละเอียดที่สอดคล้องกันเองโดยธรรมชาติ แต่เรื่องแต่งมักตกลงกันแค่โครงเรื่องใหญ่ 🕵️</p>`},
+{id:30,lv:'un',emo:'🌈',title:'สายรุ้งตอนเที่ยงตรง',teaser:'ผู้ต้องสงสัยมีข้อแก้ตัวเป็นรูปสายรุ้งที่เขาถ่ายตอนได้ยินเสียงระฆังวัดตีบอกเที่ยง',
+intro:'วันที่ 15 มิถุนายน ร้านทองย่านเยาวราช กรุงเทพฯ ถูกปล้นเวลาเที่ยงตรง ผู้ต้องสงสัยคือนายโต้ง อดีตลูกจ้างร้าน เขาอ้างว่าตอนนั้นอยู่อีกฝั่งของเมือง และมีความทรงจำที่แม่นยำมากเป็นข้อแก้ตัว',
+body:`<blockquote>"เที่ยงตรงผมยืนอยู่บนถนนหน้าวัดแถวฝั่งธนฯ ฝนเพิ่งหยุดตก แดดออกจ้า ผมหันหน้าไปทางทิศตะวันออก เห็นสายรุ้งโค้งใหญ่สวยมากพาดเหนือตึกสูง ๆ ผมเลยยกโทรศัพท์ขึ้นจะถ่าย พอดีระฆังวัดตีบอกเที่ยงพอดีเป๊ะ ผมจำได้เพราะเสียงระฆังทำผมสะดุ้ง แต่ถ่ายไม่ทัน รุ้งจางไปซะก่อน"</blockquote>
+<ul>
+<li><b>🌦️ สภาพอากาศ</b>กรมอุตุฯ ยืนยันว่าเที่ยงวันนั้นมีฝนตกบางพื้นที่แล้วแดดออกจริง</li>
+<li><b>🔔 วัด</b>วัดนั้นตีระฆังตอนเที่ยงทุกวันจริง</li>
+<li><b>☀️ ข้อมูลดาราศาสตร์</b>กรุงเทพฯ อยู่ที่ละติจูดประมาณ 13.7° เหนือ ช่วงกลางเดือนมิถุนายน ดวงอาทิตย์เที่ยงวันอยู่สูงเกือบตรงศีรษะ ทำมุมกับขอบฟ้าราว 80°</li>
+</ul>
+<p>สารวัตรอ่านคำให้การแล้วพูดว่า "ฝนตกจริง แดดออกจริง ระฆังตีจริง แต่ท้องฟ้าไม่ยอมให้คุณเห็นรุ้งแบบนั้นหรอกครับ"</p>`,
+q:'ทำไมคำให้การเรื่องเห็นสายรุ้งจึงเป็นไปไม่ได้?',
+hint:'สายรุ้งปรากฏในทิศตรงข้ามกับดวงอาทิตย์เสมอ เป็นวงกลมที่มีรัศมีประมาณ 42° รอบ "จุดตรงข้ามดวงอาทิตย์" (antisolar point) ถ้าดวงอาทิตย์อยู่สูงมาก จุดนั้นจะอยู่ที่ไหน?',
+ans:`<p><b>เมื่อดวงอาทิตย์อยู่สูงกว่า 42° จากขอบฟ้า สายรุ้งบนท้องฟ้าจะจมอยู่ใต้ขอบฟ้าทั้งวง มองจากพื้นดินไม่เห็น 🌈❌</b></p>
+<p>สายรุ้งปฐมภูมิเกิดจากแสงอาทิตย์หักเหและสะท้อนภายในหยดน้ำ แล้วกลับมาเข้าตาที่มุมประมาณ 42° รอบจุดตรงข้ามดวงอาทิตย์ จุดนี้อยู่ใต้ขอบฟ้าลงไปเท่ากับมุมสูงของดวงอาทิตย์เสมอ ยอดโค้งของรุ้งจึงสูงจากขอบฟ้าได้ประมาณ <b>42° − มุมสูงของดวงอาทิตย์</b></p>
+<p>เที่ยงวันกลางเดือนมิถุนายนในกรุงเทพฯ ดวงอาทิตย์สูงราว 80° ยอดรุ้งจึงอยู่ที่ประมาณ 42 − 80 = <b>−38°</b> คือจมอยู่ใต้ขอบฟ้าไปลึกมาก ไม่มีทางเห็นรุ้งโค้งพาดเหนือตึกได้ และเที่ยงวันรุ้งก็ไม่ได้อยู่ทางทิศตะวันออกด้วย สายรุ้งพาดฟ้าทางทิศตะวันออกจะเห็นได้เฉพาะช่วงบ่าย ๆ ถึงเย็น ตอนดวงอาทิตย์ต่ำลงทางทิศตะวันตกแล้ว</p>
+<p>🤓 ข้อยกเว้นที่คนช่างสังเกตอาจเถียง: ตอนเที่ยงยังเห็นรุ้งได้ถ้ามองลงต่ำ เช่น ในละอองน้ำจากสายยางรดน้ำต้นไม้ หรือมองจากเครื่องบิน แต่ไม่ใช่รุ้งโค้งใหญ่พาดฟ้าเหนือตึกอย่างที่นายโต้งเล่า</p>`}
+,
+{id:31,lv:'hs',emo:'🌅',title:'พระอาทิตย์ตกทะเลที่หัวหิน',teaser:'อินฟลูเอนเซอร์ใช้รูปพระอาทิตย์ตกทะเลเป็นข้อแก้ตัว รูปสวยมาก แต่ภูมิศาสตร์ไม่เห็นด้วย',
+intro:'เย็นวันศุกร์ เกิดอุบัติเหตุรถชนแล้วหนีที่ถนนเลียบทางด่วนในกรุงเทพฯ เวลาประมาณ 18:20 กล้องหน้ารถของผู้เสียหายจับภาพทะเบียนได้บางส่วน ตรงกับรถของน้ำหวาน อินฟลูเอนเซอร์สายท่องเที่ยวที่มีผู้ติดตามหลายแสนคน',
+body:`<p>น้ำหวานยืนยันว่าตอนนั้นเธออยู่ที่ <b>ชายหาดหัวหิน</b> และโชว์โพสต์ในโซเชียลเป็นหลักฐาน</p>
+<blockquote>"นี่ไงคะ รูปที่หนูโพสต์เมื่อวาน 18:21 ถ่ายจากหาดหัวหินเลย ดวงอาทิตย์สีส้มกำลังจมลงในทะเลพอดี มีเรือประมงลอยอยู่ไกล ๆ หนูยืนเท้าแช่น้ำทะเลถ่ายเองกับมือ"</blockquote>
+<ul>
+<li><b>📷 รูปถ่าย</b>เป็นรูปจริง ไม่ได้ตัดต่อ ดวงอาทิตย์แตะเส้นขอบฟ้าที่เป็นผืนทะเลพอดี</li>
+<li><b>🕕 เวลา</b>วันนั้นดวงอาทิตย์ตกราว 18:20 จริง ตรงกับเวลาที่โพสต์</li>
+<li><b>🗺️ ข้อมูลเพิ่มเติม</b>เพื่อนสนิทของน้ำหวานบอกตำรวจว่า เธอชอบไปพัทยาบ่อยมาก และเคยโพสต์รูปจากที่นั่นหลายครั้ง</li>
+</ul>
+<p>ตำรวจเปิดแผนที่ประเทศไทยดูครู่เดียว แล้วพูดว่า "รูปจริงครับ แต่ไม่ได้ถ่ายที่หัวหินแน่นอน และไม่น่าจะถ่ายเมื่อวานด้วย"</p>`,
+q:'ทำไมตำรวจจึงรู้ว่ารูปนี้ไม่ได้ถ่ายที่หัวหิน?',
+hint:'เปิดแผนที่อ่าวไทยดู หัวหินอยู่ฝั่งไหนของอ่าว ชายหาดหันหน้าไปทางทิศไหน? แล้วดวงอาทิตย์ตกทางทิศอะไร?',
+ans:`<p><b>หาดหัวหินหันหน้าไปทาง "ทิศตะวันออก" ดวงอาทิตย์จึงตกหลังแผ่นดิน ไม่ได้ตกลงทะเล 🌄</b></p>
+<p>หัวหินอยู่ฝั่งตะวันตกของอ่าวไทย ยืนบนหาดมองออกทะเลคือมองไปทางทิศตะวันออก ที่หัวหินจึงเห็น <b>พระอาทิตย์ขึ้น</b> จากทะเลได้สวย แต่ตอนเย็นดวงอาทิตย์จะลับไปหลังแนวเขาและเมืองทางทิศตะวันตก</p>
+<p>ส่วน <b>พัทยา</b> อยู่ฝั่งตะวันออกของอ่าวไทย ชายหาดหันไปทางทิศตะวันตก จึงเห็นพระอาทิตย์ตกลงทะเลได้ รูปของน้ำหวานจึงน่าจะเป็นรูปเก่าจากพัทยาที่เอามาโพสต์ใหม่เพื่อสร้างข้อแก้ตัว 📍</p>`},
+{id:32,lv:'hs',emo:'🥭',title:'เค้กมะม่วงในตู้เย็นรวม',teaser:'หอพักสี่ห้องเรียงกัน เค้กชิ้นสุดท้ายหายไป เบาะแสเดียวคือแก้วนมที่มีเศษเค้กติดอยู่',
+intro:'ชั้น 4 ของหอพักมหาวิทยาลัย มีห้องพักเรียงกันสี่ห้อง หมายเลข 1 ถึง 4 จากซ้ายไปขวา ทั้งสี่คนใช้ตู้เย็นรวมหน้าลิฟต์ คืนวันพุธ เค้กมะม่วงชิ้นสุดท้ายที่เจ้าของเขียนชื่อแปะไว้หายไป เหลือไว้แค่แก้วนมที่มีเศษเค้กติดอยู่ในอ่างล้างจาน',
+body:`<p>ทั้งสี่คนคือ <b>เก่ง ขวัญ คิม จูน</b> เรียนคนละคณะ คือ <b>แพทย์ วิศวะ นิติ อักษร</b> และแต่ละคนดื่มเครื่องดื่มประจำตัวคนละอย่าง คือ <b>กาแฟ ชาเขียว นม โกโก้</b> (ไม่มีใครซ้ำกัน) คนร้ายคือคนที่ดื่มนม</p>
+<ul>
+<li><b>🔎 เบาะแส 1</b>เด็กนิติอยู่ห้อง 1 และไม่ดื่มนม</li>
+<li><b>🔎 เบาะแส 2</b>เด็กแพทย์อยู่ห้องที่ติดกับห้องของคิม ทางขวามือ (หมายเลขห้องมากกว่าห้องคิม 1)</li>
+<li><b>🔎 เบาะแส 3</b>ขวัญอยู่ห้องริม</li>
+<li><b>🔎 เบาะแส 4</b>จูนไม่ได้อยู่ห้องริม และไม่ดื่มกาแฟ</li>
+<li><b>🔎 เบาะแส 5</b>เด็กแพทย์ดื่มกาแฟ</li>
+<li><b>🔎 เบาะแส 6</b>เด็กวิศวะดื่มโกโก้</li>
+<li><b>🔎 เบาะแส 7</b>คนดื่มนมอยู่ห้องติดกับเด็กวิศวะ</li>
+<li><b>🔎 เบาะแส 8</b>ห้องของเด็กอักษรอยู่ติดกับห้องของเด็กแพทย์</li>
+<li><b>🔎 เบาะแส 9</b>คิมดื่มชาเขียว</li>
+</ul>
+<p>💡 แนะนำให้วาดตาราง 4 ห้องบนกระดาษแล้วช่วยกันเติม</p>`,
+q:'ใครขโมยเค้กมะม่วง? (บอกชื่อ คณะ และห้องให้ครบ)',
+hint:'ลองไล่ว่าคิมอยู่ห้องไหนได้บ้าง (1, 2 หรือ 3) แล้วดูว่าเบาะแส 4, 5 และ 2 ทำให้กรณีไหนพังทันที',
+ans:`<p><b>คนร้ายคือจูน เด็กอักษร ห้อง 3 🥭</b></p>
+<table><tr><th>ห้อง</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>ชื่อ</td><td>คิม</td><td>เก่ง</td><td><b>จูน</b></td><td>ขวัญ</td></tr>
+<tr><td>คณะ</td><td>นิติ</td><td>แพทย์</td><td>อักษร</td><td>วิศวะ</td></tr>
+<tr><td>เครื่องดื่ม</td><td>ชาเขียว</td><td>กาแฟ</td><td><b>นม</b></td><td>โกโก้</td></tr></table>
+<p><b>ไล่ตำแหน่งของคิม:</b></p>
+<p>• <b>คิมห้อง 2</b> → แพทย์ห้อง 3 แต่จูนต้องอยู่ห้อง 2 หรือ 3 (ไม่อยู่ริม) ห้อง 2 เป็นของคิม ห้อง 3 เป็นแพทย์ที่ดื่มกาแฟ จูนไม่ดื่มกาแฟ → <b>เป็นไปไม่ได้</b></p>
+<p>• <b>คิมห้อง 3</b> → แพทย์ห้อง 4 จูนอยู่ห้อง 2 อักษรต้องติดแพทย์จึงอยู่ห้อง 3 วิศวะจึงอยู่ห้อง 2 (ดื่มโกโก้) คนดื่มนมต้องติดห้อง 2 คือห้อง 1 หรือ 3 แต่ห้อง 3 คือคิมดื่มชาเขียว ห้อง 1 คือเด็กนิติที่ไม่ดื่มนม → <b>เป็นไปไม่ได้</b></p>
+<p>• <b>คิมห้อง 1</b> (คิมเป็นเด็กนิติ ดื่มชาเขียว) → แพทย์ห้อง 2 ดื่มกาแฟ จูนจึงอยู่ห้อง 3 ขวัญอยู่ห้อง 4 เก่งอยู่ห้อง 2 อักษรต้องติดแพทย์จึงอยู่ห้อง 3 วิศวะห้อง 4 ดื่มโกโก้ คนดื่มนมติดวิศวะคือ <b>ห้อง 3 จูน</b> ✅</p>`},
+{id:33,lv:'un',emo:'✈️',title:'รูกระสุนบนเครื่องบินที่รอดกลับมา',teaser:'กองทัพอยากเสริมเกราะเครื่องบินตรงที่โดนยิงบ่อยที่สุด นักสถิติคนหนึ่งบอกว่า "ผิดตรงข้ามเลย"',
+intro:'ช่วงสงครามโลกครั้งที่ 2 เครื่องบินทิ้งระเบิดของฝ่ายสัมพันธมิตรถูกยิงตกจำนวนมาก กองทัพต้องการเสริมเกราะให้เครื่องบิน แต่เกราะหนักมาก ถ้าติดทั้งลำ เครื่องจะบินช้า เปลืองเชื้อเพลิง และถูกยิงง่ายขึ้นอีก จึงต้องเลือกเสริมเฉพาะจุดที่สำคัญที่สุด',
+body:`<p>ทีมวิศวกรเก็บข้อมูลจากเครื่องบินที่ <b>บินกลับมาถึงฐานได้</b> หลังภารกิจ แล้วนับรูกระสุนตามส่วนต่าง ๆ ของเครื่อง</p>
+<ul>
+<li><b>🟥 ปีกและลำตัว</b>รูกระสุนหนาแน่นมาก</li>
+<li><b>🟧 หาง</b>มีรูกระสุนพอสมควร</li>
+<li><b>🟩 เครื่องยนต์</b>แทบไม่มีรูกระสุนเลย</li>
+<li><b>🟩 ห้องนักบิน</b>มีรูกระสุนน้อยมาก</li>
+</ul>
+<p>ข้อสรุปของกองทัพ: "เสริมเกราะที่ปีกและลำตัว ตรงที่โดนยิงมากที่สุด ส่วนเครื่องยนต์ไม่ค่อยโดนยิง ไม่ต้องเสริม"</p>
+<p>แต่นักสถิติชื่อ <b>อับราฮัม วาลด์</b> (Abraham Wald) จากกลุ่มวิจัยสถิติที่ปรึกษากองทัพ ดูข้อมูลชุดเดียวกันแล้วแนะนำสิ่งที่ตรงข้ามกันโดยสิ้นเชิง</p>`,
+q:'วาลด์แนะนำให้เสริมเกราะตรงไหน และเหตุผลคืออะไร?',
+hint:'ข้อมูลนี้มาจากเครื่องบินกลุ่มไหน และเครื่องบินกลุ่มไหนที่ "ไม่มีโอกาส" ถูกนับเลย?',
+ans:`<p><b>เสริมเกราะตรงที่ "ไม่มี" รูกระสุน เช่น เครื่องยนต์และห้องนักบิน ✈️</b></p>
+<p>เครื่องบินที่ถูกนำมานับคือเครื่องที่ <b>รอดกลับมาได้</b> รูที่ปีกและลำตัวจึงบอกว่า โดนยิงตรงนั้นแล้วยังบินกลับบ้านได้ ส่วนเครื่องที่โดนยิงเข้าเครื่องยนต์หรือห้องนักบิน ตกไปกลางทางหมด จึงไม่เคยถูกนับในข้อมูล ตำแหน่งที่ "ไม่มีรู" ในเครื่องที่รอดคือตำแหน่งที่อันตรายที่สุด</p>
+<p>นี่คือตัวอย่างคลาสสิกของ <b>survivorship bias</b> (อคติจากผู้รอดชีวิต) ซึ่งพบได้ทุกที่ เช่น "ตึกโบราณสร้างแข็งแรงกว่าตึกสมัยนี้" (ตึกเก่าที่ไม่แข็งแรงพังไปหมดแล้ว) หรือในงานวิจัยทางการแพทย์ที่ศึกษาเฉพาะผู้ป่วยที่อยู่รอดมาจนครบการติดตาม 📊</p>`},
+{id:34,lv:'un',emo:'🏥',title:'โรงพยาบาลที่ดีกว่าแต่ตายมากกว่า',teaser:'โรงพยาบาล A อัตราตาย 27% โรงพยาบาล B แค่ 6% แต่หมอที่รู้ข้อมูลทุกคนบอกว่าให้ไป A',
+intro:'สำนักข่าวแห่งหนึ่งพาดหัวว่า "เตือนภัย! โรงพยาบาล A อัตราผู้ป่วยเสียชีวิตสูงกว่าโรงพยาบาล B เกือบ 5 เท่า" ประชาชนแตกตื่น แห่ย้ายไปรักษาที่โรงพยาบาล B แต่สมาคมแพทย์ออกแถลงการณ์ว่า ถ้าป่วย ควรไปโรงพยาบาล A มากกว่า',
+body:`<p>ข้อมูลผู้ป่วยในปีที่ผ่านมา (โรงพยาบาลละ 1,000 คน)</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px;background:#fffaee"><tr><th style="border:1px solid #d9c49a;padding:6px">กลุ่มผู้ป่วย</th><th style="border:1px solid #d9c49a;padding:6px">รพ. A (เสียชีวิต/ทั้งหมด)</th><th style="border:1px solid #d9c49a;padding:6px">รพ. B (เสียชีวิต/ทั้งหมด)</th></tr>
+<tr><td style="border:1px solid #d9c49a;padding:6px">อาการหนัก</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">270 / 900</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">40 / 100</td></tr>
+<tr><td style="border:1px solid #d9c49a;padding:6px">อาการไม่หนัก</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">1 / 100</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">18 / 900</td></tr>
+<tr><td style="border:1px solid #d9c49a;padding:6px"><b>รวม</b></td><td style="border:1px solid #d9c49a;padding:6px;text-align:right"><b>271 / 1,000 (27.1%)</b></td><td style="border:1px solid #d9c49a;padding:6px;text-align:right"><b>58 / 1,000 (5.8%)</b></td></tr></table>
+<ul>
+<li><b>🏥 รพ. A</b>เป็นโรงพยาบาลศูนย์ระดับตติยภูมิ มีหมอเฉพาะทางและ ICU ครบ รับส่งต่อผู้ป่วยหนักจากทั่วภาค</li>
+<li><b>🏨 รพ. B</b>เป็นโรงพยาบาลเอกชนขนาดกลางย่านชานเมือง ผู้ป่วยส่วนใหญ่มาตรวจโรคทั่วไป</li>
+</ul>`,
+q:'ทำไมแพทย์ถึงแนะนำให้ไป รพ. A ทั้งที่อัตราตายรวมสูงกว่ามาก? ปรากฏการณ์ทางสถิตินี้เรียกว่าอะไร?',
+hint:'อย่าดูแค่แถว "รวม" ลองคำนวณอัตราตายของแต่ละกลุ่มอาการแยกกัน แล้วดูว่าแต่ละโรงพยาบาลรับผู้ป่วยแบบไหนเป็นส่วนใหญ่',
+ans:`<p><b>รพ. A ดีกว่าในทุกกลุ่มอาการ แต่ตัวเลขรวมแย่กว่าเพราะรับผู้ป่วยหนักไว้เกือบทั้งหมด นี่คือ Simpson's paradox 📉</b></p>
+<p><b>อาการหนัก:</b> A ตาย 30% (270/900) ส่วน B ตาย 40% (40/100) → <b>A ดีกว่า</b><br><b>อาการไม่หนัก:</b> A ตาย 1% (1/100) ส่วน B ตาย 2% (18/900) → <b>A ดีกว่า</b></p>
+<p>แต่ รพ. A มีผู้ป่วยหนักถึง 90% ของทั้งหมด ส่วน B มีแค่ 10% เมื่อรวมตัวเลข อัตราตายของ A จึงถูกดึงขึ้นด้วย "ความหนักของผู้ป่วย" ไม่ใช่คุณภาพการรักษา ความรุนแรงของโรคจึงเป็น <b>ตัวแปรกวน (confounder)</b></p>
+<p>🩺 นี่คือเหตุผลที่งานวิจัยทางคลินิกต้องทำ <b>stratification</b> หรือ <b>risk adjustment</b> ก่อนเปรียบเทียบผลลัพธ์ระหว่างโรงพยาบาลหรือระหว่างการรักษา</p>`},
+{id:35,lv:'un',emo:'🤱',title:'คลินิกที่ 1 กับคลินิกที่ 2',teaser:'ปี 1846 โรงพยาบาลในเวียนนามีสองคลินิกทำคลอด แม่ ๆ ร้องไห้อ้อนวอนขออย่าให้ถูกส่งไปคลินิกที่ 1',
+intro:'โรงพยาบาลกลางแห่งกรุงเวียนนา ออสเตรีย ทศวรรษ 1840 แผนกสูติกรรมแบ่งเป็นสองคลินิก รับหญิงตั้งครรภ์สลับวันกัน หญิงยากจนที่มาคลอดฟรีรู้กันทั่วเมืองว่า ถ้าถูกส่งเข้าคลินิกที่ 1 โอกาสตายสูงกว่ามาก บางคนยอมคลอดข้างถนนดีกว่า แพทย์หนุ่มชาวฮังการีชื่อ อิกนาซ เซมเมลไวส์ (Ignaz Semmelweis) ตั้งใจหาคำตอบให้ได้',
+body:`<ul>
+<li><b>💀 อัตราตาย</b>แม่หลังคลอดในคลินิกที่ 1 เสียชีวิตจาก "ไข้หลังคลอด" (puerperal fever) ราว 10% ส่วนคลินิกที่ 2 ราว 4%</li>
+<li><b>👨‍⚕️ คลินิกที่ 1</b>ทำคลอดและตรวจภายในโดยแพทย์และนักศึกษาแพทย์ ซึ่งช่วงเช้ามักเรียนผ่าศพในห้องชันสูตรก่อนขึ้นวอร์ด</li>
+<li><b>👩‍⚕️ คลินิกที่ 2</b>ทำคลอดโดยนักเรียนผดุงครรภ์ ซึ่งไม่ได้เรียนผ่าศพ</li>
+<li><b>🛣️ เรื่องแปลก</b>หญิงที่คลอดลูกระหว่างทางก่อนถึงโรงพยาบาล ("คลอดข้างถนน") กลับมีอัตราตายต่ำกว่าคนที่คลอดในคลินิกที่ 1 เสียอีก</li>
+<li><b>❌ ตัดทิ้งแล้ว</b>อากาศ ความแออัด ศาสนา (บาทหลวงเดินสั่นกระดิ่งผ่านวอร์ด) ท่าคลอด ปรับเปลี่ยนแล้วไม่มีผล</li>
+<li><b>🔪 เหตุการณ์สำคัญ</b>ปี 1847 เพื่อนแพทย์ของเซมเมลไวส์ถูกมีดผ่าศพของนักศึกษาบาดนิ้วระหว่างชันสูตร แล้วป่วยเสียชีวิต ผลชันสูตรศพของเขามีลักษณะเหมือนแม่ที่ตายจากไข้หลังคลอดทุกประการ</li>
+</ul>
+<p>ยุคนั้นยังไม่มีใครรู้จักทฤษฎีเชื้อโรค (germ theory)</p>`,
+q:'อะไรทำให้คลินิกที่ 1 มีแม่เสียชีวิตมากกว่า และเซมเมลไวส์แก้ปัญหาอย่างไร?',
+hint:'อะไรติดไปกับแพทย์จากห้องผ่าศพมาถึงห้องคลอด? ทำไมคนที่คลอดข้างถนนจึงรอดมากกว่า?',
+ans:`<p><b>แพทย์และนักศึกษาแพทย์นำ "อนุภาคจากศพ" ติดมือมาตรวจภายในแม่หลังคลอด 🧼</b></p>
+<p>มือที่เพิ่งผ่าศพแล้วล้างแค่น้ำกับสบู่ (หรือไม่ล้างเลย) ยังมีกลิ่นและสิ่งปนเปื้อนติดอยู่ เมื่อนำไปตรวจภายในหญิงที่เพิ่งคลอด แผลในโพรงมดลูกจึงติดเชื้อ ส่วนผดุงครรภ์ไม่ได้ผ่าศพ และหญิงที่คลอดข้างถนนมักไม่ถูกตรวจภายในซ้ำหลังมาถึง จึงรอดมากกว่า การตายของเพื่อนแพทย์จากมีดผ่าศพยืนยันว่าสาเหตุคือสิ่งที่มาจากศพ</p>
+<p>เซมเมลไวส์จึงบังคับให้ล้างมือด้วย <b>น้ำปูนคลอรีน (chlorinated lime)</b> ก่อนตรวจผู้ป่วย อัตราตายในคลินิกที่ 1 ลดลงเหลือราว 1–2% ภายในไม่กี่เดือน</p>
+<p>😢 ตอนจบที่ขมขื่น: วงการแพทย์ยุคนั้นไม่ยอมรับความคิดที่ว่าแพทย์เป็นต้นเหตุการตาย เขาถูกต่อต้านอย่างหนัก และเสียชีวิตในสถานพยาบาลจิตเวชเมื่อปี 1865 ก่อนที่ปาสเตอร์และลิสเตอร์จะพิสูจน์ทฤษฎีเชื้อโรคได้ไม่นาน ปัจจุบันเขาได้รับการยกย่องว่าเป็นผู้บุกเบิกการล้างมือในโรงพยาบาล</p>`},
+{id:36,lv:'un',emo:'🐔',title:'ไก่ที่หายป่วยเพราะผู้อำนวยการขี้เหนียว',teaser:'ไก่ทดลองเดินเซ อัมพาต ล้มตายทีละตัว แล้วจู่ ๆ ก็หายเองทั้งเล้า โดยไม่มีใครให้ยาอะไรเลย',
+intro:'ปลายทศวรรษ 1880 ที่เมืองบาตาเวีย (จาการ์ตาในปัจจุบัน) อาณานิคมของเนเธอร์แลนด์ โรคเหน็บชา (beriberi) ระบาดหนักในหมู่ทหารและนักโทษ แพทย์ทหารชาวดัตช์ชื่อ คริสเตียน ไอจ์คมัน (Christiaan Eijkman) เชื่อว่าโรคนี้เกิดจากเชื้อแบคทีเรีย จึงเลี้ยงไก่ไว้ทดลองหาเชื้อ',
+body:`<ul>
+<li><b>🐓 ไก่ทดลอง</b>เลี้ยงไว้ในบริเวณโรงพยาบาลทหาร คนดูแลเอาข้าวสวยที่เหลือจากครัวโรงพยาบาลมาให้กินเพื่อประหยัด</li>
+<li><b>🤒 อาการ</b>ไก่เริ่มเดินเซ ขาอ่อนแรง คออ่อนพับ เป็นอัมพาต และตาย ทั้งไก่ที่ฉีดเชื้อและไก่กลุ่มควบคุมป่วยเหมือนกันหมด</li>
+<li><b>👔 การเปลี่ยนแปลง</b>ต่อมามีผู้บริหารคนใหม่เข้ามาคุมครัวโรงพยาบาล เขาไม่ยอมให้เอา "ข้าวของทหาร" ไปเลี้ยงไก่ของพลเรือน คนดูแลไก่จึงต้องไปซื้อข้าวราคาถูกจากตลาดมาให้แทน</li>
+<li><b>😮 ผลลัพธ์</b>ไม่กี่สัปดาห์หลังเปลี่ยนอาหาร ไก่ที่ป่วยค่อย ๆ หายเป็นปกติ และไม่มีไก่ตัวใหม่ป่วยอีก</li>
+<li><b>🍚 ข้อมูลเพิ่มเติม</b>ข้าวในครัวโรงพยาบาลเป็นข้าวขาวขัดสีอย่างดีแบบที่ชาวยุโรปนิยม ส่วนข้าวราคาถูกจากตลาดเป็นข้าวที่ยังมีเยื่อหุ้มเมล็ดสีน้ำตาลติดอยู่</li>
+</ul>`,
+q:'ทำไมไก่ถึงหายป่วยหลังเปลี่ยนข้าว และการค้นพบนี้นำไปสู่อะไร?',
+hint:'โรคนี้อาจไม่ได้เกิดจาก "สิ่งที่มีเพิ่มเข้ามา" อย่างเชื้อโรค แต่เกิดจาก "สิ่งที่ขาดหายไป" ระหว่างการขัดสีข้าว',
+ans:`<p><b>ข้าวขาวขัดสีสูญเสียสารอาหารสำคัญในรำข้าว ซึ่งภายหลังรู้จักกันในชื่อ วิตามินบี 1 (thiamine) 🍚</b></p>
+<p>การขัดสีเอาเยื่อหุ้มเมล็ดและจมูกข้าวออกไป ไทอามีนส่วนใหญ่จึงหายไปด้วย ไก่ที่กินแต่ข้าวขาวจึงขาดไทอามีน เกิดโรคเส้นประสาทอักเสบหลายเส้น (polyneuritis) คล้ายเหน็บชาในคน พอได้กินข้าวที่ยังมีรำ ร่างกายได้รับไทอามีนจึงฟื้นตัว</p>
+<p>🩺 ไทอามีนในรูป thiamine pyrophosphate เป็นโคเอนไซม์สำคัญของ pyruvate dehydrogenase, α-ketoglutarate dehydrogenase และ transketolase เนื้อเยื่อประสาทและหัวใจที่ใช้กลูโคสเป็นพลังงานหลักจึงได้รับผลกระทบมากที่สุด จึงเกิด dry beriberi (ระบบประสาท) และ wet beriberi (หัวใจล้มเหลว)</p>
+<p>การค้นพบโดยบังเอิญจากผู้บริหารขี้เหนียวครั้งนี้ปูทางสู่แนวคิดเรื่อง "วิตามิน" และไอจ์คมันได้รับ <b>รางวัลโนเบลสาขาสรีรวิทยาหรือการแพทย์ ปี 1929</b> 🏅</p>`},
+{id:37,lv:'un',emo:'🚰',title:'หญิงม่ายที่ตายห่างจากโรคระบาดหลายกิโล',teaser:'ลอนดอนปี 1854 อหิวาต์ระบาดกลางย่านโซโห แต่ผู้เสียชีวิตรายหนึ่งอยู่ไกลถึงชานเมือง และไม่เคยเหยียบย่านนั้นเลย',
+intro:'สิงหาคม 1854 อหิวาตกโรคระบาดรุนแรงในย่านโซโห กรุงลอนดอน คนตายกว่า 500 คนภายใน 10 วัน วงการแพทย์ยุคนั้นเชื่อว่าโรคแพร่ทาง "อากาศเสีย" (miasma) แต่แพทย์ชื่อ จอห์น สโนว์ (John Snow) ไม่เชื่อ เขาเดินเคาะประตูบ้านทีละหลัง จดตำแหน่งผู้เสียชีวิตลงบนแผนที่',
+body:`<ul>
+<li><b>🗺️ แผนที่</b>ผู้เสียชีวิตกระจุกตัวรอบถนนบรอดสตรีท (Broad Street) ซึ่งมีปั๊มน้ำสาธารณะตั้งอยู่</li>
+<li><b>🏚️ สถานสงเคราะห์คนยากไร้</b>อยู่ใกล้จุดระบาดมาก มีคนอยู่กว่า 500 คน แต่ตายน้อยมาก สถานที่นี้มีบ่อน้ำของตัวเอง</li>
+<li><b>🍺 โรงเบียร์</b>อยู่บนถนนบรอดสตรีทเลย คนงานกว่า 70 คน ไม่มีใครตายเลย เจ้าของเล่าว่าคนงานได้ดื่มเบียร์ฟรีทุกวัน และโรงเบียร์มีบ่อน้ำของตัวเอง</li>
+<li><b>👵 หญิงม่ายที่แฮมป์สเตด</b>อาศัยอยู่ชานเมืองห่างไปหลายกิโลเมตร ในละแวกนั้นไม่มีใครป่วยเลย แต่เธอเสียชีวิตด้วยอหิวาต์ หลานสาวที่มาเยี่ยมเธอแล้วกลับบ้านในอีกย่านหนึ่งก็ป่วยตายเช่นกัน</li>
+<li><b>📦 ข้อมูลจากลูกชายหญิงม่าย</b>เธอเคยอาศัยอยู่ย่านโซโหเมื่อหลายปีก่อน และติดใจรสชาติของน้ำที่นั่นมาก ลูกชายจึงส่งคนนำ "ของบางอย่าง" ไปให้แม่ทุกวัน</li>
+</ul>`,
+q:'ต้นตอของการระบาดคืออะไร และหญิงม่ายที่อยู่ไกลถึงแฮมป์สเตดติดเชื้อได้อย่างไร?',
+hint:'สถานสงเคราะห์และโรงเบียร์ที่รอด มีอะไรต่างจากบ้านอื่น ๆ ในย่านเดียวกัน? แล้วลูกชายส่งอะไรไปให้แม่ทุกวัน?',
+ans:`<p><b>ต้นตอคือปั๊มน้ำบรอดสตรีทที่ปนเปื้อนเชื้อ และหญิงม่ายติดเชื้อเพราะลูกชายส่งน้ำจากปั๊มนั้นไปให้เธอดื่มทุกวัน 🚰</b></p>
+<p>สถานสงเคราะห์และโรงเบียร์มีบ่อน้ำของตัวเอง (และคนงานโรงเบียร์ดื่มเบียร์แทนน้ำ) จึงแทบไม่มีใครตาย ทั้งที่อยู่กลางจุดระบาด ซึ่งขัดกับทฤษฎีอากาศเสียโดยสิ้นเชิง ส่วนหญิงม่ายที่แฮมป์สเตดเป็น <b>"การทดลองตามธรรมชาติ"</b> ที่ทรงพลังที่สุด เพราะเธอเชื่อมกับย่านโซโหผ่านน้ำจากปั๊มเพียงอย่างเดียว</p>
+<p>สโนว์นำหลักฐานเสนอต่อเจ้าหน้าที่ท้องถิ่น จนยอม <b>ถอดด้ามปั๊มน้ำออก</b> ภายหลังพบว่าบ่อน้ำอยู่ใกล้บ่อเกรอะที่มีผ้าอ้อมของทารกที่ป่วยถูกนำไปซักทิ้งลงไป</p>
+<p>🩺 เหตุการณ์นี้ถือเป็นจุดกำเนิดของ <b>ระบาดวิทยาสมัยใหม่</b> ทั้งการทำแผนที่โรค การหา exposure ร่วม และการใช้ "ข้อยกเว้น" (outliers) มาทดสอบสมมติฐาน ทั้งที่ยุคนั้นยังไม่มีใครเห็นเชื้อ <i>Vibrio cholerae</i> ในวงการแพทย์อังกฤษเลย</p>`},
+{id:38,lv:'un',emo:'🎩',title:'เมืองแห่งช่างหมวกที่สั่นเทา',teaser:'ช่างทำหมวกในเมืองเดียวกันมีอาการมือสั่น ขี้อาย หงุดหงิดง่าย จนคนทั่วไปมีสำนวนล้อเลียนพวกเขา',
+intro:'ศตวรรษที่ 19 ในเมืองแดนเบอรี รัฐคอนเนตทิคัต สหรัฐอเมริกา เมืองที่ได้ฉายาว่า "เมืองหลวงหมวกของโลก" โรงงานทำหมวกสักหลาดผลิตหมวกหลายล้านใบต่อปี แต่คนงานจำนวนมากมีอาการแปลกประหลาดที่คนในเมืองเรียกกันว่า "อาการสั่นแดนเบอรี" (Danbury shakes)',
+body:`<ul>
+<li><b>🤲 อาการทางกาย</b>มือสั่นจนจับของไม่อยู่ เหงือกอักเสบ น้ำลายมาก ฟันโยกหลุด</li>
+<li><b>🧠 อาการทางจิตใจ</b>ขี้อายผิดปกติ หน้าแดงง่าย กลัวคนแปลกหน้า หงุดหงิดฉุนเฉียว ความจำแย่ลง บางรายประสาทหลอน</li>
+<li><b>🏭 ใครเป็นบ้าง</b>เกิดกับคนงานในขั้นตอนเตรียมขนสัตว์และอบขึ้นรูปสักหลาดมากที่สุด คนที่ทำงานนานยิ่งอาการหนัก</li>
+<li><b>🐇 ขั้นตอนการผลิต</b>ขนกระต่ายถูกแปรงด้วยน้ำยาสีส้มเพื่อให้ขนหยิกเกาะตัวกันเป็นสักหลาดได้ดี จากนั้นนำไปอบด้วยความร้อนในห้องที่อากาศถ่ายเทไม่ดี</li>
+<li><b>🟧 ชื่อเรียกขั้นตอน</b>คนงานเรียกขั้นตอนแปรงน้ำยานี้ว่า "carroting" เพราะขนเปลี่ยนเป็นสีส้มเหมือนแครอต</li>
+</ul>
+<p>สำนวนภาษาอังกฤษที่ว่า "mad as a hatter" (บ้าเหมือนช่างทำหมวก) ก็มีที่มาจากอาการของคนงานกลุ่มนี้</p>`,
+q:'อะไรทำให้ช่างทำหมวกป่วย และได้รับสารนั้นเข้าสู่ร่างกายทางใด?',
+hint:'น้ำยาสีส้มนั้นมีโลหะหนักชนิดหนึ่งที่เป็นของเหลวที่อุณหภูมิห้อง และระเหยได้ดีเมื่อโดนความร้อน',
+ans:`<p><b>พิษจากปรอท (mercury poisoning) ที่สูดดมไอระเหยระหว่างการอบสักหลาด 🌡️</b></p>
+<p>น้ำยา carroting คือ <b>สารละลายเมอร์คิวริกไนเตรต</b> (mercuric nitrate) เมื่อนำขนที่ชุบน้ำยาไปอบด้วยความร้อน ปรอทจะระเหยเป็นไอ คนงานสูดดมเข้าไปทุกวันในห้องที่อากาศถ่ายเทไม่ดี ไอปรอทดูดซึมผ่านปอดได้ดีและผ่าน blood–brain barrier เข้าสู่สมองได้</p>
+<p>🩺 กลุ่มอาการทางจิตประสาทจากปรอทเรียกว่า <b>erethism</b> (ขี้อาย หงุดหงิด อารมณ์แปรปรวน) ร่วมกับ <b>intention tremor</b> และ <b>gingivitis/น้ำลายมาก</b> ซึ่งเป็นสามอาการคลาสสิกของพิษปรอทอนินทรีย์แบบเรื้อรัง</p>
+<p>สหรัฐอเมริกาเพิ่งเลิกใช้ปรอทในอุตสาหกรรมหมวกสักหลาดในช่วงทศวรรษ 1940 และบทเรียนนี้เป็นหนึ่งในจุดเริ่มต้นของวิชาอาชีวเวชศาสตร์ 🏭</p>`},
+{id:39,lv:'un',emo:'🎲',title:'ล้มละลายหน้าโรงแรมสีแดง',teaser:'ชายคนหนึ่งเข็นรถไปจอดหน้าโรงแรม แล้วรู้ทันทีว่าตัวเองล้มละลาย เพื่อนอีกสามคนหัวเราะลั่น',
+intro:'คืนวันเสาร์ที่ฝนตกหนัก ไฟฟ้าดับทั้งซอย อินเทอร์เน็ตใช้ไม่ได้ ภูผากับเพื่อนอีกสามคนนั่งอยู่ด้วยกันในห้องเดียวกันมาตั้งแต่หัวค่ำ สามชั่วโมงผ่านไป ภูผาร้องโอดครวญเสียงดังว่า "จบแล้ว ชีวิตฉันจบแล้ว ล้มละลายแล้ว!"',
+body:`<ul>
+<li><b>🚗 รถ</b>ภูผาไม่ได้ขับรถ แต่ "เข็น" รถของเขาไปข้างหน้า และรถคันนั้นเล็กกว่ากล่องไม้ขีด</li>
+<li><b>🏨 โรงแรม</b>รถของเขาไปหยุดอยู่หน้าโรงแรมสีแดงพอดี โรงแรมนั้นไม่ใช่ของเขา</li>
+<li><b>💸 ค่าที่พัก</b>เจ้าของโรงแรมเรียกเก็บเงินจากเขาสูงมาก จนเขาต้องขายบ้านหลายหลังที่มีอยู่ก็ยังจ่ายไม่พอ</li>
+<li><b>🎲 ก่อนหน้านั้น</b>ภูผาเพิ่งเขย่าอะไรบางอย่างในมือแล้วโยนลงบนโต๊ะ</li>
+<li><b>😂 เพื่อน ๆ</b>ไม่มีใครเสียใจกับเขาเลย เพื่อนคนหนึ่งที่เป็นเจ้าของโรงแรมหัวเราะจนน้ำตาไหล แล้วนับธนบัตรหลากสีในมืออย่างมีความสุข</li>
+</ul>
+<p>หลังจากนั้นภูผาลุกไปต้มมาม่ากินอย่างอารมณ์ดี เขาไม่ได้เป็นหนี้ใครจริง ๆ แม้แต่บาทเดียว</p>`,
+q:'เกิดอะไรขึ้นกับภูผา?',
+hint:'ไฟดับ อินเทอร์เน็ตใช้ไม่ได้ เพื่อนสี่คนนั่งล้อมโต๊ะ มีลูกเต๋า มีบ้าน มีโรงแรม มีธนบัตรหลากสี',
+ans:`<p><b>ภูผากำลังเล่น "เกมเศรษฐี" (Monopoly) กับเพื่อน 🎲🏨</b></p>
+<p>เขาทอยลูกเต๋า แล้วเดินตัวหมากรูปรถของเขาไปหยุดในช่องที่เพื่อนสร้างโรงแรม (สีแดง) ไว้ ค่าเช่าแพงจนต้องขายบ้านทุกหลังก็ยังจ่ายไม่พอ เขาจึง "ล้มละลาย" และตกรอบ ส่วนเงินที่เพื่อนนับอยู่ก็เป็นแค่ธนบัตรกระดาษของเกม</p>`},
+{id:40,lv:'un',emo:'🪰',title:'ทหารที่ถูกทิ้งไว้ในสนามรบ 7 วัน',teaser:'สงครามโลกครั้งที่ 1 ทหารสองนายบาดเจ็บสาหัส ถูกทิ้งไว้ในสนามรบนานหนึ่งสัปดาห์ แต่แผลของพวกเขากลับสะอาดกว่าทหารที่ได้รับการรักษา',
+intro:'ปี 1917 ในสงครามโลกครั้งที่ 1 ยุคที่ยังไม่มียาปฏิชีวนะ แผลติดเชื้อจากกระดูกหักแบบเปิดคร่าชีวิตทหารไปมากกว่ากระสุนเสียอีก ศัลยแพทย์ทหารอเมริกันชื่อ วิลเลียม แบร์ (William Baer) ได้รับตัวทหารสองนายที่ถูกพบหลังจากนอนบาดเจ็บอยู่ในสนามรบ ไม่มีน้ำ ไม่มีอาหาร ไม่มีใครดูแล นานถึง 7 วัน',
+body:`<ul>
+<li><b>🦴 บาดแผล</b>ทั้งสองมีกระดูกต้นขาหักแบบเปิด และมีแผลฉีกขาดที่ช่องท้องและถุงอัณฑะ ซึ่งยุคนั้นมีอัตราตายสูงมาก</li>
+<li><b>🤢 สภาพที่พบ</b>เมื่อเปิดเสื้อผ้า แผลทั้งหมดมีสิ่งมีชีวิตขนาดเล็กสีขาวนับพันตัวยั้วเยี้ยอยู่เต็มไปหมด</li>
+<li><b>🌡️ อาการทั่วไป</b>น่าแปลกที่ทั้งสองไม่มีไข้ ไม่มีภาวะติดเชื้อในกระแสเลือด</li>
+<li><b>🩸 ลักษณะแผล</b>เมื่อล้างสิ่งมีชีวิตเหล่านั้นออก พบเนื้อเยื่อสีชมพูสดสวยงาม (healthy granulation tissue) ไม่มีเนื้อตาย ไม่มีหนอง</li>
+<li><b>⚖️ เปรียบเทียบ</b>ทหารที่ได้รับบาดเจ็บแบบเดียวกัน แต่ถูกนำส่งโรงพยาบาลทันทีและทำแผลตามมาตรฐานยุคนั้น จำนวนมากแผลเน่าและติดเชื้อรุนแรง</li>
+</ul>`,
+q:'สิ่งมีชีวิตสีขาวในแผลคืออะไร และทำไมแผลของทหารสองนายนี้จึงสะอาดและหายดีกว่า?',
+hint:'สิ่งมีชีวิตเหล่านี้กินแต่ "เนื้อตาย" ไม่กินเนื้อดี ลองนึกว่าการทำแผลแบบไหนที่แพทย์ต้องตัดเนื้อตายออก',
+ans:`<p><b>ตัวหนอนแมลงวัน (maggots) ซึ่งช่วย "ทำความสะอาดแผล" ให้ทหารตลอด 7 วัน 🪰</b></p>
+<p>ตัวอ่อนของแมลงวันบางชนิด เช่น <i>Lucilia sericata</i> กินเฉพาะเนื้อเยื่อที่ตายแล้ว ไม่กินเนื้อเยื่อดี กลไกที่ทำให้แผลหายดีมี 3 ประการหลัก</p>
+<p>1. <b>Debridement</b> กำจัดเนื้อตายซึ่งเป็นแหล่งเพาะเชื้อ ด้วยเอนไซม์ย่อยโปรตีนที่หลั่งออกมา<br>2. <b>Antimicrobial</b> สารคัดหลั่งของหนอนมีฤทธิ์ต้านแบคทีเรียและช่วยทำลาย biofilm<br>3. <b>Stimulation of healing</b> ช่วยกระตุ้นการสร้าง granulation tissue</p>
+<p>หลังสงคราม แบร์พัฒนา <b>Maggot Debridement Therapy (MDT)</b> โดยใช้หนอนที่เพาะเลี้ยงแบบปลอดเชื้อ ความนิยมลดลงเมื่อยาปฏิชีวนะแพร่หลาย แต่กลับมาอีกครั้งในยุคเชื้อดื้อยา ปัจจุบันยังใช้รักษาแผลเรื้อรังบางชนิด เช่น แผลเบาหวานที่เท้า และในสหรัฐอเมริกาได้รับการรับรองจาก FDA ให้เป็นอุปกรณ์ทางการแพทย์ตั้งแต่ปี 2004 🩺</p>`}
+,
+{id:41,lv:'un',emo:'🥃',title:'น้ำแข็งที่ไม่ยอมละลาย',teaser:'ภรรยาบอกว่าสามีรินวิสกี้ดื่มคนเดียวตั้งแต่สามทุ่ม ก่อนเธอออกจากบ้าน แต่แก้วบนโต๊ะเล่าเรื่องอีกแบบ',
+intro:'คืนเดือนเมษายนที่ร้อนที่สุดของปี ในบ้านเดี่ยวย่านบางนา คุณวิชัย นักธุรกิจวัย 55 ถูกพบเสียชีวิตบนโซฟาในห้องรับแขก ข้างตัวมีแก้ววิสกี้ออนเดอะร็อกวางอยู่ ผลตรวจเบื้องต้นพบยานอนหลับขนาดสูงผสมในเครื่องดื่ม',
+body:`<p>คุณมาลี ภรรยาผู้ตาย ให้การทั้งน้ำตา</p>
+<blockquote>"สามทุ่มตรง สามีรินวิสกี้ใส่น้ำแข็งดื่มคนเดียวในห้องรับแขกเหมือนทุกคืน ดิฉันขับรถไปค้างบ้านแม่ที่นนทบุรี พอห้าทุ่มครึ่งแม่บอกว่าดิฉันลืมยาความดัน เลยขับกลับมาเอา ก็เจอเขานอนแน่นิ่งอยู่แบบนี้ ดิฉันโทรแจ้งตำรวจทันทีค่ะ"</blockquote>
+<ul>
+<li><b>🕚 ตำรวจมาถึง</b>23:45 น.</li>
+<li><b>🌡️ ห้องรับแขก</b>แอร์เสียมาสามวัน หน้าต่างปิดสนิท อุณหภูมิในห้องวัดได้ 33°C</li>
+<li><b>🥃 แก้ววิสกี้</b>มีวิสกี้เหลือครึ่งแก้ว น้ำแข็งก้อนสี่เหลี่ยมขนาดปกติ 3 ก้อน ยังเหลือเกือบเต็มก้อน ขอบมุมยังคม</li>
+<li><b>🩺 แพทย์นิติเวช</b>ประเมินว่าผู้ตายเสียชีวิตระหว่าง 21:30–22:30 น.</li>
+<li><b>🚪 บ้าน</b>ไม่มีร่องรอยงัดแงะ ไม่มีใครอื่นเข้ามาในบ้าน ตามที่กล้องหน้าบ้านบันทึกไว้</li>
+</ul>
+<p>สารวัตรจ้องแก้ววิสกี้อยู่นาน แล้วหันไปถามคุณมาลีว่า "คุณกลับมาถึงบ้านแล้ว ได้แตะต้องอะไรในห้องนี้บ้างไหมครับ"</p>`,
+q:'อะไรทำให้สารวัตรสงสัยคุณมาลี?',
+hint:'น้ำแข็งก้อนเล็ก ๆ ในห้อง 33°C ที่จมอยู่ในเครื่องดื่ม จะอยู่ได้กี่นาทีก่อนละลายจนมุมมน? ถ้าสามีรินตอนสามทุ่มจริง ตอนตำรวจมาถึงผ่านไปกี่ชั่วโมงแล้ว?',
+ans:`<p><b>น้ำแข็งที่ยังเกือบเต็มก้อนแปลว่าเพิ่งถูกใส่ลงแก้วไม่นาน ไม่ใช่ตอนสามทุ่ม 🧊</b></p>
+<p>ถ้าสามีรินวิสกี้ตอน 21:00 จริง ผ่านไปเกือบ 3 ชั่วโมงในห้อง 33°C น้ำแข็งขนาดปกติต้องละลายหมดไปนานแล้ว (ปกติไม่ถึงหนึ่งชั่วโมงในอากาศร้อน) วิสกี้ก็ต้องเจือจางจนสีอ่อนลง</p>
+<p>คนเดียวที่อยู่ในบ้านช่วงก่อนตำรวจมาถึงคือคุณมาลี เธอจึงน่าจะเป็นคน <b>จัดฉาก</b> รินเครื่องดื่มใหม่ใส่น้ำแข็ง เพื่อให้ดูเหมือนสามีนั่งดื่มยานอนหลับเองหลังเธอออกจากบ้าน ทั้งที่ความจริงเธออาจวางยาเขาตั้งแต่ก่อนออกไป แล้วกลับมาเก็บหลักฐานเดิมทิ้ง 🕵️</p>`},
+{id:42,lv:'un',emo:'🎒',title:'ศพกลางทุ่งกับกระเป๋าที่ยังไม่เปิด',teaser:'ชายคนหนึ่งเสียชีวิตกลางทุ่งหญ้าโล่ง ไม่มีรอยเท้าใด ๆ รอบตัว ข้างกายมีกระเป๋าเป้ที่ยังไม่ได้เปิด',
+intro:'เช้าวันอาทิตย์ ชาวนาคนหนึ่งเดินตรวจไร่ข้าวโพดที่เพิ่งเก็บเกี่ยวเสร็จ แล้วพบชายแปลกหน้านอนเสียชีวิตอยู่กลางทุ่งที่โล่งกว้าง ห่างจากถนนที่ใกล้ที่สุดเกือบสองกิโลเมตร',
+body:`<ul>
+<li><b>👣 พื้นดิน</b>ดินร่วนหลังฝนตกเมื่อคืน รอบตัวผู้ตายไม่มีรอยเท้าใด ๆ เลย ไม่ว่าจะเป็นของผู้ตายเองหรือของใคร ไม่มีรอยล้อรถ</li>
+<li><b>🩻 สภาพศพ</b>กระดูกหักหลายตำแหน่ง ร่างกายจมลงไปในดินเล็กน้อย ไม่มีบาดแผลจากอาวุธ</li>
+<li><b>🎒 ของติดตัว</b>สวมชุดหมีรัดกุม หมวกกันน็อก แว่นตาครอบ บนหลังมีเป้รูปทรงแปลก ๆ ที่มีสายรัดหลายเส้น และมีห่วงดึงสีแดงที่ยังไม่ได้ดึง</li>
+<li><b>🛩️ คนในหมู่บ้าน</b>เล่าว่าเมื่อวานตอนบ่ายมีเครื่องบินเล็กบินวนอยู่เหนือทุ่งหลายรอบ</li>
+<li><b>📋 ข้อมูลเพิ่มเติม</b>ที่สนามบินเล็กใกล้ ๆ มีชมรมกีฬาชนิดหนึ่งที่ออกบินทุกสุดสัปดาห์</li>
+</ul>`,
+q:'ชายคนนี้เสียชีวิตได้อย่างไร?',
+hint:'ไม่มีรอยเท้าแปลว่าเขาไม่ได้เดินมา แล้วเขามาถึงกลางทุ่งได้ยังไง? ห่วงดึงสีแดงที่ไม่ได้ถูกดึงคืออะไร?',
+ans:`<p><b>เขากระโดดร่มจากเครื่องบิน แต่ร่มชูชีพไม่กาง 🪂</b></p>
+<p>"กระเป๋าที่ยังไม่เปิด" คือร่มชูชีพ ห่วงดึงสีแดงคือที่ดึงเปิดร่มสำรองที่ไม่ได้ถูกใช้ เขาตกลงมาจากที่สูงกลางทุ่ง จึงไม่มีรอยเท้าหรือรอยล้อรอบตัว กระดูกหักหลายตำแหน่งและร่างจมลงในดินตามแรงกระแทก</p>`},
+{id:43,lv:'un',emo:'📅',title:'วันเกิดของน้องพิม',teaser:'น้องพิมบอกเพื่อนคนหนึ่งแค่เดือนเกิด อีกคนแค่วันที่ แล้วทั้งสองคุยกันสามประโยค จนรู้คำตอบโดยไม่มีใครบอกเพิ่ม',
+intro:'โอ๊ตกับเบียร์เพิ่งรู้จักน้องพิม เพื่อนใหม่ในคณะ ทั้งสองอยากรู้วันเกิดของเธอเพื่อเซอร์ไพรส์ แต่น้องพิมชอบเล่นสนุก เลยให้รายชื่อวันที่มา 10 วัน แล้วบอกว่าวันเกิดของเธอเป็นหนึ่งในนี้',
+body:`<blockquote>11 ม.ค. · 13 ม.ค. · 19 ม.ค.<br>17 ก.พ. · 18 ก.พ.<br>14 มี.ค. · 16 มี.ค.<br>14 เม.ย. · 15 เม.ย. · 17 เม.ย.</blockquote>
+<p>จากนั้นน้องพิมกระซิบบอก <b>"เดือน"</b> ให้โอ๊ตฟังคนเดียว และกระซิบบอก <b>"วันที่"</b> ให้เบียร์ฟังคนเดียว ทั้งสองคนรู้ว่าอีกฝ่ายได้ข้อมูลอะไร แต่ไม่รู้ว่าคืออะไร</p>
+<ul>
+<li><b>🧑 โอ๊ต (รู้เดือน)</b>"เราไม่รู้หรอกว่าวันเกิดพิมคือวันไหน แต่เรารู้แน่ ๆ ว่าเบียร์ก็ไม่รู้เหมือนกัน"</li>
+<li><b>👦 เบียร์ (รู้วันที่)</b>"ตอนแรกเราไม่รู้จริง ๆ แต่พอได้ยินที่โอ๊ตพูด ตอนนี้เรารู้แล้ว"</li>
+<li><b>🧑 โอ๊ต</b>"งั้นตอนนี้เราก็รู้แล้วเหมือนกัน"</li>
+</ul>
+<p>ทั้งสองคนฉลาด คิดอย่างเป็นเหตุเป็นผล และพูดความจริงทุกคำ</p>`,
+q:'วันเกิดของน้องพิมคือวันไหน?',
+hint:'มีวันที่ไหนบ้างที่ปรากฏแค่ครั้งเดียวในรายชื่อ? ถ้าเบียร์ได้วันที่แบบนั้น เขาจะรู้ทันที แล้วโอ๊ตต้องได้เดือนอะไรถึงจะมั่นใจว่าเบียร์ไม่รู้?',
+ans:`<p><b>วันเกิดของน้องพิมคือ 16 มีนาคม 🎂</b></p>
+<p><b>ประโยคที่ 1 (โอ๊ต):</b> วันที่ที่ปรากฏครั้งเดียวคือ 19 (ม.ค.) และ 18 (ก.พ.) ถ้าเบียร์ได้เลขนี้จะรู้ทันที โอ๊ตมั่นใจว่าเบียร์ไม่รู้ แปลว่าเดือนที่โอ๊ตได้ต้องไม่มีวันที่แบบนั้นเลย → ตัด ม.ค. และ ก.พ. ทิ้ง เหลือ <b>มี.ค. หรือ เม.ย.</b></p>
+<p><b>ประโยคที่ 2 (เบียร์):</b> ตัวเลือกที่เหลือคือ 14 มี.ค., 16 มี.ค., 14 เม.ย., 15 เม.ย., 17 เม.ย. เบียร์รู้คำตอบทันที แปลว่าวันที่ของเขาต้องไม่ใช่ 14 (เพราะมีสองเดือน) → เหลือ 16 มี.ค., 15 เม.ย., 17 เม.ย.</p>
+<p><b>ประโยคที่ 3 (โอ๊ต):</b> ถ้าโอ๊ตได้ เม.ย. จะยังเลือกไม่ได้ระหว่าง 15 กับ 17 แต่เขารู้แล้ว แปลว่าเดือนคือ <b>มี.ค.</b> → <b>16 มีนาคม</b></p>
+<p>🤓 โจทย์นี้ดัดแปลงจากปริศนา "Cheryl's Birthday" ที่เคยเป็นไวรัลทั่วโลกในปี 2015 หลังถูกนำไปใช้ในการแข่งขันคณิตศาสตร์ที่สิงคโปร์</p>`},
+{id:44,lv:'un',emo:'📼',title:'เทปคำสารภาพครั้งสุดท้าย',teaser:'นักธุรกิจถูกพบเสียชีวิตพร้อมปืนในมือ เครื่องเล่นเทปบนโต๊ะมีเสียงคำสารภาพของเขา ทุกอย่างดูเป็นการฆ่าตัวตาย ยกเว้นเรื่องเดียว',
+intro:'ปี 2533 ในคฤหาสน์ย่านสุขุมวิท คุณประเสริฐ นักธุรกิจที่กำลังถูกสอบสวนเรื่องโกงเงินบริษัท ถูกพบเสียชีวิตในห้องทำงาน แม่บ้านได้ยินเสียงปืนดังหนึ่งนัดตอนสี่ทุ่ม จึงวิ่งขึ้นไปดู',
+body:`<ul>
+<li><b>🔫 ที่เกิดเหตุ</b>คุณประเสริฐนั่งฟุบอยู่บนเก้าอี้ทำงาน มือขวากำปืนพกไว้ บาดแผลที่ขมับขวา</li>
+<li><b>📼 บนโต๊ะ</b>มีเครื่องเล่นเทปคาสเซ็ต ตลับเทปอยู่ในเครื่อง ไม่มีใครแตะต้องตั้งแต่แม่บ้านพบศพ</li>
+<li><b>🚪 ห้อง</b>ประตูไม่ได้ล็อก หน้าต่างเปิดอยู่บานหนึ่ง ระเบียงด้านนอกต่อกับบันไดหนีไฟ</li>
+</ul>
+<p>สารวัตรสวมถุงมือแล้วกดปุ่ม <b>PLAY</b> เสียงของคุณประเสริฐดังขึ้นทันที</p>
+<blockquote>"ผมขอโทษทุกคน ผมทำผิดไปแล้ว ผมทนแรงกดดันไม่ไหวอีกต่อไป ลาก่อน..."</blockquote>
+<p>จากนั้นตามด้วยเสียงปืนดังหนึ่งนัด แล้วเทปก็เงียบไป ภรรยาและเลขานุการยืนยันว่าเป็นเสียงของคุณประเสริฐจริง ๆ ผู้ช่วยพูดขึ้นว่า "ชัดเจนเลยครับสารวัตร ฆ่าตัวตาย"</p>
+<p>สารวัตรส่ายหัว "ไม่ใช่ นี่คือการฆาตกรรม และคนร้ายน่าจะเพิ่งหนีไปทางหน้าต่าง"</p>`,
+q:'อะไรทำให้สารวัตรมั่นใจว่านี่ไม่ใช่การฆ่าตัวตาย?',
+hint:'สารวัตรกดปุ่ม PLAY แล้วได้ยินเสียงทันที เทปคาสเซ็ตต้องอยู่ในตำแหน่งไหนถึงจะเป็นแบบนั้น? ใครเป็นคนทำให้มันอยู่ตรงนั้น?',
+ans:`<p><b>เทปถูกกรอกลับไปที่จุดเริ่มต้นของคำสารภาพ คนตายกรอเทปเองไม่ได้ 📼</b></p>
+<p>ถ้าคุณประเสริฐอัดเสียงแล้วยิงตัวตายจริง เทปจะต้องหยุดอยู่ <b>หลังเสียงปืน</b> สารวัตรกดเล่นก็ต้องได้ยินแต่ความเงียบ หรือต้องกรอกลับก่อน แต่สารวัตรกด PLAY แล้วได้ยินคำสารภาพตั้งแต่ประโยคแรกทันที แปลว่า <b>มีคนกรอเทปกลับหลังจากเสียงปืน</b></p>
+<p>คนร้ายอาจบังคับให้คุณประเสริฐอัดเสียง หรือตัดต่อเสียงจากเทปอื่น แล้วยิงเขา ก่อนกรอเทปกลับเพื่อให้ตำรวจได้ยินคำสารภาพทันที ความรอบคอบเกินเหตุนี่เองที่เปิดโปงเขา</p>`},
+{id:45,lv:'un',emo:'🗓️',title:'พินัยกรรมลงวันที่ 9 กันยายน 1752',teaser:'พินัยกรรมโบราณจากลอนดอน มีพยานลงชื่อครบ ลายมือตรงกับเจ้าของ แต่วันที่บนพินัยกรรมทำให้นักประวัติศาสตร์หัวเราะ',
+intro:'ตระกูลขุนนางอังกฤษเก่าแก่ตระกูลหนึ่งมีข้อพิพาทเรื่องมรดก ลูกหลานสายหนึ่งนำพินัยกรรมเก่าที่ค้นพบในห้องใต้หลังคามาแสดงต่อศาล ระบุว่าที่ดินผืนใหญ่ต้องตกเป็นของบรรพบุรุษสายของพวกเขา',
+body:`<blockquote>"ข้าพเจ้า เซอร์เฮนรี แอชฟอร์ด มีสติสัมปชัญญะสมบูรณ์ ขอยกที่ดินในเคนต์ทั้งหมดให้แก่บุตรชายคนรอง... ทำขึ้น ณ กรุงลอนดอน <b>วันที่ 9 กันยายน ค.ศ. 1752</b> ลงชื่อต่อหน้าพยานสองคน"</blockquote>
+<ul>
+<li><b>✍️ ลายมือ</b>ผู้เชี่ยวชาญยืนยันว่าลายมือตรงกับจดหมายอื่น ๆ ของเซอร์เฮนรี</li>
+<li><b>📜 กระดาษและหมึก</b>เป็นของยุคกลางศตวรรษที่ 18 จริง</li>
+<li><b>👥 พยาน</b>ชื่อพยานทั้งสองเป็นคนที่มีตัวตนจริงในยุคนั้น</li>
+<li><b>🏠 ที่อยู่</b>บันทึกของโบสถ์ยืนยันว่าเซอร์เฮนรีอาศัยอยู่ในลอนดอนตลอดเดือนกันยายนปีนั้น</li>
+</ul>
+<p>ทนายของอีกฝ่ายยิ้ม แล้ววางหนังสือพิมพ์เก่าฉบับหนึ่งบนโต๊ะศาล "ท่านผู้พิพากษาครับ ผมขอเสนอหนังสือพิมพ์ลอนดอนฉบับวันที่ 14 กันยายน 1752 ซึ่งตีพิมพ์ต่อจากฉบับวันที่ 2 กันยายนโดยตรง"</p>`,
+q:'ทำไมพินัยกรรมฉบับนี้จึงเป็นของปลอมแน่นอน?',
+hint:'หนังสือพิมพ์ "ตีพิมพ์ต่อจากฉบับวันที่ 2 กันยายนโดยตรง" แต่ลงวันที่ 14 กันยายน ปีนั้นอังกฤษเปลี่ยนอะไรบางอย่างเกี่ยวกับการนับวัน?',
+ans:`<p><b>ในอังกฤษ วันที่ 3–13 กันยายน 1752 "ไม่เคยมีอยู่จริง" 📅</b></p>
+<p>ปี 1752 อังกฤษและอาณานิคมเปลี่ยนจาก <b>ปฏิทินจูเลียน</b> มาใช้ <b>ปฏิทินเกรกอเรียน</b> ซึ่งยุโรปหลายประเทศใช้มาตั้งแต่ปี 1582 ปฏิทินจูเลียนสะสมความคลาดเคลื่อนจนช้ากว่าฤดูกาลจริงไป 11 วัน รัฐสภาจึงออกกฎหมายให้ <b>วันพุธที่ 2 กันยายน 1752 ตามด้วยวันพฤหัสบดีที่ 14 กันยายน 1752</b> ทันที</p>
+<p>เอกสารที่ลงวันที่ 9 กันยายน 1752 ที่ลอนดอนจึงเป็นไปไม่ได้ ผู้ปลอมเตรียมรายละเอียดอื่นไว้อย่างดีเยี่ยม แต่พลาดเรื่องที่คนทั่วไปไม่เคยรู้มาก่อน</p>
+<p>🤓 มีเรื่องเล่าว่าประชาชนประท้วงเรียกร้อง "เอา 11 วันของเราคืนมา" แต่นักประวัติศาสตร์ส่วนใหญ่มองว่าเรื่องจลาจลนี้ถูกเล่าเกินจริง</p>`},
+{id:46,lv:'un',emo:'⚓',title:'ทองคำที่จมลงในบ่อน้ำ',teaser:'แก๊งลักลอบขนทองโยนทองคำแท่งทิ้งจากเรือลงบ่อน้ำเล็ก ๆ พยานยืนยันว่าระดับน้ำสูงขึ้น ตำรวจบอกว่าพยานโกหก',
+intro:'ตีสองคืนหนึ่ง ที่บ่อน้ำในเหมืองหินร้างนอกเมือง แก๊งลักลอบขนทองถูกตำรวจไล่ล่า พวกเขาพายเรือยางออกไปกลางบ่อแล้วโยนทองคำแท่งทั้งหมดทิ้งลงน้ำเพื่อทำลายหลักฐาน ก่อนพายกลับขึ้นฝั่งตัวเปล่า',
+body:`<ul>
+<li><b>🏞️ บ่อน้ำ</b>เป็นบ่อน้ำนิ่ง ขนาดเล็ก ไม่มีทางน้ำไหลเข้าออก คืนนั้นไม่มีฝน ไม่มีลม</li>
+<li><b>📏 เสาวัดระดับ</b>ที่ท่าเทียบเรือมีเสาวัดระดับน้ำที่ขีดสเกลละเอียดเป็นมิลลิเมตร</li>
+<li><b>🪙 ทองคำ</b>ทองคำแท่งรวมหนักหลายร้อยกิโลกรัม จมดิ่งลงไปนอนก้นบ่อ (ความหนาแน่นของทองคำประมาณ 19.3 เท่าของน้ำ)</li>
+<li><b>🗣️ พยาน</b>ยามเฝ้าเหมืองที่เป็นเพื่อนของหัวหน้าแก๊งให้การว่า "ผมดูเสาวัดระดับก่อนและหลังพวกนั้นโยนของลงน้ำ ระดับน้ำ <b>สูงขึ้น</b> แน่นอน เพราะมีของหนัก ๆ ลงไปอยู่ในน้ำเพิ่ม ไม่ใช่ทองแน่ ๆ ทองต้องทำให้น้ำสูงขึ้นเยอะกว่านี้"</li>
+</ul>
+<p>นักฟิสิกส์ที่ช่วยตำรวจสอบสวนส่ายหัว "คำให้การนี้ผิดหลักฟิสิกส์ตั้งแต่ทิศทางเลยครับ"</p>`,
+q:'เมื่อโยนทองคำจากเรือลงไปในบ่อ ระดับน้ำในบ่อควรสูงขึ้นหรือต่ำลง? เพราะอะไร?',
+hint:'ตอนทองคำอยู่บนเรือ เรือต้องแทนที่น้ำเท่ากับ "น้ำหนัก" ของทอง พอทองจมอยู่ก้นบ่อ มันแทนที่น้ำเท่ากับ "ปริมาตร" ของตัวเองเท่านั้น สองค่านี้ต่างกันแค่ไหน?',
+ans:`<p><b>ระดับน้ำต้อง "ลดลง" ⬇️</b></p>
+<p><b>ตอนทองอยู่บนเรือ:</b> ตามหลักอาร์คิมิดีส เรือที่ลอยต้องแทนที่น้ำที่มี <b>น้ำหนักเท่ากับทอง</b> เพราะทองหนักกว่าน้ำปริมาตรเท่ากันถึง 19.3 เท่า ปริมาตรน้ำที่ถูกแทนที่จึงมากถึง <b>19.3 เท่าของปริมาตรทอง</b></p>
+<p><b>ตอนทองจมอยู่ก้นบ่อ:</b> ทองแทนที่น้ำได้แค่ <b>ปริมาตรของตัวเองเท่านั้น</b> (1 เท่า)</p>
+<p>การโยนทองลงน้ำจึงทำให้น้ำที่ถูกแทนที่ลดลงจาก 19.3 เท่าเหลือ 1 เท่าของปริมาตรทอง ระดับน้ำในบ่อจึงลดลงเล็กน้อย ยามที่บอกว่าน้ำสูงขึ้นจึงแต่งเรื่องเพื่อช่วยแก๊ง (หรือไม่ได้ดูเสาจริง) 🧑‍🔬</p>
+<p>🤓 ปริศนานี้หลอกคนได้ง่ายมาก เพราะสัญชาตญาณบอกว่า "ของลงไปในน้ำ น้ำต้องสูงขึ้น" แต่ลืมไปว่าตอนอยู่บนเรือ ทองก็ดันน้ำอยู่แล้ว และดันได้มากกว่าด้วย</p>`},
+{id:47,lv:'un',emo:'🐎',title:'คนแปลกหน้ามาวันศุกร์',teaser:'ชายแปลกหน้าขี่ม้าเข้าเมืองวันศุกร์ พักอยู่สามวัน แล้วออกจากเมืองไปในวันศุกร์ นายอำเภอไม่ได้บ้า',
+intro:'ปี 1880 ในเมืองเล็ก ๆ ของดินแดนตะวันตกอเมริกา นายอำเภอชื่อแจ็กสันจดบันทึกทุกคนที่เข้าออกเมืองอย่างละเอียด เพราะช่วงนั้นมีโจรปล้นธนาคารออกอาละวาด วันหนึ่ง ผู้ช่วยนายอำเภอเปิดสมุดบันทึกแล้วต้องขมวดคิ้ว',
+body:`<p>บันทึกของนายอำเภอเขียนไว้ว่า</p>
+<blockquote>"ชายแปลกหน้า สวมหมวกสีดำ เดินทางมาถึงเมือง <b>on Friday</b> เข้าพักที่โรงแรมเป็นเวลา <b>3 วัน</b> จ่ายเงินครบ ไม่สร้างปัญหาใด ๆ แล้วเดินทางออกจากเมืองไป <b>on Friday</b>"</blockquote>
+<ul>
+<li><b>📆 ปฏิทิน</b>ชายคนนั้นมาถึงวันศุกร์ที่ 4 และออกจากเมืองวันจันทร์ที่ 7</li>
+<li><b>🏨 เจ้าของโรงแรม</b>ยืนยันว่าเขาพักแค่ 3 คืนจริง ไม่ได้มาซ้ำสองรอบ</li>
+<li><b>🐴 คอกม้าของเมือง</b>คนเลี้ยงม้าจำได้ดี เพราะชายคนนั้นพูดกับม้าของเขาตลอดเวลา และเรียกชื่อมันเสียงดังทุกเช้า</li>
+<li><b>✅ นายอำเภอ</b>ยืนยันว่าบันทึกถูกต้องทุกคำ ไม่ได้เขียนผิด</li>
+</ul>`,
+q:'บันทึกของนายอำเภอถูกต้องได้อย่างไร?',
+hint:'อ่านคำว่า "on Friday" ใหม่อีกครั้ง ช่วงนั้นคนเดินทางเข้าออกเมืองด้วยอะไร? คนเลี้ยงม้าจำอะไรได้?',
+ans:`<p><b>ม้าของเขาชื่อ "Friday" 🐎</b></p>
+<p>เขาขี่ม้าชื่อฟรายเดย์เข้าเมืองในวันศุกร์ (บังเอิญเป็นวันศุกร์พอดี) พักอยู่ 3 วัน แล้วขี่ <b>ม้าฟรายเดย์</b> ออกจากเมืองไปในวันจันทร์ คำว่า "on Friday" ในบันทึกจึงหมายถึง "บนหลังม้าฟรายเดย์" ไม่ใช่ "ในวันศุกร์" นายอำเภอแค่ชอบเล่นคำเท่านั้นเอง 😆</p>`},
+{id:48,lv:'un',emo:'🌊',title:'รอยเท้าบนหาดที่น้ำทะเลลบไม่หมด',teaser:'บนเกาะส่วนตัว พบศพที่ปลายรอยเท้าบนหาดทราย ผู้ต้องสงสัยยอมรับว่ารอยเท้าเป็นของเขา แต่ยืนยันว่าเดินผ่านตั้งแต่สี่ทุ่ม',
+intro:'เกาะส่วนตัวเล็ก ๆ ในทะเลอันดามัน มีแขกพักอยู่เพียง 6 คน เช้าวันหนึ่ง คุณนภา เจ้าของเกาะ ถูกพบเสียชีวิตบนหาดทรายฝั่งตะวันตกของเกาะ ร่างของเธออยู่ใกล้แนวน้ำทะเล ห่างจากชายหาดส่วนบนพอสมควร',
+body:`<ul>
+<li><b>👣 รอยเท้า</b>บนทรายเปียกมีรอยเท้าคู่หนึ่ง เดินจากแนวป่ามะพร้าวลงมาถึงตำแหน่งศพ แล้วเดินย้อนกลับขึ้นไป พิมพ์รองเท้าตรงกับรองเท้าแตะของคุณกรกช หลานชายผู้ตาย</li>
+<li><b>🗣️ คุณกรกช</b>"ใช่ครับ รอยนั้นเป็นของผม ผมเดินลงไปคุยกับป้าที่ริมน้ำตอน <b>สี่ทุ่ม</b> ป้ายังสบายดี แล้วผมก็เดินกลับไปนอน หลังจากนั้นใครจะทำอะไรป้าผมก็ไม่รู้"</li>
+<li><b>🌊 ตารางน้ำขึ้นน้ำลงคืนนั้น</b>น้ำขึ้นสูงสุดเวลา <b>00:30 น.</b> น้ำลงต่ำสุดเวลา <b>06:40 น.</b></li>
+<li><b>🏖️ คราบบนหาด</b>มีเส้นเศษสาหร่ายและเปลือกหอยเป็นแนวยาว แสดงระดับที่น้ำขึ้นสูงสุดเมื่อคืน ทั้งศพและรอยเท้าส่วนใหญ่อยู่ <b>ต่ำกว่า</b> แนวเส้นนี้</li>
+<li><b>🩺 แพทย์</b>ประเมินเวลาเสียชีวิตคร่าว ๆ ระหว่างสี่ทุ่มถึงตีสาม</li>
+</ul>`,
+q:'ทำไมคำให้การของคุณกรกชจึงเป็นไปไม่ได้?',
+hint:'ถ้ารอยเท้าถูกทำไว้ตอนสี่ทุ่ม แล้วหลังจากนั้นน้ำทะเลขึ้นสูงสุดตอนตีครึ่งจนท่วมเลยแนวรอยเท้า รอยเท้าจะยังอยู่ไหม?',
+ans:`<p><b>น้ำทะเลที่ขึ้นสูงสุดตอน 00:30 จะต้องลบรอยเท้าตอนสี่ทุ่มไปหมดแล้ว 🌊</b></p>
+<p>เส้นสาหร่ายแสดงว่าเมื่อคืนน้ำขึ้นท่วมเลยตำแหน่งของรอยเท้าและศพ ถ้าคุณกรกชเดินลงไปตอน 22:00 จริง คลื่นที่ท่วมบริเวณนั้นในช่วงน้ำขึ้นต้องลบรอยเท้าบนทรายจนเรียบ</p>
+<p>รอยเท้าที่ยังชัดอยู่จึงต้องเกิดขึ้น <b>หลังจากน้ำเริ่มลดลงแล้ว</b> คือหลัง 00:30 น. เป็นต้นไป แปลว่าเขาเดินลงไปหาผู้ตายในช่วงดึกที่ตรงกับเวลาเสียชีวิต แล้วโกหกเรื่องเวลา ศพเองก็อยู่ต่ำกว่าแนวน้ำขึ้นสูงสุด แต่ไม่ถูกคลื่นพัดไปไหน ยิ่งยืนยันว่าเธอเสียชีวิตตรงนั้นหลังน้ำลดแล้ว 🕵️</p>`},
+{id:49,lv:'un',emo:'💈',title:'ช่างตัดผมสองคนในเมืองเล็ก',teaser:'เมืองนี้มีร้านตัดผมแค่สองร้าน ช่างคนหนึ่งผมทรงเนี้ยบสุด ๆ อีกคนผมแหว่งน่าเกลียด นักสืบเลือกร้านที่สอง',
+intro:'นักสืบเชอร์ล็อกเดินทางมาทำคดีในเมืองชนบทห่างไกลแห่งหนึ่ง ระหว่างรอขึ้นศาล เขาอยากตัดผมให้ดูดีก่อนให้การ เมืองนี้เล็กมาก และมีร้านตัดผมเพียงสองร้านที่อยู่ตรงข้ามกันพอดี',
+body:`<ul>
+<li><b>✨ ร้านที่ 1</b>ร้านสะอาดเอี่ยม กระจกใส พื้นเงาวับ ช่างตัดผมมีทรงผมเนี้ยบไร้ที่ติ ตัดเรียบสวยงามราวกับนายแบบ</li>
+<li><b>😬 ร้านที่ 2</b>ร้านรก ผมเกลื่อนพื้น ช่างตัดผมมีทรงผมแหว่งเว้า ข้างหนึ่งสั้นอีกข้างยาว ดูไม่ได้เลย</li>
+<li><b>🏘️ ข้อมูลจากคนในเมือง</b>ทั้งสองคนเป็นช่างตัดผมเพียงสองคนในเมืองนี้ ไม่มีใครตัดผมเองได้ และเมืองนี้อยู่ห่างจากเมืองอื่นมาก ไม่มีใครเดินทางไปตัดผมที่อื่น</li>
+<li><b>💰 ราคา</b>ทั้งสองร้านคิดราคาเท่ากัน</li>
+</ul>
+<p>เชอร์ล็อกยืนมองทั้งสองร้านครู่หนึ่ง แล้วเดินตรงเข้าร้านที่ 2 อย่างไม่ลังเล ผู้ช่วยของเขาร้องว่า "คุณบ้าไปแล้วหรือ!"</p>`,
+q:'ทำไมเชอร์ล็อกเลือกช่างตัดผมที่ผมแหว่ง?',
+hint:'ช่างตัดผมตัดผมตัวเองไม่ได้ และในเมืองมีช่างแค่สองคน แล้วใครเป็นคนตัดผมให้ช่างร้านที่ 1?',
+ans:`<p><b>เพราะช่างร้านที่ 2 คือคนตัดผมทรงเนี้ยบให้ช่างร้านที่ 1 💇</b></p>
+<p>ในเมืองมีช่างแค่สองคน และตัดผมตัวเองไม่ได้ ทั้งสองจึงต้องตัดผมให้กันและกัน ทรงผมที่สวยของช่างร้านที่ 1 คือผลงานของช่างร้านที่ 2 ส่วนทรงผมแหว่งของช่างร้านที่ 2 คือผลงานของช่างร้านที่ 1</p>
+<p>บทเรียน: อย่าตัดสินฝีมือคนจากสิ่งที่อยู่บนตัวเขา แต่ดูจาก <b>ผลงานที่เขาทำให้คนอื่น</b> 😆</p>`},
+{id:50,lv:'un',emo:'👦',title:'ลูกชายอย่างน้อยหนึ่งคน',teaser:'สองพี่น้องเถียงกันเรื่องความน่าจะเป็นที่ดูง่ายที่สุดในโลก คนหนึ่งตอบ 1/2 อีกคนตอบ 1/3 ทั้งคู่ถูกได้อย่างไร',
+intro:'แพรกับพีท สองพี่น้องนักศึกษาปี 1 นั่งทำการบ้านวิชาสถิติด้วยกัน แล้วเจอโจทย์สองข้อที่ดูเหมือนกันแทบทุกคำ แต่เฉลยท้ายเล่มกลับให้คำตอบไม่เท่ากัน ทั้งคู่เถียงกันจนแม่ต้องมาห้าม',
+body:`<p>สมมติว่าเด็กแต่ละคนมีโอกาสเป็นชายหรือหญิงอย่างละครึ่ง และเพศของพี่น้องไม่ขึ้นต่อกัน</p>
+<ul>
+<li><b>📋 โจทย์ข้อ A</b>นักวิจัยสำรวจทุกครอบครัวในเมืองที่มีลูก 2 คน แล้วคัดเฉพาะครอบครัวที่ <b>มีลูกชายอย่างน้อย 1 คน</b> จากนั้นสุ่มเลือกครอบครัวหนึ่งจากรายชื่อนี้ ถามว่า โอกาสที่ครอบครัวนี้ <b>มีลูกชายทั้งสองคน</b> เป็นเท่าไร?</li>
+<li><b>🚪 โจทย์ข้อ B</b>คุณไปเคาะประตูบ้านหลังหนึ่งที่รู้ว่ามีลูก 2 คน เด็กคนหนึ่งในสองคนนั้น (สุ่มมาเปิดประตู) เป็น <b>เด็กผู้ชาย</b> ถามว่า โอกาสที่เด็กอีกคนเป็นผู้ชายด้วยเป็นเท่าไร?</li>
+</ul>
+<p>พีทยืนยัน "ทั้งสองข้อต้องได้ 1/2 สิ เพศของเด็กอีกคนไม่ได้ขึ้นกับคนแรกนี่" แพรค้าน "ข้อ A ได้ 1/3 ต่างหาก!" แต่พอดูเฉลยข้อ B ทั้งคู่ก็งงไปอีกรอบ</p>`,
+q:'คำตอบของข้อ A และข้อ B คือเท่าไร และทำไมโจทย์ที่ดูเหมือนกันจึงได้คำตอบต่างกัน?',
+hint:'ลองเขียนครอบครัวที่มีลูก 2 คนทุกแบบ (เรียงตามคนโต–คนเล็ก) แล้วดูว่าแต่ละข้อ "ตัด" แบบไหนทิ้งไปบ้าง และตัดด้วยวิธีที่ต่างกันอย่างไร',
+ans:`<p><b>ข้อ A = 1/3 ส่วนข้อ B = 1/2 👦👧</b></p>
+<p>ครอบครัวที่มีลูก 2 คนมี 4 แบบเท่า ๆ กัน: <b>ชช, ชญ, ญช, ญญ</b></p>
+<p><b>ข้อ A:</b> เงื่อนไข "มีลูกชายอย่างน้อย 1 คน" ตัดแค่ ญญ ทิ้ง เหลือ ชช, ชญ, ญช สามแบบที่โอกาสเท่ากัน มีแบบเดียวที่เป็นชายทั้งคู่ → <b>1/3</b></p>
+<p><b>ข้อ B:</b> เราไม่ได้รู้แค่ว่า "มีลูกชายสักคน" แต่ได้เห็นเด็กคนหนึ่งที่สุ่มมาเปิดประตูเป็นชาย ครอบครัว ชช มีโอกาสส่งเด็กชายมาเปิดประตู 100% ขณะที่ ชญ หรือ ญช มีโอกาสแค่ 50% น้ำหนักของ ชช จึงเพิ่มเป็นสองเท่า → (1) / (1 + ½ + ½) = <b>1/2</b></p>
+<p>หัวใจของโจทย์: ความน่าจะเป็นไม่ได้ขึ้นกับแค่ "ข้อมูลที่รู้" แต่ขึ้นกับ <b>กระบวนการที่ทำให้เราได้ข้อมูลนั้นมา</b> ด้วย นี่คือ <b>Boy or Girl paradox</b> ซึ่งนักคณิตศาสตร์ยังถกเถียงเรื่องการตีความโจทย์กันอยู่จนทุกวันนี้ 🧮</p>`}
+,
+{id:51,lv:'hs',emo:'💸',title:'เงิน 10 บาทที่หายไปจากโรงแรม',teaser:'สามเพื่อนจ่ายค่าห้องคนละ 90 รวมเป็น 270 บวกเงินที่พนักงานเก็บไว้ 20 ได้ 290 แล้วอีก 10 บาทหายไปไหน?',
+intro:'เพื่อนซี้สามคนไปเที่ยวต่างจังหวัด เข้าพักโรงแรมเล็ก ๆ ห้องรวมราคาคืนละ 300 บาท ทั้งสามจ่ายคนละ 100 บาทให้พนักงานต้อนรับ แล้วขึ้นห้องไปนอน',
+body:`<ul>
+<li><b>🧾 เจ้าของโรงแรม</b>กลับมาเห็นแล้วบอกว่า "คืนนี้มีโปรโมชัน ห้องนั้นราคาแค่ 250 บาท" จึงให้พนักงานยกกระเป๋าเอาเงิน 50 บาทไปคืนลูกค้า</li>
+<li><b>🤫 พนักงานยกกระเป๋า</b>คิดว่า 50 บาทแบ่งสามคนไม่ลงตัว จึงแอบเก็บไว้เอง 20 บาท แล้วคืนให้ลูกค้าคนละ 10 บาท</li>
+<li><b>🧮 สรุป</b>แต่ละคนจ่ายไปคนละ 100 − 10 = <b>90 บาท</b> สามคนรวมเป็น <b>270 บาท</b> บวกกับเงินที่พนักงานเก็บไว้ <b>20 บาท</b> ได้ <b>290 บาท</b></li>
+</ul>
+<p>"ตอนแรกเราจ่ายไป 300 บาทนี่นา แล้วอีก 10 บาทหายไปไหน?" ทั้งสามคนเถียงกันจนถึงเช้า</p>`,
+q:'เงิน 10 บาทหายไปไหน?',
+hint:'ลองตามว่าเงิน 270 บาทที่ลูกค้าจ่ายไปจริง ๆ ไปอยู่ที่ใครบ้าง แล้วถามตัวเองว่าการบวก 20 เข้าไปมีเหตุผลหรือเปล่า',
+ans:`<p><b>ไม่มีเงินหายไปเลย การคิดเลขแบบนั้นผิดตั้งแต่ต้น 🧮</b></p>
+<p>เงิน 270 บาทที่ลูกค้าจ่ายจริง ไปอยู่ที่ <b>โรงแรม 250 บาท + พนักงาน 20 บาท</b> เงิน 20 บาทของพนักงานจึงอยู่ใน 270 แล้ว การเอา 20 ไป "บวก" เพิ่มอีกจึงเป็นการนับซ้ำ ถ้าจะให้ครบ 300 ต้องบวกเงินที่ได้คืนมา: 270 + 30 (เงินทอน) = 300 พอดี</p>
+<p>บทเรียน: โจทย์แบบนี้หลอกด้วยการเรียงตัวเลขให้ดูเหมือนต้องบวกกัน ทั้งที่จริงต้องลบ</p>`},
+{id:52,lv:'hs',emo:'🧤',title:'ถุงมือในห้องมืด',teaser:'ไฟดับ ต้องหยิบถุงมือให้ได้หนึ่งคู่ที่ใส่ได้จริง ส่วนใหญ่ตอบว่า 3 ข้าง แต่คำตอบจริงมากกว่านั้นเยอะ',
+intro:'คืนหนึ่งฝนตกหนักจนไฟดับทั้งหอพัก ปั้นต้องรีบออกไปช่วยเพื่อนที่รถเสียกลางทาง อากาศหนาวมาก เขาคลำหาถุงมือในลิ้นชักที่มืดสนิท ไม่มีไฟฉาย โทรศัพท์แบตหมด',
+body:`<ul>
+<li><b>🧤 ในลิ้นชัก</b>มีถุงมือสีดำ 5 คู่ และสีขาว 5 คู่ รวม 20 ข้าง ปนกันมั่วไปหมด</li>
+<li><b>✋ ปัญหา</b>ถุงมือมีข้างซ้ายและข้างขวา ในความมืดสัมผัสแยกไม่ออก</li>
+<li><b>🎯 เป้าหมาย</b>ต้องได้ถุงมือ <b>สีเดียวกัน 1 คู่ ที่เป็นข้างซ้ายหนึ่งข้างและข้างขวาหนึ่งข้าง</b> แน่นอน 100%</li>
+</ul>
+<p>รูมเมตตะโกนจากเตียง "หยิบไป 3 ข้างก็พอแล้ว สีมีแค่สองสี ยังไงก็ต้องได้สีซ้ำ"</p>`,
+q:'ปั้นต้องหยิบถุงมืออย่างน้อยกี่ข้าง จึงมั่นใจได้แน่นอนว่าจะได้ถุงมือหนึ่งคู่ที่ใส่ได้จริง?',
+hint:'คิดถึงกรณีที่โชคร้ายที่สุด ถ้าหยิบได้แต่ข้างซ้ายไปเรื่อย ๆ จะหยิบได้มากที่สุดกี่ข้าง?',
+ans:`<p><b>ต้องหยิบ 11 ข้าง 🧤</b></p>
+<p>กรณีโชคร้ายที่สุดคือหยิบได้แต่ข้างซ้าย ซึ่งมีทั้งหมด 10 ข้าง (ดำ 5 ขาว 5) ต่อให้สีซ้ำกันก็ใส่ไม่ได้ ข้างที่ 11 จึงต้องเป็นข้างขวาแน่นอน และไม่ว่าจะเป็นสีอะไร ก็มีข้างซ้ายสีเดียวกันรออยู่แล้วในมือ</p>
+<p>คำตอบ "3 ข้าง" ใช้ได้กับถุงเท้าที่ไม่มีซ้ายขวา แต่ถุงมือมีมิติที่สองที่ซ่อนอยู่ ✋</p>`},
+{id:53,lv:'hs',emo:'🪷',title:'ผักตบชวาในอ่างเก็บน้ำ',teaser:'ผักตบชวาเพิ่มเป็นสองเท่าทุกวัน ใช้ 30 วันจะคลุมเต็มอ่าง เจ้าหน้าที่บอกว่า "รอให้คลุมครึ่งอ่างก่อนค่อยกำจัด"',
+intro:'อ่างเก็บน้ำประจำหมู่บ้านเริ่มมีผักตบชวาลอยอยู่ไม่กี่ต้น นักวิชาการประมงเตือนว่าผักตบชวาพันธุ์นี้ขยายพื้นที่ปกคลุมเป็น <b>สองเท่าทุกวัน</b> และถ้าปล่อยไว้ จะคลุมเต็มอ่างภายใน 30 วันพอดี ทำให้ปลาขาดออกซิเจนตายทั้งอ่าง',
+body:`<ul>
+<li><b>👨‍🌾 ผู้ใหญ่บ้าน</b>"ไม่ต้องรีบ ตอนนี้ยังเล็กนิดเดียว รอให้คลุมสักครึ่งอ่างค่อยเกณฑ์ชาวบ้านมาช่วยกันเก็บ ครึ่งอ่างยังมีเวลาอีกตั้งครึ่งเดือน"</li>
+<li><b>🛶 กำลังคน</b>ชาวบ้านต้องใช้เวลาอย่างน้อย 3 วันในการเก็บผักตบชวาออกให้หมดอ่าง</li>
+<li><b>📆 วันนี้</b>คือวันที่ 1 ที่เริ่มนับ</li>
+</ul>`,
+q:'ผักตบชวาจะคลุมครึ่งอ่างในวันที่เท่าไร และแผนของผู้ใหญ่บ้านมีปัญหาอะไร?',
+hint:'ถ้าวันที่ 30 คลุมเต็มอ่าง และเพิ่มเป็นสองเท่าทุกวัน วันก่อนหน้านั้นคลุมอยู่เท่าไร?',
+ans:`<p><b>ผักตบชวาคลุมครึ่งอ่างในวันที่ 29 เหลือเวลาแค่ 1 วันก่อนเต็มอ่าง 😱</b></p>
+<p>เพราะเพิ่มเป็นสองเท่าทุกวัน วันที่ 29 จึงคลุมอยู่ครึ่งหนึ่งของวันที่ 30 วันที่ 28 คลุม 1/4 และวันที่ 27 คลุมแค่ 1/8 ซึ่งยังดูน้อยจนไม่มีใครตกใจ</p>
+<p>ชาวบ้านต้องใช้เวลา 3 วัน จึงต้องเริ่มอย่างช้าที่สุดวันที่ 27 ตอนที่ผักตบชวาคลุมแค่ 12.5% ถ้ารอถึงครึ่งอ่าง ก็สายเกินไปแล้ว</p>
+<p>บทเรียน: สมองมนุษย์คิดแบบเส้นตรงเก่ง แต่ประเมิน <b>การเติบโตแบบเอกซ์โพเนนเชียล</b> ต่ำเกินจริงเสมอ เหมือนการระบาดของโรคหรือดอกเบี้ยทบต้น 📈</p>`},
+{id:54,lv:'hs',emo:'⚗️',title:'ข้อความสุดท้ายในห้องแล็บเคมี',teaser:'ศาสตราจารย์เคมีถูกทำร้ายในห้องแล็บ ก่อนหมดสติเขาเอื้อมหยิบขวดสารเคมีสองขวดจากชั้นมาวางเรียงกัน',
+intro:'สามทุ่มคืนหนึ่ง ศาสตราจารย์วีระ ถูกพบหมดสติในห้องแล็บเคมี มีรอยถูกตีที่ศีรษะ เขารอดชีวิตแต่ยังไม่ฟื้น กล้องวงจรปิดหน้าตึกบันทึกว่าคืนนั้นมีนักศึกษาแลกเปลี่ยนสามคนเข้าออกตึก',
+body:`<ul>
+<li><b>👩 ทีน่า</b>นักศึกษาปริญญาโทชาวอิตาลี เพิ่งมีเรื่องทะเลาะกับศาสตราจารย์เรื่องผลงานวิจัย</li>
+<li><b>👨 เควิน</b>นักศึกษาปริญญาเอกชาวแคนาดา เคยถูกศาสตราจารย์ตำหนิกลางห้องประชุม</li>
+<li><b>🧑 แฮร์รี</b>ผู้ช่วยวิจัยชาวอังกฤษ ติดหนี้ศาสตราจารย์เป็นเงินก้อนใหญ่</li>
+</ul>
+<p>ในที่เกิดเหตุ มือของศาสตราจารย์อยู่ใกล้ชั้นวางตัวอย่างธาตุที่เรียงตามตารางธาตุ บนพื้นตรงหน้าเขามีขวดตัวอย่างสองขวดวางเรียงจากซ้ายไปขวาอย่างตั้งใจ</p>
+<blockquote>ขวดซ้าย: แท่งโลหะสีเงิน ป้าย <b>"Ti"</b> &nbsp;&nbsp; ขวดขวา: ก้อนโลหะแช่ในน้ำมัน ป้าย <b>"Na"</b></blockquote>
+<p>ตำรวจคิดว่าเป็นแค่ขวดที่ร่วงลงมาตอนต่อสู้ แต่ผู้ช่วยสอนวิชาเคมีที่ยืนดูอยู่ร้องเสียงหลง "นี่ไม่ใช่อุบัติเหตุครับ ท่านอาจารย์บอกชื่อคนร้ายไว้แล้ว!"</p>`,
+q:'ใครคือคนร้าย และศาสตราจารย์บอกชื่อไว้อย่างไร?',
+hint:'Ti กับ Na คือสัญลักษณ์ธาตุอะไร? ลองอ่านต่อกันจากซ้ายไปขวาดู',
+ans:`<p><b>คนร้ายคือทีน่า (Tina) ⚗️</b></p>
+<p>สัญลักษณ์ธาตุ <b>Ti</b> (ไทเทเนียม) ต่อด้วย <b>Na</b> (โซเดียม) อ่านเรียงกันได้ว่า <b>"Ti·Na" = TINA</b> ศาสตราจารย์เคมีที่จำตารางธาตุได้ขึ้นใจ ใช้เวลาไม่กี่วินาทีก่อนหมดสติเลือกขวดที่สะกดชื่อคนร้ายได้พอดี และวางเรียงจากซ้ายไปขวาให้อ่านถูกลำดับ</p>
+<p>🤓 ลองเช็กชื่ออื่น: Kevin มีธาตุ K (โพแทสเซียม) แต่ไม่มีธาตุที่ใช้สะกด "evin" ส่วน Harry มี H แต่ไม่มีธาตุ "Ar" ต่อด้วย "ry" ได้ ชื่อเดียวที่สะกดด้วยสัญลักษณ์ธาตุสองตัวพอดีคือ Tina</p>`},
+{id:55,lv:'hs',emo:'🕰️',title:'นาฬิกาตีบอกเวลาในคฤหาสน์',teaser:'นาฬิกาตีบอกหกโมงใช้เวลา 5 วินาที ตอนเที่ยงคืนตีสิบสองครั้งจะใช้เวลากี่วินาที? ข้อแก้ตัวของพ่อบ้านขึ้นอยู่กับคำตอบนี้',
+intro:'คืนหนึ่งในคฤหาสน์เก่า แจกันราคาแพงถูกขโมยไปจากห้องโถงช่วงเที่ยงคืน พ่อบ้านอ้างว่าตอนนั้นเขาอยู่ในห้องเก็บไวน์ใต้ดิน และใช้นาฬิกาตั้งพื้นเรือนใหญ่เป็นข้อแก้ตัว',
+body:`<ul>
+<li><b>🕕 ข้อเท็จจริง</b>นาฬิกาตั้งพื้นในห้องโถงตีบอกเวลาเป็นจังหวะสม่ำเสมอ ตอนหกโมงเย็น ตีหกครั้ง จากเสียงแรกถึงเสียงสุดท้ายใช้เวลา <b>5 วินาทีพอดี</b> (จับเวลาแล้ว)</li>
+<li><b>🗣️ พ่อบ้าน</b>"ตอนเที่ยงคืนผมยืนเช็ดแก้วอยู่ในห้องโถง นับเสียงนาฬิกาตีจนครบ 12 ครั้ง พอเสียงสุดท้ายดังผมก็เดินออกไปห้องใต้ดินทันที นาฬิกาตีหกครั้งใช้ 5 วินาที ตีสิบสองครั้งก็ต้อง 10 วินาที ผมจึงออกจากห้องโถงไปตั้งแต่วินาทีที่ 10 แล้ว"</li>
+<li><b>📹 กล้องวงจรปิด</b>จับภาพมือของคนร้ายหยิบแจกันในห้องโถงได้ที่ <b>10.5 วินาที</b> หลังเสียงตีครั้งแรก แต่ไม่เห็นหน้า ในห้องโถงช่วงนั้นมีคนอยู่คนเดียว</li>
+<li><b>👔 พ่อบ้าน</b>"คนร้ายในกล้องหยิบแจกันตอนผมออกไปแล้วครึ่งวินาที ไม่ใช่ผมแน่นอนครับ"</li>
+</ul>`,
+q:'เที่ยงคืนนาฬิกาตี 12 ครั้งใช้เวลากี่วินาที และข้อแก้ตัวของพ่อบ้านเชื่อได้ไหม?',
+hint:'5 วินาทีของการตี 6 ครั้ง คือเวลาของ "ช่องว่าง" ระหว่างเสียงตีกี่ช่อง?',
+ans:`<p><b>ตี 12 ครั้งใช้เวลา 11 วินาที ไม่ใช่ 10 วินาที ข้อแก้ตัวของพ่อบ้านจึงมัดตัวเขาเอง ⏰</b></p>
+<p>ตี 6 ครั้งมีช่องว่างระหว่างเสียงตี <b>5 ช่อง</b> ใช้เวลา 5 วินาที แต่ละช่องยาว 1 วินาที ตี 12 ครั้งมีช่องว่าง <b>11 ช่อง</b> เสียงตีครั้งสุดท้ายจึงดังที่วินาทีที่ <b>11</b></p>
+<p>พ่อบ้านยืนยันเองว่าอยู่ในห้องโถงจนได้ยินเสียงตีครั้งที่ 12 แปลว่าที่วินาทีที่ 10.5 เขา <b>ยังอยู่ในห้องโถง</b> และกล้องบอกว่าในห้องโถงตอนนั้นมีคนอยู่คนเดียว คนที่หยิบแจกันจึงเป็นพ่อบ้านเอง เขาคิดเลขผิดตอนแต่งข้อแก้ตัว 🕵️</p>
+<p>บทเรียนแบบเดียวกับ "ปักเสาทุก 1 เมตร ระยะ 10 เมตร ต้องใช้เสากี่ต้น" (11 ต้น) เรียกว่า <b>fencepost error</b></p>`},
+{id:56,lv:'hs',emo:'🚂',title:'นกพิราบกับรถไฟสองขบวน',teaser:'รถไฟสองขบวนวิ่งเข้าหากัน นกพิราบบินกลับไปกลับมาระหว่างหัวรถไฟจนกว่ารถไฟจะชนกัน นกบินไปไกลเท่าไร?',
+intro:'ในการแข่งขันตอบปัญหาคณิตศาสตร์ของมหาวิทยาลัย คำถามข้อสุดท้ายชิงรางวัลใหญ่ดูยากมาก ผู้เข้าแข่งขันส่วนใหญ่รีบคว้ากระดาษมาคำนวณอนุกรมยาวเหยียด แต่มีคนหนึ่งตอบได้ภายในห้าวินาที',
+body:`<ul>
+<li><b>🚆 รถไฟสองขบวน</b>อยู่บนรางเดียวกัน ห่างกัน <b>100 กิโลเมตร</b> วิ่งเข้าหากัน ขบวนละ <b>50 กม./ชม.</b> ด้วยความเร็วคงที่</li>
+<li><b>🕊️ นกพิราบ</b>เริ่มบินจากหัวรถไฟขบวนหนึ่ง ด้วยความเร็ว <b>75 กม./ชม.</b> ไปหาอีกขบวน พอถึงก็กลับตัวทันทีบินกลับมาหาขบวนแรก แล้วบินกลับไปกลับมาเรื่อย ๆ โดยไม่เสียเวลากลับตัว</li>
+<li><b>💥 จุดจบ</b>นกบินไปมาจนกระทั่งรถไฟสองขบวนมาเจอกัน (สมมติว่านกบินหนีทัน)</li>
+</ul>`,
+q:'นกพิราบบินไปเป็นระยะทางรวมทั้งหมดกี่กิโลเมตร?',
+hint:'อย่าคำนวณทีละรอบ ลองถามคำถามที่ง่ายกว่า: รถไฟใช้เวลากี่ชั่วโมงจึงจะมาเจอกัน? ตลอดเวลานั้นนกทำอะไรอยู่?',
+ans:`<p><b>75 กิโลเมตร 🕊️</b></p>
+<p>รถไฟเข้าหากันด้วยความเร็วรวม 100 กม./ชม. ระยะ 100 กม. จึงใช้เวลา <b>1 ชั่วโมง</b> ตลอด 1 ชั่วโมงนั้น นกบินไม่หยุดด้วยความเร็ว 75 กม./ชม. จึงบินไปได้ <b>75 กม.</b></p>
+<p>🤓 มีเรื่องเล่าว่าเมื่อมีคนถามโจทย์นี้กับ <b>จอห์น ฟอน นอยมันน์</b> เขาตอบได้ทันที คนถามบอกว่า "คนส่วนใหญ่พยายามหาผลรวมอนุกรมอนันต์" ฟอน นอยมันน์ทำหน้างงแล้วตอบว่า "ผมก็หาผลรวมอนุกรมอนันต์นั่นแหละ"</p>`},
+{id:57,lv:'hs',emo:'🍷',title:'ไวน์หนึ่งช้อน น้ำหนึ่งช้อน',teaser:'ตักไวน์ใส่น้ำหนึ่งช้อน คนให้เข้ากัน แล้วตักกลับมาหนึ่งช้อน ไวน์ในน้ำกับน้ำในไวน์ อะไรมากกว่ากัน?',
+intro:'ในงานเลี้ยงไวน์ของสมาคมศิษย์เก่า มีชายสูงอายุคนหนึ่งตั้งโจทย์ท้าทายผู้มาร่วมงาน ใครตอบถูกพร้อมเหตุผลจะได้ไวน์ขวดแพงที่สุดในงานกลับบ้าน',
+body:`<ul>
+<li><b>🍷 แก้ว A</b>มีไวน์แดง 200 มิลลิลิตร</li>
+<li><b>💧 แก้ว B</b>มีน้ำเปล่า 200 มิลลิลิตร</li>
+<li><b>🥄 ขั้นที่ 1</b>ตักไวน์จากแก้ว A หนึ่งช้อนพูน ๆ ใส่ลงในแก้ว B แล้วคนให้เข้ากัน</li>
+<li><b>🥄 ขั้นที่ 2</b>ตักของเหลวจากแก้ว B ด้วยช้อนเดิมในปริมาตรเท่าเดิม ใส่กลับลงไปในแก้ว A</li>
+</ul>
+<p><b>คำถาม:</b> สุดท้ายแล้ว ปริมาณ <b>ไวน์ในแก้ว B</b> กับปริมาณ <b>น้ำในแก้ว A</b> อะไรมากกว่ากัน?</p>
+<p>คนส่วนใหญ่ตอบว่า "ไวน์ในน้ำมากกว่า เพราะช้อนแรกเป็นไวน์ล้วน ส่วนช้อนที่สองเป็นน้ำผสมไวน์"</p>`,
+q:'ไวน์ในแก้ว B กับน้ำในแก้ว A อะไรมากกว่ากัน?',
+hint:'สุดท้ายแก้วทั้งสองมีของเหลวเท่ากับตอนเริ่มต้น (200 มล.) ถ้าแก้ว A เสียไวน์ไปจำนวนหนึ่ง อะไรเข้ามาแทนที่?',
+ans:`<p><b>เท่ากันพอดี ไม่ว่าจะคนให้เข้ากันดีหรือไม่ก็ตาม 🍷💧</b></p>
+<p>หลังทำเสร็จ แก้ว A ยังมีของเหลว 200 มล. เท่าเดิม ถ้าไวน์ในแก้ว A หายไป x มล. (ไปอยู่ในแก้ว B) ช่องว่าง x มล. นั้นต้องถูกเติมด้วยน้ำพอดี ไวน์ที่อยู่ในแก้ว B จึงเท่ากับน้ำที่อยู่ในแก้ว A เสมอ</p>
+<p>บทเรียน: บางทีการนั่งคำนวณสัดส่วนละเอียดยิบ แพ้การมองภาพรวมว่า <b>อะไรคงที่</b> (หลักอนุรักษ์ปริมาณ)</p>`},
+{id:58,lv:'hs',emo:'🌍',title:'เชือกรอบโลกยาวขึ้นหนึ่งเมตร',teaser:'เอาเชือกพันรอบเส้นศูนย์สูตรโลกให้แนบสนิท แล้วต่อเชือกเพิ่มแค่ 1 เมตร ช่องว่างใต้เชือกจะสูงพอให้แมวลอดได้ไหม?',
+intro:'ในวงสนทนาหลังเลิกเรียน พี่ปีสี่ตั้งเดิมพันกับน้องปีหนึ่งว่า ใครแพ้ต้องเลี้ยงชานมไข่มุกทั้งกลุ่ม โจทย์ฟังดูเหมือนคำตอบชัดเจนจนน้องรีบตกลงทันที',
+body:`<ul>
+<li><b>🌍 ขั้นที่ 1</b>สมมติเอาเชือกพันรอบโลกตามเส้นศูนย์สูตรให้แนบสนิทกับพื้นผิว (เส้นรอบวงราว 40,075 กิโลเมตร) สมมติว่าพื้นผิวโลกเรียบเป็นทรงกลม</li>
+<li><b>➕ ขั้นที่ 2</b>ต่อเชือกให้ยาวขึ้นแค่ <b>1 เมตร</b> แล้วยกเชือกขึ้นให้ลอยห่างจากพื้นเท่ากันทุกจุดรอบโลก</li>
+<li><b>🐈 คำถามเดิมพัน</b>ช่องว่างระหว่างพื้นกับเชือกจะสูงพอให้แมวมุดลอดได้ไหม?</li>
+</ul>
+<p>น้องปีหนึ่งหัวเราะ "เชือกยาวสี่หมื่นกิโล เพิ่มหนึ่งเมตร มันก็ลอยขึ้นมาไม่ถึงเส้นผมหรอกพี่"</p>`,
+q:'เชือกจะลอยห่างจากพื้นประมาณเท่าไร? แล้วถ้าทำแบบเดียวกันกับลูกฟุตบอล จะต่างกันไหม?',
+hint:'เส้นรอบวงวงกลมคือ 2πr ถ้าเส้นรอบวงเพิ่มขึ้น 1 เมตร รัศมีเพิ่มขึ้นเท่าไร? สังเกตว่าคำตอบขึ้นกับขนาดของโลกหรือเปล่า',
+ans:`<p><b>เชือกลอยสูงขึ้นประมาณ 16 เซนติเมตร แมวลอดได้สบาย 🐈 และได้คำตอบเท่ากันทั้งโลกและลูกฟุตบอล</b></p>
+<p>ถ้าเส้นรอบวงเพิ่มขึ้น ΔC รัศมีจะเพิ่มขึ้น Δr = ΔC / 2π = 1 / (2 × 3.1416) ≈ <b>0.159 เมตร</b></p>
+<p>สังเกตว่าในสูตรไม่มีรัศมีเดิมของโลกเลย ไม่ว่าจะพันรอบโลก รอบดวงอาทิตย์ หรือรอบลูกฟุตบอล การต่อเชือกเพิ่ม 1 เมตร ก็ทำให้เชือกลอยสูงขึ้น ~16 ซม. เท่ากันหมด น้องปีหนึ่งต้องเลี้ยงชานมแล้ว 🧋</p>`},
+{id:59,lv:'hs',emo:'🧨',title:'สายชนวนสองเส้นกับ 45 นาที',teaser:'สายชนวนแต่ละเส้นไหม้หมดใน 60 นาที แต่ไหม้เร็วไม่เท่ากันตลอดเส้น ต้องจับเวลา 45 นาทีพอดีโดยไม่มีนาฬิกา',
+intro:'หน่วยกู้ภัยในถ้ำลึกต้องส่งสัญญาณให้ทีมบนพื้นดินเปิดประตูระบายน้ำในอีก 45 นาทีพอดี แต่วิทยุเสีย นาฬิกาทุกเรือนจมน้ำพังหมด สิ่งที่เหลืออยู่คือไฟแช็กหนึ่งอัน กับสายชนวนสองเส้น',
+body:`<ul>
+<li><b>🧵 สายชนวน</b>แต่ละเส้น ถ้าจุดไฟที่ปลายข้างหนึ่ง จะไหม้หมดใน <b>60 นาทีพอดี</b></li>
+<li><b>⚠️ ปัญหา</b>สายชนวนทำมาไม่สม่ำเสมอ บางช่วงไหม้เร็วมาก บางช่วงไหม้ช้ามาก ครึ่งเส้นจึง <b>ไม่จำเป็นต้อง</b> ไหม้ใน 30 นาที</li>
+<li><b>🚫 ข้อห้าม</b>ห้ามวัด ห้ามพับ ห้ามตัดแบ่ง เพราะไม่รู้ว่าช่วงไหนไหม้เร็วหรือช้า</li>
+<li><b>🔥 ที่ทำได้</b>จุดไฟที่ปลายข้างใดก็ได้ จะจุดหลายปลายพร้อมกันก็ได้ และจุดเพิ่มเมื่อไรก็ได้</li>
+</ul>`,
+q:'จะจับเวลา 45 นาทีพอดีได้อย่างไร?',
+hint:'ถ้าจุดไฟทั้งสองปลายของสายเส้นเดียวพร้อมกัน ไฟจากสองทางจะมาเจอกันตอนไหน? (ต่อให้ไหม้ไม่สม่ำเสมอก็ตาม)',
+ans:`<p><b>จุดเส้น A ทั้งสองปลาย และจุดเส้น B ปลายเดียวพร้อมกัน 🔥</b></p>
+<p><b>นาทีที่ 0:</b> จุดเส้น A ทั้งสองปลายพร้อมกัน และจุดเส้น B ที่ปลายข้างเดียว</p>
+<p><b>นาทีที่ 30:</b> เส้น A ไหม้หมด เพราะไฟสองทางช่วยกันเผา ไม่ว่าจะไหม้สม่ำเสมอหรือไม่ ไฟสองหัวจะมาพบกันที่ครึ่งหนึ่งของ "เวลา" เสมอ ตอนนี้เส้น B เหลือส่วนที่ต้องใช้เวลาเผาอีก 30 นาที → <b>จุดไฟที่ปลายอีกข้างของเส้น B ทันที</b></p>
+<p><b>นาทีที่ 45:</b> เส้น B ที่เหลือ 30 นาที ถูกเผาจากสองทาง จึงหมดใน 15 นาที → ครบ <b>45 นาทีพอดี</b> ✅</p>`},
+{id:60,lv:'hs',emo:'🛤️',title:'ทางแยกกับยามสองคน',teaser:'ทางแยกสองทาง ทางหนึ่งไปเมืองทองคำ อีกทางไปหุบเหวมรณะ มียามสองคน คนหนึ่งพูดจริงเสมอ อีกคนโกหกเสมอ ถามได้แค่คำถามเดียว',
+intro:'นักเดินทางคนหนึ่งเดินป่ามาถึงทางแยกที่มีประตูสองบาน บานหนึ่งพาไปสู่เมืองทองคำที่เขาตามหามาทั้งชีวิต อีกบานพาไปสู่หุบเหวที่ไม่มีใครกลับมา หน้าประตูมียามยืนเฝ้าอยู่สองคน หน้าตาเหมือนกันราวกับฝาแฝด',
+body:`<ul>
+<li><b>😇 ยามคนหนึ่ง</b>พูดความจริงเสมอ</li>
+<li><b>😈 ยามอีกคน</b>โกหกเสมอ</li>
+<li><b>❓ ไม่มีใครรู้</b>ว่าคนไหนเป็นคนไหน แต่ยามทั้งสองรู้ว่าอีกคนเป็นแบบไหน และรู้ว่าประตูไหนไปที่ไหน</li>
+<li><b>☝️ กติกา</b>นักเดินทางถามคำถามได้ <b>เพียงคำถามเดียว</b> กับยาม <b>คนเดียว</b> และยามตอบได้แค่ชี้ประตู</li>
+</ul>
+<p>นักเดินทางคิดอยู่นาน แล้วเดินไปหายามคนซ้ายซึ่งเขาเลือกแบบสุ่ม ถามคำถามหนึ่ง ได้รับคำตอบ แล้วเดินผ่านประตูไปถึงเมืองทองคำอย่างปลอดภัย</p>`,
+q:'นักเดินทางถามคำถามว่าอะไร และทำอย่างไรกับคำตอบ?',
+hint:'ถ้าถามตรง ๆ คุณไม่รู้ว่าคำตอบเชื่อได้ไหม ลองถามคำถามที่บังคับให้คำตอบต้องผ่าน "ทั้งคนจริงและคนโกหก" อย่างละครั้ง',
+ans:`<p><b>ถามว่า "ถ้าฉันถามยามอีกคนว่าประตูไหนไปเมืองทองคำ เขาจะชี้ประตูไหน?" แล้วเดินเข้าประตูตรงข้าม 🚪</b></p>
+<p><b>ถ้าถามคนพูดจริง:</b> เขาจะบอกตามความจริงว่าคนโกหกจะชี้ไปประตูผิด → ได้คำตอบเป็นประตูผิด</p>
+<p><b>ถ้าถามคนโกหก:</b> คนพูดจริงจะชี้ประตูถูก แต่คนโกหกจะโกหกว่าเขาชี้อีกบาน → ได้คำตอบเป็นประตูผิดเหมือนกัน</p>
+<p>ไม่ว่าถามใคร คำตอบจะ <b>ผ่านคนโกหกหนึ่งครั้งเสมอ</b> จึงชี้ประตูผิดทุกครั้ง นักเดินทางแค่เดินเข้าประตูที่ไม่ได้ถูกชี้</p>
+<p>🤓 อีกคำถามที่ใช้ได้: "ถ้าฉันถามคุณว่าประตูไหนไปเมืองทองคำ คุณจะชี้ประตูไหน?" คนโกหกจะต้องโกหกซ้อนสองชั้น ผลคือชี้ประตูที่ถูก</p>`},
+{id:61,lv:'hs',emo:'🎂',title:'วันเกิดชนกันในห้องเรียน',teaser:'ห้องเรียนมี 30 คน อาจารย์ท้าเดิมพันว่ามีคนเกิดวันเดียวกันอย่างน้อยหนึ่งคู่ นักศึกษาคิดว่าอาจารย์เสียเปรียบมาก',
+intro:'คาบแรกของวิชาสถิติ อาจารย์เดินเข้าห้องที่มีนักศึกษา 30 คน แล้วตั้งเดิมพันว่า "ถ้าในห้องนี้มีคนเกิดวันเดือนเดียวกันอย่างน้อยหนึ่งคู่ ทั้งห้องต้องส่งการบ้านเพิ่ม ถ้าไม่มี ครูยกเลิกควิซแรกให้"',
+body:`<ul>
+<li><b>🗳️ นักศึกษาส่วนใหญ่</b>"รับเดิมพันเลย! ปีหนึ่งมี 365 วัน เรามีแค่ 30 คน โอกาสชนกันก็แค่ประมาณ 30/365 ไม่ถึง 10% หรอก"</li>
+<li><b>📋 สมมติฐาน</b>ไม่มีฝาแฝด ไม่นับ 29 กุมภาพันธ์ และแต่ละวันมีโอกาสเป็นวันเกิดเท่า ๆ กัน</li>
+<li><b>😏 อาจารย์</b>ยิ้มแล้วบอกว่า "ครูทำเดิมพันนี้ทุกปี และชนะเกือบทุกปี"</li>
+</ul>`,
+q:'โอกาสที่ห้องเรียน 30 คนจะมีคนเกิดวันเดียวกันอย่างน้อยหนึ่งคู่ประมาณเท่าไร และต้องมีกี่คนโอกาสจึงจะเกิน 50%?',
+hint:'อย่าคิดแค่ว่า "มีใครเกิดวันเดียวกับฉันไหม" แต่คิดว่ามี "คู่" ทั้งหมดกี่คู่ในห้อง แล้วลองคำนวณโอกาสที่ "ไม่มีใครชนกันเลย" แทน',
+ans:`<p><b>ห้อง 30 คน มีโอกาสชนกันประมาณ 70% และแค่ 23 คน โอกาสก็เกิน 50% แล้ว 🎂</b></p>
+<p>คำนวณโอกาสที่ <b>ไม่มีใครเกิดวันเดียวกันเลย</b>: คนแรกเกิดวันไหนก็ได้ คนที่สองต้องไม่ชนคนแรก (364/365) คนที่สามต้องไม่ชนสองคนแรก (363/365) ไปเรื่อย ๆ</p>
+<p>P(ไม่ชน) = 365/365 × 364/365 × ... × 336/365 ≈ 0.29 → P(ชน) ≈ <b>0.71</b></p>
+<p>ที่สัญชาตญาณผิด เพราะเราคิดถึงตัวเองคนเดียว (29 คู่) แต่จริง ๆ ห้อง 30 คนมีคู่ที่เป็นไปได้ถึง 30×29/2 = <b>435 คู่</b> นี่คือ <b>Birthday paradox</b> ซึ่งเป็นหลักการเดียวกับการโจมตีระบบรักษาความปลอดภัยแบบ "birthday attack" ในวิทยาการคอมพิวเตอร์ด้วย 🔐</p>`},
+{id:62,lv:'hs',emo:'📦',title:'กล่องผลไม้ที่ติดป้ายผิดทุกกล่อง',teaser:'กล่องสามใบติดป้ายแอปเปิล ส้ม และผสม ทุกป้ายผิดหมด หยิบผลไม้แค่ลูกเดียวก็ต้องแก้ป้ายให้ถูกทั้งสามกล่อง',
+intro:'โกดังผลไม้ส่งกล่องสามใบมาที่ร้านของป้าจันทร์ ทุกกล่องปิดผนึกทึบมองไม่เห็นข้างใน คนส่งของโทรมาสารภาพว่า "ขอโทษครับป้า เด็กใหม่ติดป้ายผิดทั้งสามกล่องเลย ไม่มีกล่องไหนถูกสักกล่อง"',
+body:`<ul>
+<li><b>🍎 กล่องที่ 1</b>ติดป้าย "แอปเปิล"</li>
+<li><b>🍊 กล่องที่ 2</b>ติดป้าย "ส้ม"</li>
+<li><b>🍎🍊 กล่องที่ 3</b>ติดป้าย "ผสม" (แอปเปิลและส้ม)</li>
+<li><b>⚠️ ความจริง</b>ในสามกล่องนี้ มีกล่องแอปเปิลล้วน ส้มล้วน และผสม อย่างละหนึ่งกล่อง แต่ป้ายผิดหมด</li>
+<li><b>☝️ กติกา</b>ป้าจันทร์ล้วงมือเข้าไปในกล่องได้ <b>กล่องเดียว</b> หยิบผลไม้ออกมาได้ <b>ลูกเดียว</b> โดยไม่มองเข้าไปในกล่อง</li>
+</ul>`,
+q:'ป้าจันทร์ควรหยิบผลไม้จากกล่องไหน และจะแก้ป้ายทั้งสามกล่องได้อย่างไร?',
+hint:'กล่องไหนที่ผลไม้ลูกเดียวบอกความจริงทั้งกล่องได้? นึกถึงกล่องที่ป้ายบอกว่ามีสองอย่าง แต่ความจริงต้องไม่ใช่',
+ans:`<p><b>หยิบจากกล่องที่ติดป้าย "ผสม" 📦</b></p>
+<p>เพราะป้ายผิดแน่นอน กล่อง "ผสม" จึงต้องเป็นผลไม้ล้วนชนิดเดียว ลูกที่หยิบออกมาบอกได้ทันทีว่าทั้งกล่องเป็นอะไร</p>
+<p><b>ถ้าได้แอปเปิล:</b> กล่อง "ผสม" คือแอปเปิล → กล่องป้าย "ส้ม" ต้องไม่ใช่ส้ม และแอปเปิลมีเจ้าของแล้ว จึงเป็น <b>ผสม</b> → กล่องป้าย "แอปเปิล" จึงเป็น <b>ส้ม</b></p>
+<p><b>ถ้าได้ส้ม:</b> กล่อง "ผสม" คือส้ม → กล่องป้าย "แอปเปิล" ต้องเป็น <b>ผสม</b> → กล่องป้าย "ส้ม" จึงเป็น <b>แอปเปิล</b></p>
+<p>ถ้าเลือกหยิบจากกล่องอื่น เช่นกล่องป้าย "แอปเปิล" แล้วได้ส้ม จะไม่รู้ว่ากล่องนั้นเป็นส้มล้วนหรือผสม</p>`},
+{id:63,lv:'hs',emo:'🐛',title:'หนอนเจาะสารานุกรม',teaser:'หนอนกินหนังสือเจาะจากหน้าแรกของเล่ม 1 ไปจนถึงหน้าสุดท้ายของเล่ม 3 ใคร ๆ ก็ตอบ 17 ซม. แต่คำตอบจริงคือแค่ 7',
+intro:'บรรณารักษ์ห้องสมุดโบราณพบว่า สารานุกรมชุดสามเล่มบนชั้นถูกหนอนกินหนังสือเจาะเป็นรูยาวต่อเนื่อง หนอนเริ่มเจาะจากหน้าแรกของเล่ม 1 และเจาะตรงไปเรื่อย ๆ จนทะลุถึงหน้าสุดท้ายของเล่ม 3 แล้วหยุด',
+body:`<ul>
+<li><b>📚 การจัดเรียง</b>หนังสือตั้งเรียงบนชั้นตามปกติ หันสันออกหาคนดู เรียงเล่ม 1, 2, 3 จากซ้ายไปขวา</li>
+<li><b>📏 ความหนาเนื้อกระดาษ</b>แต่ละเล่มส่วนที่เป็นหน้ากระดาษหนา <b>5 ซม.</b></li>
+<li><b>📕 ปก</b>ปกหน้าและปกหลังของแต่ละเล่มหนา <b>0.5 ซม.</b></li>
+<li><b>📖 ภาษา</b>เป็นหนังสือที่เปิดจากซ้ายไปขวาแบบหนังสือทั่วไป (ปกหน้าอยู่ทางขวามือเมื่อเปิดอ่าน)</li>
+</ul>
+<p>ผู้ช่วยบรรณารักษ์คำนวณทันที "สามเล่ม เล่มละ 6 ซม. รวม 18 ลบปกด้านนอกสุดสองข้าง ได้ 17 ซม." แต่บรรณารักษ์ส่ายหน้า</p>`,
+q:'หนอนเจาะเป็นระยะทางรวมเท่าไร?',
+hint:'หยิบหนังสือจริงมาตั้งบนชั้นแบบหันสันออก แล้วดูว่าหน้าแรกของหนังสืออยู่ทางซ้ายหรือขวาของเล่ม',
+ans:`<p><b>7 เซนติเมตร 🐛</b></p>
+<p>เมื่อตั้งหนังสือหันสันออกหาเรา <b>ปกหน้าและหน้าแรกจะอยู่ทางขวาของเล่ม</b> และ <b>หน้าสุดท้ายจะอยู่ทางซ้าย</b> หน้าแรกของเล่ม 1 จึงอยู่ติดกับเล่ม 2 และหน้าสุดท้ายของเล่ม 3 ก็อยู่ติดกับเล่ม 2 เช่นกัน</p>
+<p>หนอนจึงเจาะผ่านแค่: ปกหน้าเล่ม 1 (0.5) + เล่ม 2 ทั้งเล่ม (0.5 + 5 + 0.5) + ปกหลังเล่ม 3 (0.5) = <b>7 ซม.</b></p>
+<p>มันแทบไม่ได้กินเนื้อหาของเล่ม 1 และเล่ม 3 เลยสักหน้า 😆</p>`},
+{id:64,lv:'hs',emo:'🐄',title:'มรดกวัว 17 ตัว',teaser:'พ่อเฒ่าแบ่งวัว 17 ตัวให้ลูกสามคน เป็นสัดส่วน 1/2, 1/3 และ 1/9 ไม่มีใครยอมผ่าวัว แล้วผู้เฒ่าคนหนึ่งก็ยืมวัวมาช่วย',
+intro:'ในหมู่บ้านชนบทแห่งหนึ่ง พ่อเฒ่าเสียชีวิตทิ้งวัวไว้ 17 ตัว พินัยกรรมเขียนไว้ว่า ลูกคนโตได้ครึ่งหนึ่ง ลูกคนกลางได้หนึ่งในสาม และลูกคนเล็กได้หนึ่งในเก้า ลูกทั้งสามทะเลาะกันหนัก เพราะ 17 หารด้วย 2, 3 หรือ 9 ไม่ลงตัวสักตัว',
+body:`<ul>
+<li><b>👨 ลูกคนโต (1/2)</b>ได้ 8.5 ตัว ต้องผ่าวัว ไม่มีใครยอม</li>
+<li><b>👦 ลูกคนกลาง (1/3)</b>ได้ 5.67 ตัว</li>
+<li><b>🧒 ลูกคนเล็ก (1/9)</b>ได้ 1.89 ตัว</li>
+<li><b>🧓 ผู้เฒ่าผู้รู้</b>ขี่วัวของตัวเองมาที่บ้าน แล้วบอกว่า "ข้าจะยกวัวของข้าให้ยืมหนึ่งตัว เอาไปแบ่งตามพินัยกรรมเลย"</li>
+</ul>
+<p>ลูกทั้งสามแบ่งวัวกันจนพอใจทุกคน ได้วัวเป็นตัวเต็ม ๆ และได้มากกว่าที่คำนวณไว้แต่แรกด้วย จากนั้นผู้เฒ่าก็ขี่วัวของตัวเองกลับบ้าน ไม่ได้เสียอะไรเลย</p>`,
+q:'แต่ละคนได้วัวกี่ตัว ผู้เฒ่าได้วัวคืนได้อย่างไร และความลับของพินัยกรรมนี้คืออะไร?',
+hint:'รวมเศษส่วน 1/2 + 1/3 + 1/9 ดูก่อน ได้ครบหนึ่งพอดีหรือเปล่า?',
+ans:`<p><b>เมื่อมีวัว 18 ตัว: คนโตได้ 9 คนกลางได้ 6 คนเล็กได้ 2 รวม 17 ตัว เหลือ 1 ตัวคืนผู้เฒ่า 🐄</b></p>
+<p>ความลับคือ 1/2 + 1/3 + 1/9 = 9/18 + 6/18 + 2/18 = <b>17/18</b> ไม่ใช่ 1 พินัยกรรมของพ่อแบ่งวัวไม่หมดตั้งแต่ต้น ยังเหลือเศษ 1/18 ที่ไม่มีเจ้าของ</p>
+<p>พอยืมวัวมาหนึ่งตัวเป็น 18 ตัว ทุกสัดส่วนจึงหารลงตัว และผลรวม 17/18 ของ 18 ก็คือ 17 ตัวพอดี วัวตัวที่ 18 จึงเหลือคืนผู้เฒ่า ลูกแต่ละคนได้มากกว่าการคำนวณจาก 17 ตัวเล็กน้อย เพราะได้ส่วนแบ่งของเศษ 1/18 ที่ไม่มีใครถูกกำหนดให้ไปด้วย</p>`},
+{id:65,lv:'hs',emo:'🏝️',title:'เกาะคนจริงและคนโกหก',teaser:'บนเกาะแห่งหนึ่ง ทุกคนพูดจริงเสมอหรือโกหกเสมอ คุณเจอชาวเกาะสามคน ได้ยินแค่สองประโยค แต่ระบุได้ครบทุกคน',
+intro:'นักมานุษยวิทยาคนหนึ่งเดินทางไปยังเกาะลึกลับที่มีชาวเกาะสองเผ่า เผ่าหนึ่ง <b>พูดความจริงเสมอ</b> อีกเผ่า <b>โกหกเสมอ</b> ทั้งสองเผ่าหน้าตาแต่งกายเหมือนกันทุกอย่าง เขาเดินมาเจอชาวเกาะสามคนชื่อ อโณ บุญมา และเจริญ นั่งอยู่ใต้ต้นมะพร้าว',
+body:`<p>นักมานุษยวิทยาถามว่า "พวกคุณเป็นเผ่าไหนกันบ้าง?"</p>
+<ul>
+<li><b>🧔 อโณ</b>"พวกเราทั้งสามคนเป็นคนโกหก"</li>
+<li><b>👴 บุญมา</b>"ในพวกเราสามคน มีคนพูดจริงอยู่หนึ่งคนพอดี"</li>
+<li><b>🧑 เจริญ</b>นั่งเคี้ยวหมากเงียบ ๆ ไม่พูดอะไรเลย</li>
+</ul>`,
+q:'ใครเป็นคนพูดจริง และใครเป็นคนโกหก?',
+hint:'เริ่มที่อโณ คนพูดจริงจะพูดประโยค "เราทุกคนเป็นคนโกหก" ได้ไหม?',
+ans:`<p><b>บุญมาพูดจริง ส่วนอโณและเจริญเป็นคนโกหก 🏝️</b></p>
+<p><b>อโณ:</b> ถ้าอโณพูดจริง เขาก็ต้องเป็นคนโกหกตามที่พูด ขัดแย้งกันเอง → อโณเป็น <b>คนโกหก</b> และประโยคของเขาเป็นเท็จ แปลว่า <b>มีคนพูดจริงอย่างน้อยหนึ่งคน</b> ในบุญมาหรือเจริญ</p>
+<p><b>ถ้าบุญมาโกหก:</b> คนพูดจริงต้องเป็นเจริญคนเดียว แต่แบบนั้น "มีคนพูดจริงหนึ่งคนพอดี" ก็กลายเป็นความจริง บุญมาจะโกหกไม่ได้ → ขัดแย้ง</p>
+<p><b>ดังนั้นบุญมาพูดจริง:</b> มีคนพูดจริงหนึ่งคนพอดี ซึ่งคือบุญมาเอง → <b>เจริญเป็นคนโกหก</b> ทั้งที่ไม่ได้พูดอะไรเลย 🤐</p>`},
+{id:66,lv:'un',emo:'👁️',title:'เกาะแห่งดวงตาสีฟ้า',teaser:'ผู้มาเยือนพูดประโยคเดียวที่ทุกคนรู้อยู่แล้ว แต่ 100 คืนต่อมา ชาวเกาะตาสีฟ้าทั้ง 100 คนออกจากเกาะพร้อมกัน',
+intro:'บนเกาะห่างไกลแห่งหนึ่ง มีชาวเกาะ 200 คน ตาสีฟ้า 100 คน ตาสีน้ำตาล 100 คน แต่ไม่มีใครรู้สีตาของตัวเอง เพราะบนเกาะไม่มีกระจก ไม่มีผิวน้ำสะท้อน และมีกฎเหล็กห้ามพูดถึงสีตาเด็ดขาด',
+body:`<ul>
+<li><b>⛴️ กฎของเกาะ</b>ทุกเที่ยงคืนมีเรือข้ามฟาก ใครที่ <b>รู้แน่นอน</b> ว่าตัวเองมีตาสีอะไร ต้องขึ้นเรือออกจากเกาะในคืนนั้นทันที</li>
+<li><b>🧠 ชาวเกาะ</b>ทุกคนเป็นนักตรรกะที่สมบูรณ์แบบ ทุกคนเห็นสีตาของคนอื่นทุกคน ทุกคนรู้ว่าคนอื่นก็ฉลาดเท่าตัวเอง และไม่มีใครพยายามโกง</li>
+<li><b>🧙 วันหนึ่ง</b>ผู้มาเยือนที่ทุกคนเชื่อถือ ยืนพูดต่อหน้าชาวเกาะทุกคนพร้อมกันเพียงครั้งเดียวว่า</li>
+</ul>
+<blockquote>"ฉันเห็นคนตาสีฟ้าอย่างน้อยหนึ่งคนบนเกาะนี้"</blockquote>
+<p>ทุกคนรู้อยู่แล้วว่ามีคนตาสีฟ้า (เพราะเห็นตั้ง 99 หรือ 100 คน) แต่หลังจากวันนั้น สิ่งที่น่าทึ่งก็เกิดขึ้น</p>`,
+q:'จะเกิดอะไรขึ้นหลังจากนั้น ใครออกจากเกาะ คืนที่เท่าไร และผู้มาเยือนให้ข้อมูลใหม่อะไรที่ทุกคน "ยังไม่รู้"?',
+hint:'เริ่มคิดจากเกาะที่มีคนตาฟ้าแค่ 1 คน เขาจะรู้ตัวคืนไหน? แล้วถ้ามี 2 คน แต่ละคนจะคิดอย่างไรเมื่อเห็นว่าอีกคนไม่ได้ออกไปในคืนแรก?',
+ans:`<p><b>ชาวเกาะตาสีฟ้าทั้ง 100 คนจะออกจากเกาะพร้อมกันในคืนที่ 100 👁️</b></p>
+<p><b>ถ้ามีคนตาฟ้า 1 คน:</b> เขาไม่เห็นใครตาฟ้าเลย จึงรู้ทันทีว่าคนที่ผู้มาเยือนพูดถึงคือตัวเอง → ออกคืนที่ 1</p>
+<p><b>ถ้ามี 2 คน (A กับ B):</b> A เห็น B ตาฟ้า และคิดว่า "ถ้าฉันไม่ได้ตาฟ้า B จะต้องออกคืนแรก" พอคืนแรก B ไม่ออก A จึงรู้ว่าตัวเองตาฟ้าด้วย B ก็คิดแบบเดียวกัน → ทั้งคู่ออกคืนที่ 2</p>
+<p><b>ใช้การอุปนัยต่อไป:</b> ถ้ามีคนตาฟ้า n คน ทุกคนจะออกพร้อมกันคืนที่ n คนตาฟ้าแต่ละคนเห็นคนตาฟ้า 99 คน และรอดูว่าพวกนั้นจะออกคืนที่ 99 ไหม พอไม่ออก ก็รู้ว่าตัวเองคือคนที่ 100 ส่วนคนตาน้ำตาลเห็นคนตาฟ้า 100 คนออกไปคืนที่ 100 จึงรู้ว่าตัวเองไม่ใช่ตาฟ้า (แต่ก็ยังไม่รู้ว่าตัวเองตาสีอะไร เพราะอาจเป็นสีอื่นก็ได้)</p>
+<p><b>ข้อมูลใหม่ที่ผู้มาเยือนให้:</b> ไม่ใช่ "มีคนตาฟ้า" แต่คือการทำให้ข้อนี้เป็น <b>common knowledge</b> คือทุกคนรู้ ทุกคนรู้ว่าทุกคนรู้ ทุกคนรู้ว่าทุกคนรู้ว่าทุกคนรู้... ซ้อนลึกไปไม่สิ้นสุด และเริ่มนาฬิกานับคืนให้ทุกคนพร้อมกัน 🧠</p>`},
+{id:67,lv:'un',emo:'🏴‍☠️',title:'โจรสลัดห้าคนกับทองร้อยเหรียญ',teaser:'โจรสลัดห้าคนแบ่งทอง 100 เหรียญ ถ้าข้อเสนอไม่ผ่าน คนเสนอจะถูกโยนลงทะเล กัปตันกลับได้ไปถึง 98 เหรียญ',
+intro:'เรือโจรสลัดปล้นได้ทองคำ 100 เหรียญ ลูกเรือห้าคนเรียงตามอาวุโสจาก กัปตัน A, B, C, D และ E ซึ่งอายุน้อยที่สุด พวกเขาใช้กฎการแบ่งสมบัติแบบโบราณ',
+body:`<ul>
+<li><b>📜 กฎ</b>คนที่อาวุโสที่สุดเสนอวิธีแบ่งทอง ทุกคน (รวมคนเสนอ) โหวต ถ้าได้เสียงเห็นด้วย <b>อย่างน้อยครึ่งหนึ่ง</b> ข้อเสนอผ่าน ถ้าไม่ถึงครึ่ง คนเสนอจะถูกโยนลงทะเล แล้วคนที่อาวุโสรองลงมาเสนอแทน</li>
+<li><b>🧠 นิสัยโจรสลัด</b>ทุกคนฉลาดสุดขีดและมีเหตุผลสมบูรณ์แบบ สิ่งสำคัญที่สุดคือ (1) เอาชีวิตรอด (2) ได้ทองมากที่สุด (3) ถ้าได้ทองเท่ากัน ชอบโยนคนอื่นลงทะเลมากกว่า</li>
+<li><b>🪙 ทอง</b>แบ่งได้เป็นเหรียญเต็มเท่านั้น ห้ามตัดเหรียญ</li>
+<li><b>🤝 ไม่มีการสมคบ</b>ไม่มีใครเชื่อสัญญาใต้โต๊ะของใคร ทุกคนตัดสินใจจากข้อเสนอตรงหน้าเท่านั้น</li>
+</ul>
+<p>ลูกเรือส่วนใหญ่คิดว่ากัปตันต้องแบ่งให้ทุกคนเท่า ๆ กันถึงจะรอด แต่กัปตันกลับยื่นข้อเสนอที่ทำให้ทุกคนอึ้ง และผ่านการโหวต</p>`,
+q:'กัปตัน A ควรเสนอแบ่งทองอย่างไร เพื่อให้ได้ทองมากที่สุดและรอดชีวิต?',
+hint:'คิดย้อนจากหลังไปหน้า ถ้าเหลือแค่ D กับ E จะเกิดอะไรขึ้น? แล้วถ้ามี C, D, E ล่ะ C ต้องซื้อเสียงใครถึงจะถูกที่สุด?',
+ans:`<p><b>A เสนอ: A 98, B 0, C 1, D 0, E 1 และข้อเสนอผ่าน 🏴‍☠️</b></p>
+<p>คิดย้อนกลับ (backward induction):</p>
+<p><b>เหลือ D, E:</b> D โหวตให้ตัวเองได้ครึ่งหนึ่งพอดี จึงผ่าน → <b>D 100, E 0</b></p>
+<p><b>เหลือ C, D, E:</b> C ต้องการ 2 เสียง E รู้ว่าถ้า C ตกน้ำตัวเองจะได้ 0 จึงยอมรับแค่ 1 เหรียญ → <b>C 99, D 0, E 1</b></p>
+<p><b>เหลือ B, C, D, E:</b> B ต้องการ 2 จาก 4 เสียง (รวมตัวเอง) D ได้ 0 ในรอบถัดไป จึงยอมรับ 1 เหรียญ → <b>B 99, C 0, D 1, E 0</b></p>
+<p><b>ครบห้าคน:</b> A ต้องการ 3 จาก 5 เสียง C และ E จะได้ 0 ถ้า B เป็นคนเสนอ จึงยอมรับแค่ 1 เหรียญคนละเหรียญ → <b>A 98, B 0, C 1, D 0, E 1</b> เสียงเห็นด้วย A, C, E = 3 ผ่าน ✅</p>
+<p>บทเรียนจากทฤษฎีเกม: อำนาจต่อรองไม่ได้มาจากความยุติธรรม แต่มาจาก <b>ทางเลือกที่ดีที่สุดของแต่ละคนถ้าข้อตกลงล้ม</b></p>`},
+{id:68,lv:'un',emo:'🍾',title:'ไวน์พิษหนึ่งขวดในพันขวด',teaser:'พระราชาจะจัดงานเลี้ยงพรุ่งนี้ มีไวน์ 1,000 ขวด หนึ่งขวดมียาพิษ ใช้นักโทษ 10 คนชิม ต้องหาขวดพิษให้เจอภายในวันเดียว',
+intro:'สายลับรายงานว่า หนึ่งในไวน์ 1,000 ขวดในห้องเก็บไวน์ของพระราชาถูกใส่ยาพิษ แต่ไม่รู้ว่าขวดไหน งานเลี้ยงใหญ่จะเริ่มในอีก 25 ชั่วโมง พระราชาไม่อยากทิ้งไวน์ล้ำค่าทั้งหมด',
+body:`<ul>
+<li><b>☠️ ยาพิษ</b>ออกฤทธิ์รุนแรงแม้หยดเดียว แต่จะแสดงอาการหลังดื่มประมาณ <b>24 ชั่วโมงพอดี</b> ก่อนหน้านั้นไม่มีอาการใด ๆ</li>
+<li><b>👥 ผู้ทดสอบ</b>มีนักโทษประหารที่อาสาชิมไวน์แลกกับการลดโทษ <b>10 คน</b></li>
+<li><b>⏳ เวลา</b>มีเวลาให้ชิมได้ <b>รอบเดียว</b> เพราะต้องรอดูผล 24 ชั่วโมง</li>
+<li><b>🍷 ทำได้</b>แต่ละคนจะชิมไวน์กี่ขวดก็ได้ และไวน์ขวดหนึ่งจะให้หลายคนชิมก็ได้</li>
+</ul>
+<p>องครักษ์บอกว่า "นักโทษ 10 คน คนละขวด ก็ทดสอบได้แค่ 10 ขวดพ่ะย่ะค่ะ" แต่นักคณิตศาสตร์ประจำราชสำนักยิ้มแล้วบอกว่า "ข้าทดสอบได้ถึง 1,024 ขวด"</p>`,
+q:'นักคณิตศาสตร์วางแผนให้นักโทษ 10 คนชิมไวน์อย่างไร จึงระบุขวดพิษได้แน่นอน?',
+hint:'นักโทษแต่ละคนให้ผลได้ 2 แบบ: ตายหรือไม่ตาย สิบคนให้ผลรวมได้กี่แบบ? ลองนึกถึงเลขฐานสอง',
+ans:`<p><b>ใช้เลขฐานสอง: ให้นักโทษแต่ละคนแทน "หลัก" หนึ่งหลักของหมายเลขขวด 🍾</b></p>
+<p>เขียนหมายเลขขวด 1–1,000 เป็นเลขฐานสอง 10 หลัก เช่น ขวดที่ 5 = 0000000101 นักโทษคนที่ k ชิมทุกขวดที่หลักที่ k เป็นเลข 1 (ขวดที่ 5 จึงถูกชิมโดยนักโทษคนที่ 1 และคนที่ 3)</p>
+<p>หลัง 24 ชั่วโมง ดูว่าใครแสดงอาการ แล้วเขียนเป็นเลขฐานสอง (แสดงอาการ = 1, ไม่แสดง = 0) ตัวเลขที่ได้คือ <b>หมายเลขขวดพิษพอดี</b> เช่น ถ้าคนที่ 1, 3 และ 10 แสดงอาการ = 1000000101 = ขวดที่ <b>517</b></p>
+<p>นักโทษ 10 คนให้ผลได้ 2¹⁰ = <b>1,024 แบบ</b> จึงแยกได้ถึง 1,024 ขวด นี่คือหลักการเดียวกับ <b>การเข้ารหัสข้อมูลแบบไบนารี</b> และ group testing ที่ใช้ตรวจโรคแบบรวมตัวอย่าง (pooled testing) 🧬</p>`},
+{id:69,lv:'un',emo:'🥚',title:'ไข่สองฟองกับตึก 100 ชั้น',teaser:'มีไข่ 2 ฟอง ต้องหาชั้นสูงสุดที่ทิ้งไข่แล้วไม่แตก ในตึก 100 ชั้น โดยทิ้งให้น้อยครั้งที่สุดในกรณีแย่ที่สุด',
+intro:'บริษัทบรรจุภัณฑ์คิดค้นไข่เคลือบพิเศษที่ทนแรงกระแทก วิศวกรต้องทดสอบว่าทิ้งจากชั้นสูงสุดชั้นไหนของตึก 100 ชั้นแล้วไข่ยังไม่แตก แต่ไข่ต้นแบบมีแค่ 2 ฟอง และแต่ละครั้งที่ทิ้งต้องเดินขึ้นลงบันไดเพราะลิฟต์เสีย',
+body:`<ul>
+<li><b>🥚 ไข่</b>มี 2 ฟองเหมือนกันทุกประการ ถ้าทิ้งแล้วไม่แตก นำกลับมาใช้ซ้ำได้ ถ้าแตกแล้วใช้ไม่ได้อีก</li>
+<li><b>🏢 ตึก</b>ถ้าไข่แตกที่ชั้นหนึ่ง ชั้นที่สูงกว่าก็ต้องแตก ถ้าไม่แตกที่ชั้นหนึ่ง ชั้นที่ต่ำกว่าก็ไม่แตก อาจแตกตั้งแต่ชั้น 1 หรือไม่แตกเลยถึงชั้น 100 ก็ได้</li>
+<li><b>🎯 เป้าหมาย</b>รู้ชั้นสูงสุดที่ปลอดภัยแน่นอน โดยจำนวนครั้งที่ทิ้ง <b>ในกรณีแย่ที่สุด</b> น้อยที่สุด</li>
+</ul>
+<p>วิศวกรหนุ่มเสนอ: "ทิ้งทุก 10 ชั้น 10, 20, 30... พอแตกค่อยไล่ทีละชั้นจากชั้นก่อนหน้า กรณีแย่สุด 19 ครั้ง" หัวหน้าบอกว่า "ยังลดได้อีก"</p>`,
+q:'จำนวนครั้งที่ทิ้งน้อยที่สุดในกรณีแย่ที่สุดคือกี่ครั้ง และต้องทิ้งที่ชั้นไหนบ้าง?',
+hint:'แผนทิ้งทุก 10 ชั้นเสียเปรียบเพราะยิ่งขึ้นสูง ยิ่งใช้ครั้งไปเยอะแล้ว ลองให้ระยะห่างแต่ละช่วง "ลดลงทีละหนึ่ง" เพื่อให้กรณีแย่ที่สุดเท่ากันทุกช่วง',
+ans:`<p><b>14 ครั้ง 🥚</b></p>
+<p>ให้ไข่ฟองแรกเริ่มที่ชั้น n แล้วกระโดดขึ้นทีละ n−1, n−2, ... เพื่อให้ไม่ว่าแตกที่ช่วงไหน จำนวนครั้งรวมเท่ากันเสมอ ต้องการ n + (n−1) + ... + 1 ≥ 100 → n(n+1)/2 ≥ 100 → <b>n = 14</b></p>
+<p><b>ชั้นที่ทิ้งไข่ฟองแรก:</b> 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100</p>
+<p>ถ้าแตกที่ชั้น 14 ใช้ไข่ฟองที่สองไล่ชั้น 1–13 รวมไม่เกิน 14 ครั้ง ถ้าแตกที่ชั้น 27 ไล่ชั้น 15–26 (12 ครั้ง) รวม 2 + 12 = 14 ครั้ง ทุกช่วงจะได้ไม่เกิน 14 ครั้ง</p>
+<p>โจทย์นี้เป็นคำถามสัมภาษณ์งานยอดนิยมของบริษัทเทคโนโลยี และเป็นตัวอย่างคลาสสิกของ <b>dynamic programming</b> 💻</p>`},
+{id:70,lv:'un',emo:'🛫',title:'บินจากโตเกียวเพื่อฆ่าเมื่อวาน',teaser:'ผู้ต้องสงสัยมีบอร์ดดิ้งพาสยืนยันว่าเขาขึ้นเครื่องที่โตเกียวตอนสามทุ่มของวันเกิดเหตุ แต่ฆาตกรรมเกิดที่ฮาวายตอนสองทุ่มของวันเดียวกัน',
+intro:'มหาเศรษฐีชาวญี่ปุ่นถูกฆาตกรรมในวิลลาริมทะเลที่โฮโนลูลู ฮาวาย คืนวันที่ 10 ตุลาคม ประมาณ 20:00 น. ตามเวลาท้องถิ่น ผู้ต้องสงสัยหลักคือหุ้นส่วนธุรกิจ ซึ่งมีข้อแก้ตัวที่ฟังดูแน่นหนาที่สุดในโลก',
+body:`<ul>
+<li><b>🎫 บอร์ดดิ้งพาส</b>ผู้ต้องสงสัยขึ้นเครื่องบินที่สนามบินฮาเนดะ โตเกียว เที่ยวบินออกเวลา <b>21:00 น. วันที่ 10 ตุลาคม</b> (เวลาญี่ปุ่น) กล้องสนามบินยืนยันว่าเขาอยู่บนเครื่องจริง</li>
+<li><b>🗣️ ทนาย</b>"ลูกความผมยังอยู่ที่โตเกียวตอนสามทุ่มของวันที่ 10 การฆาตกรรมเกิดตอนสองทุ่มของวันที่ 10 ที่ฮาวาย เขาจะไปฆ่าคนได้อย่างไร เขาจะย้อนเวลาได้หรือ?"</li>
+<li><b>⏱️ เที่ยวบิน</b>ใช้เวลาบินโตเกียว–โฮโนลูลูราว 7 ชั่วโมง</li>
+<li><b>🌐 ข้อมูลเขตเวลา</b>ญี่ปุ่นใช้เวลา UTC+9 ส่วนฮาวายใช้เวลา UTC−10</li>
+<li><b>🚕 แท็กซี่</b>คนขับแท็กซี่จำได้ว่ารับผู้โดยสารหน้าตาเหมือนผู้ต้องสงสัยจากสนามบินโฮโนลูลู "ตอนสาย ๆ" ไปส่งแถววิลลา</li>
+</ul>`,
+q:'ผู้ต้องสงสัยที่ออกจากโตเกียวตอนสามทุ่ม ไปก่อเหตุที่ฮาวายตอนสองทุ่มของวันเดียวกันได้อย่างไร?',
+hint:'คำนวณเวลาออกเดินทางเป็นเวลา UTC บวกเวลาบิน 7 ชั่วโมง แล้วแปลงกลับเป็นเวลาฮาวาย การบินไปทางตะวันออกข้ามเส้นแบ่งเขตวันสากลทำให้เกิดอะไรขึ้นกับวันที่?',
+ans:`<p><b>เขาข้ามเส้นแบ่งเขตวันสากล (International Date Line) ไปทางตะวันออก จึงลงจอดที่ฮาวาย "เช้าของวันที่ 10" ก่อนเวลาที่เขาออกจากโตเกียวเสียอีก 🛬</b></p>
+<p>ออกเดินทาง 21:00 น. วันที่ 10 เวลาญี่ปุ่น (UTC+9) = 12:00 UTC วันที่ 10<br>บิน 7 ชั่วโมง → ถึง 19:00 UTC วันที่ 10<br>แปลงเป็นเวลาฮาวาย (UTC−10) = <b>09:00 น. วันที่ 10</b></p>
+<p>เขาลงจอดที่โฮโนลูลูตั้งแต่ 9 โมงเช้าวันที่ 10 ตามเวลาท้องถิ่น (ตรงกับที่แท็กซี่บอกว่ารับ "ตอนสาย ๆ") จึงมีเวลาเหลือเฟือถึง 11 ชั่วโมงก่อนเหตุฆาตกรรมตอน 20:00 น. ข้อแก้ตัวที่ดูเหมือนต้องย้อนเวลา กลับเป็นแค่การบินตามปกติ ✈️</p>`},
+{id:71,lv:'un',emo:'🪢',title:'ศพในบึงพรุที่ตำรวจปิดคดี',teaser:'คนตัดพีตพบศพชายมีเชือกรัดคอจมอยู่ในบึง ใบหน้าสงบเหมือนเพิ่งหลับไป ตำรวจสอบสวนไม่นานก็ปิดคดีโดยไม่ตามหาฆาตกรเลย',
+intro:'พฤษภาคม 1950 ที่ประเทศเดนมาร์ก สองพี่น้องกำลังขุดดินพีต (peat) จากบึงพรุมาใช้เป็นเชื้อเพลิง แล้วจอบก็กระทบกับใบหน้าของชายคนหนึ่ง ทั้งคู่ตกใจและรีบแจ้งตำรวจทันที เพราะเชื่อว่าเพิ่งพบเหยื่อฆาตกรรม',
+body:`<ul>
+<li><b>😴 สภาพศพ</b>ชายวัยผู้ใหญ่นอนขดตัวในท่าเหมือนคนหลับ ใบหน้าสงบ ผิวหนังสีน้ำตาลเข้ม มีตอหนวดสั้น ๆ บนคางให้เห็นชัดเจน รอยย่นบนหน้าผากยังอยู่ครบ</li>
+<li><b>🪢 ที่คอ</b>มีเชือกหนังสัตว์ถักแน่นผูกเป็นบ่วงรัดคอ บ่งบอกว่าถูกแขวนคอ</li>
+<li><b>👕 เครื่องแต่งกาย</b>สวมหมวกหนังแหลม และเข็มขัดหนัง นอกนั้นไม่มีเสื้อผ้า</li>
+<li><b>🥣 ผลชันสูตร</b>อาหารมื้อสุดท้ายในกระเพาะเป็นโจ๊กธัญพืช ทำจากข้าวบาร์เลย์ เมล็ดแฟลกซ์ และเมล็ดพืชป่าหลายชนิด</li>
+<li><b>🧪 บึงพรุ</b>น้ำในบึงเป็นกรดสูง เย็นจัด และแทบไม่มีออกซิเจน</li>
+<li><b>🔍 ไม่มีใคร</b>ในพื้นที่แจ้งคนหายที่ตรงกับลักษณะผู้ตาย</li>
+</ul>`,
+q:'ทำไมตำรวจจึงปิดคดีโดยไม่ตามหาฆาตกร?',
+hint:'อะไรในสภาพแวดล้อมของบึงพรุที่ทำให้ศพไม่เน่าเปื่อย? และถ้าศพไม่เน่า เราจะรู้ได้อย่างไรว่าเขาตายไปนานแค่ไหน?',
+ans:`<p><b>ชายคนนั้นเสียชีวิตไปแล้วประมาณ 2,400 ปี ฆาตกรก็ตายไปนานแล้วเช่นกัน 🪢</b></p>
+<p>เขาคือ <b>"Tollund Man"</b> มนุษย์บึงพรุ (bog body) ที่มีชีวิตอยู่ในยุคเหล็กตอนต้น ราว 400 ปีก่อนคริสตกาล การหาอายุด้วยคาร์บอนกัมมันตรังสียืนยันอายุในภายหลัง</p>
+<p>ศพรักษาสภาพได้ดีเยี่ยมเพราะบึงพรุมี <b>ความเป็นกรดสูง อุณหภูมิต่ำ และแทบไม่มีออกซิเจน</b> แบคทีเรียที่ย่อยสลายศพจึงทำงานไม่ได้ ขณะที่สารแทนนินและสารประกอบจากมอสสแฟกนัมทำหน้าที่เหมือน "ฟอกหนัง" ผิวหนังจึงเป็นสีน้ำตาลและคงรูปอยู่ได้หลายพันปี ส่วนกระดูกกลับถูกกรดละลายจนนิ่มลง</p>
+<p>นักโบราณคดีเชื่อว่าเขาอาจถูกแขวนคอเป็นเครื่องสังเวยตามพิธีกรรม แล้วถูกวางลงในบึงอย่างตั้งใจ ปัจจุบันศีรษะของเขาจัดแสดงอยู่ที่พิพิธภัณฑ์ซิลเคบอร์ก ประเทศเดนมาร์ก 🏛️</p>`},
+{id:72,lv:'un',emo:'🔒',title:'ห้องที่ล็อกจากด้านใน ชั้น 23',teaser:'ศพถูกแทงในห้องคอนโดที่คล้องโซ่และใส่กลอนจากด้านใน หน้าต่างเปิดไม่ได้ ไม่มีใครซ่อนอยู่ แต่นักสืบบอกว่าฆาตกรไม่เคยเข้าห้องนี้เลย',
+intro:'เช้าวันจันทร์ คอนโดหรูชั้น 23 ใจกลางสาทร แม่บ้านไขกุญแจห้องของคุณภาคิน วิศวกรหนุ่ม แต่ประตูเปิดได้แค่คืบเดียวเพราะโซ่คล้องอยู่ เธอเห็นเท้าของเขาแน่นิ่งอยู่บนพื้น จึงเรียก รปภ. มาตัดโซ่',
+body:`<ul>
+<li><b>🔐 ประตู</b>คล้องโซ่และลงกลอนจากด้านในทั้งสองชั้น ไม่มีร่องรอยงัดแงะ</li>
+<li><b>🪟 หน้าต่าง</b>เป็นกระจกบานตายของตึกสูง เปิดไม่ได้ ระเบียงไม่มี</li>
+<li><b>🔍 การค้น</b>ไม่มีใครซ่อนอยู่ในห้อง ไม่มีช่องลับ ไม่มีอาวุธในห้อง</li>
+<li><b>🩸 ศพ</b>มีบาดแผลถูกแทงหนึ่งแผลที่ช่องท้อง ศพนอนอยู่ห่างจากประตูแค่สองก้าว มือขวามีรอยเลือดเปื้อน และ <b>มีคราบเลือดจาง ๆ ที่กลอนประตูกับโซ่ด้านใน</b></li>
+<li><b>🧹 ทางเดินหน้าห้อง</b>พรมทางเดินเพิ่งถูกพนักงานทำความสะอาดตอนตีห้า แต่ช่างสังเกตพบจุดสีคล้ำเล็ก ๆ สองสามจุดตรงหน้าลิฟต์</li>
+<li><b>📹 กล้องลิฟต์</b>บันทึกว่าคุณภาคินขึ้นลิฟต์มาคนเดียวตอนตีหนึ่ง ยืนพิงผนังลิฟต์ ใช้มือกุมท้อง และ <b>ไม่มีใครตามขึ้นมาที่ชั้น 23 อีกเลย</b> จนถึงเช้า</li>
+</ul>`,
+q:'ฆาตกรทำให้ห้องถูกล็อกจากด้านในได้อย่างไร ทั้งที่ไม่เคยเข้าไปในห้อง?',
+hint:'ใครเป็นคนลงกลอนและคล้องโซ่? ดูคราบเลือดที่กลอนประตูและภาพในลิฟต์อีกครั้ง',
+ans:`<p><b>ผู้ตายถูกแทงที่อื่น แล้วกลับขึ้นมาห้องและล็อกประตูด้วยตัวเอง ก่อนจะทรุดลงเสียชีวิต 🔒</b></p>
+<p>คุณภาคินถูกแทงที่ชั้นล่าง (ลานจอดรถหรือนอกตึก) แต่บาดแผลที่ช่องท้องไม่ได้ทำให้หมดสติทันที คนที่ถูกแทงหลายรายยังเดินและทำอะไรได้อีกหลายนาที เขาตกใจกลัวคนร้ายจะตามมา จึงรีบขึ้นลิฟต์ (กล้องเห็นเขากุมท้อง) เข้าห้อง แล้ว <b>ลงกลอนและคล้องโซ่ด้วยมือที่เปื้อนเลือดของตัวเอง</b> เพื่อความปลอดภัย ก่อนจะทรุดลงห่างประตูแค่สองก้าวจากการเสียเลือด</p>
+<p>คราบเลือดบนกลอนประตู จุดเลือดหน้าลิฟต์ และการไม่มีอาวุธในห้อง ยืนยันเรื่องนี้ ห้องปิดตายจึงไม่ใช่กลลวงของฆาตกร แต่เป็นความพยายามเอาชีวิตรอดครั้งสุดท้ายของเหยื่อ ตำรวจต้องไปหาที่เกิดเหตุจริงที่ชั้นล่าง 🕵️</p>`},
+{id:73,lv:'un',emo:'🏓',title:'ปิงปองสามคน ใครแพ้เกมที่สอง',teaser:'สามคนเล่นปิงปองแบบผู้ชนะอยู่ต่อ คนหนึ่งเล่น 10 เกม คนหนึ่ง 15 คนหนึ่ง 17 จากแค่นี้ บอกได้ว่าใครแพ้เกมที่สอง',
+intro:'วันหยุดยาว อาร์ต บอม และเชน ไปเล่นปิงปองที่ชมรมทั้งวัน มีโต๊ะเดียว จึงใช้กติกา "ผู้ชนะอยู่ต่อ" คือแต่ละเกมมีคนเล่นสองคน ใครแพ้ต้องลงไปนั่งพัก ให้คนที่นั่งรออยู่ขึ้นมาเล่นกับผู้ชนะในเกมถัดไป',
+body:`<ul>
+<li><b>📋 จดสถิติตอนเย็น</b>อาร์ตลงเล่นทั้งหมด <b>10 เกม</b> บอมลงเล่น <b>15 เกม</b> เชนลงเล่น <b>17 เกม</b></li>
+<li><b>🏓 กติกา</b>ไม่มีเสมอ ทุกเกมมีผู้ชนะหนึ่งคน ทั้งวันไม่มีใครขอพักเอง</li>
+<li><b>❓ คำถามจากเพื่อน</b>"แล้วเกมที่สองใครแพ้?" ทั้งสามคนจำไม่ได้เลย และไม่มีใครจดผลรายเกมไว้</li>
+</ul>`,
+q:'ใครแพ้เกมที่สอง?',
+hint:'เริ่มจากหาว่าเล่นกันทั้งหมดกี่เกม (แต่ละเกมมี 2 คน) จากนั้นสังเกตว่ามีใครบ้างไหมที่ "นั่งพักสองเกมติดกัน" ได้',
+ans:`<p><b>อาร์ตแพ้เกมที่สอง 🏓</b></p>
+<p><b>จำนวนเกมทั้งหมด:</b> แต่ละเกมมีผู้เล่น 2 คน → (10 + 15 + 17) / 2 = <b>21 เกม</b></p>
+<p><b>อาร์ตนั่งพัก</b> 21 − 10 = <b>11 เกม</b></p>
+<p><b>ข้อสังเกตสำคัญ:</b> คนที่นั่งพักในเกมหนึ่งจะต้องได้ลงเล่นเกมถัดไปเสมอ จึงไม่มีใครนั่งพักสองเกมติดกันได้ ใน 21 เกม การนั่งพัก 11 ครั้งโดยไม่ติดกัน มีวิธีเดียวคือ <b>เกมที่ 1, 3, 5, ..., 21</b></p>
+<p>แปลว่าอาร์ตลงเล่นเกมที่ 2, 4, 6, ..., 20 และต้องนั่งพักในเกมถัดไปทุกครั้ง ซึ่งหมายความว่าเขา <b>แพ้ทุกเกมที่ลงเล่น</b> รวมถึงเกมที่ 2 ด้วย อาร์ตอาจต้องฝึกเพิ่มอีกหน่อย 😅</p>`},
+{id:74,lv:'un',emo:'⛰️',title:'พระธุดงค์กับยอดเขา',teaser:'พระธุดงค์เดินขึ้นเขาวันหนึ่ง เดินลงวันรุ่งขึ้น เส้นทางเดิม ความเร็วไม่เท่ากัน แวะพักตามใจ จะมีจุดไหนที่ท่านผ่านในเวลาเดียวกันของทั้งสองวันไหม?',
+intro:'พระธุดงค์รูปหนึ่งออกเดินจากวัดที่เชิงเขาตอนหกโมงเช้าตรง เดินขึ้นไปตามทางเดินแคบ ๆ ที่มีทางเดียว ท่านเดินบ้าง หยุดพักบ้าง นั่งสมาธิบ้าง ไม่มีจังหวะแน่นอน จนถึงกุฏิบนยอดเขาตอนหกโมงเย็นตรง และจำวัดอยู่บนนั้นคืนหนึ่ง',
+body:`<ul>
+<li><b>🌄 วันรุ่งขึ้น</b>ท่านออกเดินลงจากยอดเขาตอนหกโมงเช้าตรง ด้วยเส้นทางเดิมทุกประการ</li>
+<li><b>🚶 การเดินลง</b>เร็วกว่าตอนขึ้นมาก หยุดพักน้อยกว่า บางช่วงเดินช้า บางช่วงเดินเร็ว และถึงวัดที่เชิงเขาก่อนหกโมงเย็น</li>
+<li><b>❓ คำถาม</b>ลูกศิษย์ถามว่า "มีจุดใดจุดหนึ่งบนทางเดิน ที่หลวงพ่อเดินผ่าน <b>ในเวลาเดียวกันพอดีของทั้งสองวัน</b> หรือไม่?"</li>
+</ul>
+<p>ลูกศิษย์อีกคนเถียงว่า "ความเร็วไม่เท่ากัน พักไม่เท่ากัน เวลาก็ต่างกันทุกจุดแล้ว ไม่มีทางบังเอิญตรงกันหรอก"</p>`,
+q:'มีจุดแบบนั้นแน่นอนหรือไม่? พิสูจน์ได้อย่างไรโดยไม่ต้องรู้ความเร็วเลย?',
+hint:'ลองจินตนาการว่าทั้งสองวันเกิดขึ้น "พร้อมกัน" ในวันเดียว มีพระสองรูป รูปหนึ่งเดินขึ้นจากเชิงเขา อีกรูปเดินลงจากยอดเขา ออกเดินตอนหกโมงเช้าพร้อมกัน',
+ans:`<p><b>มีแน่นอน อย่างน้อยหนึ่งจุด ⛰️</b></p>
+<p>ให้นึกภาพว่าทั้งสองวันเกิดขึ้นพร้อมกัน: พระรูปที่หนึ่งเริ่มเดินขึ้นจากเชิงเขา และพระรูปที่สองเริ่มเดินลงจากยอดเขา ตอนหกโมงเช้าพร้อมกัน บนทางเดินเส้นเดียวกัน ไม่ว่าทั้งสองรูปจะเดินเร็วช้าหรือพักกี่ครั้ง ทั้งสองต้อง <b>เดินสวนกันที่จุดใดจุดหนึ่งอย่างแน่นอน</b> จุดที่สวนกันนั้นคือจุดที่หลวงพ่อผ่านในเวลาเดียวกันของทั้งสองวัน</p>
+<p>🤓 ในทางคณิตศาสตร์ นี่คือการใช้ <b>ทฤษฎีบทค่าระหว่างกลาง (Intermediate Value Theorem)</b> กับฟังก์ชันผลต่างตำแหน่งของสองวัน ซึ่งเริ่มต้นติดลบและจบเป็นบวก จึงต้องผ่านศูนย์สักจุด</p>`},
+{id:75,lv:'un',emo:'🤝',title:'งานเลี้ยงห้าคู่กับการจับมือ',teaser:'สามีภรรยาห้าคู่ในงานเลี้ยง ทุกคนบอกจำนวนครั้งที่จับมือไม่ซ้ำกันเลย แล้วภรรยาของเจ้าภาพจับมือไปกี่ครั้ง?',
+intro:'คุณธีรและภรรยาจัดงานเลี้ยงที่บ้าน เชิญสามีภรรยามาอีก 4 คู่ รวมเป็น 5 คู่ 10 คน เมื่อแขกมาถึง บางคนก็จับมือทักทายกัน บางคนก็ไม่ได้จับ',
+body:`<ul>
+<li><b>🚫 กติกาธรรมชาติ</b>ไม่มีใครจับมือกับตัวเอง ไม่มีใครจับมือกับคู่สมรสของตัวเอง และไม่มีคู่ไหนจับมือกันซ้ำสองครั้ง</li>
+<li><b>❓ ท้ายงาน</b>คุณธีรเดินถามทุกคนในงาน <b>ยกเว้นตัวเอง</b> (รวม 9 คน รวมภรรยาของเขาด้วย) ว่า "คืนนี้คุณจับมือไปกี่คน?"</li>
+<li><b>😮 ผลลัพธ์</b>ทั้ง 9 คนตอบเป็นตัวเลข <b>ไม่ซ้ำกันเลยสักคน</b></li>
+</ul>`,
+q:'ภรรยาของคุณธีรจับมือไปกี่คน?',
+hint:'แต่ละคนจับมือได้มากที่สุดกี่คน? ถ้าคำตอบ 9 คนไม่ซ้ำกันเลย ต้องเป็นเลขอะไรบ้าง? แล้วคนที่จับมือมากที่สุดกับคนที่ไม่ได้จับมือใครเลย มีความสัมพันธ์กันอย่างไร?',
+ans:`<p><b>ภรรยาของคุณธีรจับมือไป 4 คน 🤝</b></p>
+<p>แต่ละคนจับมือได้มากสุด 8 คน (10 คน ลบตัวเองและคู่สมรส) คำตอบ 9 คนที่ไม่ซ้ำกัน จึงต้องเป็น <b>0, 1, 2, ..., 8</b> ครบทุกตัว</p>
+<p><b>คนที่ตอบ 8</b> จับมือกับทุกคนยกเว้นคู่สมรส ดังนั้นคนเดียวที่ไม่ได้จับมือกับเขาคือคู่สมรสของเขา ซึ่งต้องเป็น <b>คนที่ตอบ 0</b> (เพราะคนอื่นทุกคนได้จับมือกับคนที่ตอบ 8 แล้วอย่างน้อยหนึ่งครั้ง) → คู่ 8–0 เป็นสามีภรรยากัน</p>
+<p>ตัดคู่นี้ออก แล้วลดจำนวนของทุกคนที่เหลือลงหนึ่ง (เพราะทุกคนจับมือกับคนที่ตอบ 8 ไปแล้วหนึ่งครั้ง) จะได้ปัญหาเดิมที่เล็กลง ทำซ้ำได้ว่า <b>7–1</b> เป็นคู่กัน, <b>6–2</b> เป็นคู่กัน, <b>5–3</b> เป็นคู่กัน</p>
+<p>เหลือคนที่ตอบ <b>4</b> คนเดียวที่ไม่มีคู่ในกลุ่มที่ถูกถาม คู่สมรสของเขาจึงต้องเป็นคนที่ไม่ได้ถูกถาม คือคุณธีรเอง → ภรรยาของคุณธีรจับมือ <b>4</b> คน (และคุณธีรก็จับมือ 4 คนเช่นกัน)</p>`},
+{id:76,lv:'un',emo:'🪙',title:'เหรียญร้อยเหรียญในความมืด',teaser:'ถูกปิดตา มีเหรียญ 100 เหรียญบนโต๊ะ หงายหัวอยู่ 10 เหรียญ ต้องแบ่งเป็นสองกองที่มีจำนวนหัวเท่ากัน โดยแยกด้วยการสัมผัสไม่ได้',
+intro:'การทดสอบรอบสุดท้ายเพื่อเข้าหน่วยข่าวกรอง ผู้สมัครถูกผ้าปิดตาแน่นหนา แล้วนั่งลงหน้าโต๊ะที่มีเหรียญ 100 เหรียญวางกระจายอยู่ ผู้คุมสอบบอกกติกาด้วยเสียงเรียบ ๆ',
+body:`<ul>
+<li><b>🪙 ข้อมูล</b>บนโต๊ะมีเหรียญ 100 เหรียญ หงายด้าน <b>หัว 10 เหรียญ</b> ที่เหลือ 90 เหรียญหงายด้าน <b>ก้อย</b></li>
+<li><b>🙈 ข้อจำกัด</b>ปิดตาตลอดเวลา และใช้นิ้วสัมผัสแยกหัวหรือก้อยไม่ได้ (เหรียญผิวเรียบสองด้าน)</li>
+<li><b>✋ ทำได้</b>เลื่อนเหรียญไปมา แบ่งกอง และพลิกเหรียญได้ตามใจ</li>
+<li><b>🎯 เป้าหมาย</b>แบ่งเหรียญเป็นสองกอง (ไม่จำเป็นต้องมีจำนวนเหรียญเท่ากัน) ให้ <b>จำนวนเหรียญที่หงายหัวในแต่ละกองเท่ากันพอดี</b></li>
+</ul>
+<p>ผู้สมัครคนก่อน ๆ พยายามแบ่งครึ่ง 50–50 แล้วภาวนา ทุกคนสอบตก</p>`,
+q:'ทำอย่างไรจึงจะได้สองกองที่มีจำนวนหัวเท่ากันแน่นอน?',
+hint:'ลองหยิบเหรียญออกมาจำนวนหนึ่งเป็นกองใหม่ ถ้ากองใหม่มีหัว k เหรียญ กองเดิมมีหัวกี่เหรียญ? แล้วถ้าพลิกทุกเหรียญในกองใหม่ล่ะ?',
+ans:`<p><b>หยิบเหรียญมา 10 เหรียญใดก็ได้เป็นกองใหม่ แล้วพลิกทุกเหรียญในกองนั้น 🪙</b></p>
+<p>สมมติกองใหม่ 10 เหรียญมีหัวอยู่ <b>k</b> เหรียญ (ไม่รู้ว่าเท่าไร) กองเดิม 90 เหรียญจะมีหัวเหลือ <b>10 − k</b> เหรียญ</p>
+<p>เมื่อพลิกทุกเหรียญในกองใหม่ หัว k เหรียญกลายเป็นก้อย และก้อย 10 − k เหรียญกลายเป็นหัว กองใหม่จึงมีหัว <b>10 − k</b> เหรียญ เท่ากับกองเดิมพอดี ✅</p>
+<p>ไม่ต้องรู้ค่า k เลย สิ่งเดียวที่ต้องรู้คือ "จำนวนหัวทั้งหมด" แล้วเลือกขนาดกองให้เท่ากับเลขนั้น นี่คือพลังของการคิดเชิง <b>invariant</b> 🧠</p>`},
+{id:77,lv:'un',emo:'💰',title:'ถุงเหรียญปลอมกับการชั่งครั้งเดียว',teaser:'เหรียญ 10 ถุง ถุงหนึ่งเป็นเหรียญปลอมทั้งถุง มีตาชั่งดิจิทัลที่ชั่งได้แค่ครั้งเดียว ต้องหาถุงปลอมให้เจอ',
+intro:'โรงกษาปณ์ส่งเหรียญทองมา 10 ถุง ถุงละหลายร้อยเหรียญ แต่ผู้ตรวจสอบพบว่ามีเครื่องจักรเครื่องหนึ่งทำงานผิดพลาด ผลิตเหรียญที่เบากว่ามาตรฐานออกมาเต็มถุงหนึ่งถุง',
+body:`<ul>
+<li><b>⚖️ น้ำหนัก</b>เหรียญแท้หนัก <b>10 กรัม</b> พอดี เหรียญปลอมหนัก <b>9 กรัม</b> พอดี</li>
+<li><b>💰 ถุงปลอม</b>มีเพียง <b>ถุงเดียว</b> ที่เป็นเหรียญปลอมทั้งถุง อีก 9 ถุงเป็นเหรียญแท้ทั้งหมด หน้าตาเหรียญเหมือนกันทุกประการ</li>
+<li><b>📟 ตาชั่ง</b>เป็นตาชั่งดิจิทัลที่แสดงตัวเลขน้ำหนักละเอียดเป็นกรัม แต่แบตเตอรี่ใกล้หมด ใช้ชั่งได้ <b>ครั้งเดียว</b> เท่านั้น</li>
+<li><b>✋ ทำได้</b>หยิบเหรียญจากถุงไหนกี่เหรียญก็ได้มาชั่งรวมกัน</li>
+</ul>`,
+q:'จะหาถุงเหรียญปลอมให้เจอด้วยการชั่งเพียงครั้งเดียวได้อย่างไร?',
+hint:'ถ้าหยิบจากทุกถุงจำนวนเท่ากัน จะรู้แค่ว่ามีเหรียญปลอม แต่ไม่รู้ว่ามาจากถุงไหน ลองหยิบจากแต่ละถุงด้วยจำนวนที่ต่างกัน',
+ans:`<p><b>หยิบจากถุงที่ 1 หนึ่งเหรียญ ถุงที่ 2 สองเหรียญ ไปจนถึงถุงที่ 10 สิบเหรียญ แล้วชั่งรวมกัน 💰</b></p>
+<p>รวมได้ 1 + 2 + ... + 10 = 55 เหรียญ ถ้าแท้ทั้งหมดจะหนัก <b>550 กรัม</b></p>
+<p>เหรียญปลอมแต่ละเหรียญทำให้น้ำหนักหายไป 1 กรัม ถ้าถุงที่ n เป็นถุงปลอม จะมีเหรียญปลอม n เหรียญ น้ำหนักจะหายไป n กรัมพอดี</p>
+<p>ดังนั้น <b>หมายเลขถุงปลอม = 550 − น้ำหนักที่ชั่งได้</b> เช่น ชั่งได้ 543 กรัม → ถุงที่ <b>7</b> คือถุงปลอม</p>
+<p>หัวใจคือการ "เข้ารหัส" แต่ละถุงด้วยจำนวนเหรียญที่ไม่ซ้ำกัน ให้ผลการชั่งครั้งเดียวบอกได้ว่ามาจากถุงไหน</p>`},
+{id:78,lv:'un',emo:'📊',title:'ใบเบิกเงินที่ตัวเลขสวยเกินไป',teaser:'ผู้ตรวจสอบบัญชีจับการโกงเงินได้โดยไม่ต้องดูใบเสร็จสักใบ แค่สังเกตว่า "เลขตัวแรก" ของยอดเงินกระจายตัวอย่างไร',
+intro:'บริษัทแห่งหนึ่งมีพนักงานฝ่ายจัดซื้อสองคน คือคุณอรกับคุณเอก ทั้งคู่ยื่นใบเบิกค่าใช้จ่ายคนละประมาณ 1,000 รายการต่อปี ยอดเงินมีตั้งแต่หลักสิบบาทไปจนถึงหลักล้านบาท ผู้ตรวจสอบบัญชีที่บริษัทจ้างมาไม่ได้เปิดดูใบเสร็จเลยสักใบ แต่ทำตารางสรุปเพียงตารางเดียว',
+body:`<p>ตารางนับ <b>"เลขหลักแรกสุด"</b> ของยอดเงินในใบเบิก (เช่น 1,850 บาท หลักแรกคือ 1 / 72 บาท หลักแรกคือ 7)</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px;background:#fffaee"><tr><th style="border:1px solid #d9c49a;padding:6px">เลขหลักแรก</th><th style="border:1px solid #d9c49a;padding:6px">1</th><th style="border:1px solid #d9c49a;padding:6px">2</th><th style="border:1px solid #d9c49a;padding:6px">3</th><th style="border:1px solid #d9c49a;padding:6px">4</th><th style="border:1px solid #d9c49a;padding:6px">5</th><th style="border:1px solid #d9c49a;padding:6px">6</th><th style="border:1px solid #d9c49a;padding:6px">7</th><th style="border:1px solid #d9c49a;padding:6px">8</th><th style="border:1px solid #d9c49a;padding:6px">9</th></tr>
+<tr><td style="border:1px solid #d9c49a;padding:6px">คุณอร</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">30%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">18%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">12%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">10%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">8%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">7%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">6%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">5%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">4%</td></tr>
+<tr><td style="border:1px solid #d9c49a;padding:6px">คุณเอก</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">11%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">12%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">11%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">10%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">11%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">12%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">11%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">11%</td><td style="border:1px solid #d9c49a;padding:6px;text-align:right">11%</td></tr></table>
+<p>หัวหน้าฝ่ายบัญชีมองตารางแล้วบอกว่า "ของคุณเอกดูสมดุลดีนะ ส่วนของคุณอรเบ้มาก ตัวเลขขึ้นต้นด้วยเลข 1 เยอะผิดปกติ คุณอรน่าสงสัยกว่า" ผู้ตรวจสอบส่ายหัว "ตรงข้ามครับ"</p>`,
+q:'ทำไมผู้ตรวจสอบจึงสงสัยคุณเอก ทั้งที่ตัวเลขของเขาดู "สมดุล" กว่า?',
+hint:'ในข้อมูลจริงที่กระจายตัวกว้างหลายหลัก (เช่น ราคาสินค้า ประชากรเมือง ความยาวแม่น้ำ) ตัวเลขที่ขึ้นต้นด้วย 1 พบบ่อยกว่าตัวเลขที่ขึ้นต้นด้วย 9 มาก เพราะอะไร?',
+ans:`<p><b>ข้อมูลการเงินจริงมักทำตาม "กฎของเบนฟอร์ด" (Benford's law) แต่ตัวเลขที่คนแต่งขึ้นเองมักกระจายเท่า ๆ กัน 📊</b></p>
+<p>ในข้อมูลจริงที่ครอบคลุมหลายหลัก เลขหลักแรกจะเป็น 1 ราว <b>30%</b> เป็น 2 ราว 18% ลดหลั่นลงไปจนเลข 9 เหลือเพียงราว <b>5%</b> (ความน่าจะเป็น = log₁₀(1 + 1/d)) เพราะการเติบโตของค่าต่าง ๆ มักเป็นแบบทวีคูณ ตัวเลขต้องใช้เวลาอยู่ในช่วง 1,000–1,999 นานกว่าช่วง 9,000–9,999 ก่อนจะขยับไปหลักถัดไป</p>
+<p>ตัวเลขของคุณอรตรงกับกฎของเบนฟอร์ดเกือบเป๊ะ แสดงว่าน่าจะเป็นยอดเงินจริง ส่วนของคุณเอกกระจายเท่ากันทุกตัวที่ราว 11% ซึ่งเป็นรูปแบบที่มนุษย์ชอบสร้างเมื่อพยายาม "แต่งตัวเลขให้ดูสุ่ม" ผู้ตรวจสอบจึงเจาะลึกใบเบิกของคุณเอกและพบใบเสร็จปลอมจำนวนมาก</p>
+<p>🤓 กฎของเบนฟอร์ดถูกใช้จริงในการตรวจสอบการฉ้อโกงทางบัญชี ภาษี และใช้ช่วยตรวจหาความผิดปกติในข้อมูลวิจัยด้วย</p>`},
+{id:79,lv:'un',emo:'🃏',title:'การ์ดสี่ใบกับกฎหนึ่งข้อ',teaser:'การ์ดสี่ใบ ด้านหนึ่งเป็นตัวอักษร อีกด้านเป็นตัวเลข ต้องพลิกการ์ดน้อยที่สุดเพื่อพิสูจน์ว่ากฎถูกหรือผิด คนส่วนใหญ่ตอบผิด รวมถึงคนที่เก่งตรรกะ',
+intro:'โรงงานผลิตการ์ดเกมแห่งหนึ่งมีกฎการพิมพ์ข้อหนึ่ง วิศวกรควบคุมคุณภาพต้องสุ่มตรวจว่าเครื่องพิมพ์ทำตามกฎหรือไม่ แต่การพลิกการ์ดแต่ละใบต้องแกะซองพลาสติกออก จึงอยากพลิกให้น้อยที่สุด',
+body:`<p><b>กฎ:</b> "ถ้าด้านหนึ่งของการ์ดเป็น <b>สระ</b> (A, E, I, O, U) อีกด้านต้องเป็น <b>เลขคู่</b>"</p>
+<p>บนโต๊ะมีการ์ดสี่ใบ แต่ละใบมีตัวอักษรด้านหนึ่ง และตัวเลขอีกด้านหนึ่ง วิศวกรเห็นด้านที่หงายอยู่ดังนี้</p>
+<blockquote style="font-size:22px;text-align:center;letter-spacing:8px">🂠 E &nbsp; 🂠 K &nbsp; 🂠 4 &nbsp; 🂠 7</blockquote>
+<ul>
+<li><b>🎯 โจทย์</b>ต้องพลิกการ์ดใบไหนบ้าง (และพลิกน้อยที่สุด) เพื่อตรวจสอบว่ากฎถูกละเมิดหรือไม่</li>
+<li><b>📊 สถิติ</b>ในการทดลองทางจิตวิทยา คนตอบถูกน้อยกว่า 10% คำตอบยอดนิยมคือ "E กับ 4"</li>
+</ul>`,
+q:'ต้องพลิกการ์ดใบไหนบ้าง และทำไมคำตอบยอดนิยม "E กับ 4" จึงผิด?',
+hint:'กฎแบบ "ถ้า P แล้ว Q" จะถูกละเมิดในกรณีเดียวเท่านั้น คือกรณีไหน? ถ้าพลิกเลข 4 แล้วเจออักษรอะไรก็ตาม จะละเมิดกฎได้ไหม?',
+ans:`<p><b>ต้องพลิก E กับ 7 🃏</b></p>
+<p>กฎ "ถ้าเป็นสระ แล้วต้องเป็นเลขคู่" จะถูกละเมิดในกรณีเดียวคือ <b>สระที่อยู่คู่กับเลขคี่</b></p>
+<p><b>E (สระ):</b> ต้องพลิก ถ้าหลังเป็นเลขคี่ กฎผิด<br><b>K (พยัญชนะ):</b> ไม่ต้องพลิก กฎไม่ได้พูดถึงพยัญชนะเลย<br><b>4 (เลขคู่):</b> ไม่ต้องพลิก กฎไม่ได้บอกว่าเลขคู่ต้องอยู่กับสระเท่านั้น หลังเป็นอะไรก็ไม่ผิดกฎ<br><b>7 (เลขคี่):</b> ต้องพลิก! ถ้าหลังเป็นสระ กฎผิดทันที</p>
+<p>คนส่วนใหญ่เลือก 4 เพราะ <b>confirmation bias</b> คือชอบหาหลักฐานที่ยืนยันกฎ แทนที่จะหาหลักฐานที่จะหักล้างกฎ นี่คือ <b>Wason selection task</b> (ปี 1966)</p>
+<p>🤯 ที่น่าทึ่งคือ ถ้าเปลี่ยนโจทย์เป็น "ถ้าดื่มเบียร์ ต้องอายุ 20 ปีขึ้นไป" แล้วให้การ์ด "ดื่มเบียร์ / ดื่มน้ำส้ม / อายุ 25 / อายุ 16" คนส่วนใหญ่ตอบถูกทันที (ดื่มเบียร์ กับ อายุ 16) ทั้งที่โครงสร้างตรรกะเหมือนกันทุกประการ สมองมนุษย์จึงเก่งตรรกะเมื่อเป็นเรื่องกฎทางสังคมมากกว่าตรรกะนามธรรม</p>`},
+{id:80,lv:'un',emo:'🩺',title:'ศัลยแพทย์ที่ผ่าตัดไม่ได้',teaser:'พ่อลูกประสบอุบัติเหตุ พ่อเสียชีวิตคาที่ ลูกถูกส่งตัวเข้าห้องผ่าตัด ศัลยแพทย์มือหนึ่งบอกว่า "ฉันผ่าตัดเด็กคนนี้ไม่ได้ เขาเป็นลูกของฉัน"',
+intro:'คืนวันศุกร์ฝนตกหนัก บนถนนมิตรภาพ รถเก๋งคันหนึ่งเสียหลักชนต้นไม้ข้างทาง คนขับซึ่งเป็นพ่อเสียชีวิตคาที่ ลูกชายวัย 12 ขวบที่นั่งข้าง ๆ บาดเจ็บสาหัส ถูกนำส่งโรงพยาบาลศูนย์ประจำจังหวัดทันที',
+body:`<ul>
+<li><b>🚑 ห้องฉุกเฉิน</b>เด็กมีเลือดออกในช่องท้อง ต้องผ่าตัดด่วน ทีมเรียกศัลยแพทย์มือหนึ่งของโรงพยาบาลมาทันที</li>
+<li><b>😨 ศัลยแพทย์</b>เดินเข้ามาในห้องผ่าตัด มองหน้าเด็กแล้วตัวสั่น พูดว่า</li>
+</ul>
+<blockquote>"ฉันผ่าตัดเด็กคนนี้ไม่ได้ เด็กคนนี้เป็นลูกชายของฉัน"</blockquote>
+<ul>
+<li><b>✅ ข้อเท็จจริง</b>พ่อของเด็กเสียชีวิตแล้วที่จุดเกิดเหตุจริง ไม่ใช่พ่อเลี้ยง ไม่ใช่การสลับตัว ไม่ใช่วิญญาณ และศัลยแพทย์พูดความจริง</li>
+<li><b>⚖️ จริยธรรม</b>แพทย์ไม่ควรผ่าตัดสมาชิกในครอบครัวตัวเอง เพราะอารมณ์อาจกระทบการตัดสินใจทางคลินิก</li>
+</ul>`,
+q:'ศัลยแพทย์เป็นใคร?',
+hint:'อ่านเรื่องอีกครั้งแล้วถามตัวเองว่า ตอนอ่านคำว่า "ศัลยแพทย์มือหนึ่ง" ภาพในหัวคุณเป็นคนแบบไหน?',
+ans:`<p><b>ศัลยแพทย์คือแม่ของเด็ก 👩‍⚕️</b></p>
+<p>ปริศนานี้ไม่ได้ยากเพราะตรรกะ แต่ยากเพราะ <b>อคติแฝง (implicit bias)</b> เมื่อได้ยินคำว่า "ศัลยแพทย์มือหนึ่ง" คนจำนวนมากนึกภาพผู้ชายโดยอัตโนมัติ งานวิจัยของมหาวิทยาลัยบอสตันพบว่า แม้แต่ผู้ที่เรียกตัวเองว่าสนับสนุนความเท่าเทียมทางเพศ หรือแม้แต่นักศึกษาหญิงเอง ส่วนใหญ่ก็ยังตอบไม่ได้ และมักคิดคำตอบแบบซับซ้อน เช่น พ่อเลี้ยง วิญญาณ หรือการสลับตัว</p>
+<p>🤓 อีกคำตอบที่ถูกต้องเช่นกันคือ เด็กอาจมี <b>พ่อสองคน</b> ในครอบครัวคู่รักเพศเดียวกัน ซึ่งก็เป็นอีกอคติหนึ่งที่ทำให้คนนึกไม่ถึง</p>
+<p>ในวงการแพทย์ปัจจุบัน ศัลยแพทย์หญิงมีจำนวนเพิ่มขึ้นเรื่อย ๆ ปริศนานี้จึงเป็นเครื่องเตือนใจที่ดีว่า ภาพในหัวของเราอาจล้าหลังกว่าความจริงเสมอ</p>`}
+
+];
+const $=s=>document.querySelector(s);
+let solved=new Set(),filter='all',cur=0;
+try{solved=new Set(JSON.parse(localStorage.getItem('pz-solved')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pz-solved',JSON.stringify([...solved]))}catch(e){}};
+const list=()=>CASES.filter(c=>filter==='all'||c.lv===filter);
+function render(){
+  $('#grid').innerHTML=list().map(c=>`<button class="folder" data-id="${c.id}" aria-label="เปิดคดี ${c.title}">
+    <span class="stamp ${c.lv}">${LV[c.lv].n}</span>
+    <span class="no">แฟ้มคดีที่ ${String(c.id).padStart(3,'0')}</span>
+    <span class="emo">${c.emo}</span><h3>${c.title}</h3><p>${c.teaser}</p>
+    <span class="dots">ความยาก ${LV[c.lv].d}</span>
+    ${solved.has(c.id)?'<span class="solved">✅ ปิดคดีแล้ว</span>':''}</button>`).join('');
+  $('#cnt').textContent=solved.size;$('#foot').textContent='🗂️ ทั้งหมด '+CASES.length+' คดี · '+Object.keys(LV).map(k=>LV[k].n+' '+CASES.filter(c=>c.lv===k).length).join(' · ');$('#tot').textContent=CASES.length;
+}
+function open(id){
+  const c=CASES.find(x=>x.id===id);cur=id;
+  const L=list(),i=L.findIndex(x=>x.id===id);
+  const prev=L[i-1],next=L[i+1];
+  $('#sheet').innerHTML=`<div class="top"><span class="no">📁 แฟ้มคดีที่ ${String(c.id).padStart(3,'0')} · <span class="${c.lv}">${LV[c.lv].n} ${LV[c.lv].d}</span></span><button class="x" id="close" aria-label="ปิด">✕</button></div>
+  <div class="in"><div class="emo">${c.emo}</div><h2 id="ctitle">${c.title}</h2>
+  <p class="intro">${c.intro}</p><div class="body">${c.body}</div>
+  <div class="q"><span>❓ คำถาม</span><h3>${c.q}</h3></div>
+  <div class="acts"><button class="btn" id="bh">💡 ขอคำใบ้</button><button class="btn main" id="ba">🔍 ไปดูเฉลย</button></div>
+  <div class="reveal hint" id="rh"><b>💡 คำใบ้:</b> ${c.hint}</div>
+  <div class="reveal ans" id="ra">${c.ans}</div></div>
+  <div class="nav"><button class="btn" id="bp" ${prev?'':'disabled style="opacity:.35"'}>← คดีก่อน</button><button class="btn" id="bn" ${next?'':'disabled style="opacity:.35"'}>คดีถัดไป →</button></div>`;
+  $('#ov').classList.add('open');$('#ov').scrollTop=0;document.body.style.overflow='hidden';
+  $('#close').onclick=close;
+  $('#bh').onclick=()=>$('#rh').classList.toggle('show');
+  $('#ba').onclick=()=>{$('#ra').classList.add('show');$('#ra').scrollIntoView({behavior:'smooth',block:'start'});solved.add(id);save();render()};
+  if(prev)$('#bp').onclick=()=>open(prev.id);
+  if(next)$('#bn').onclick=()=>open(next.id);
+  $('#close').focus();
+}
+function close(){$('#ov').classList.remove('open');document.body.style.overflow='';const f=document.querySelector(`.folder[data-id="${cur}"]`);if(f)f.focus()}
+$('#grid').addEventListener('click',e=>{const f=e.target.closest('.folder');if(f)open(+f.dataset.id)});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('open'))close()});
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#rand').onclick=()=>{const L=list(),u=L.filter(c=>!solved.has(c.id)),p=u.length?u:L;open(p[Math.floor(Math.random()*p.length)].id)};
+let fs=100;
+try{fs=+localStorage.getItem('pz-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('pz-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+setFs(fs);
+render();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>

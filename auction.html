@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ประมูลของลึกลับ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ห้องประมูลใต้ดินยามค่ำ ทุกคนถือข่าววงในคนละชิ้น และมีนายหน้าเจ้าเล่ห์ปนอยู่
+IDEA: ป้ายประมูลกับซองเบาะแสลับ ข้อมูลคือทุกอย่าง ไม่ต้องอ่านท่าทาง
+PICTURE: การ์ดของประมูลชิ้นใหญ่กลางจอ ซองเบาะแสแตะเปิด และกระเป๋าเหรียญของเรา
+COLOUR and TYPE: เขียวเข้มโต๊ะพนัน ครีม ทองเหรียญ แดงตราประทับ / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า (ย่อได้) → กระเป๋าเหรียญ → ของประมูล → ซองลับ → ขั้นตอน → เฉลยและคิดเงิน
+*/
+:root{--fs:1;color-scheme:dark;--bg:#0f241c;--panel:#173328;--line:#2a5040;--cream:#f8efd9;--ink:#1d1a12;--gold:#f3c14b;--red:#d9434f;--mint:#5fd3a5;--muted:#b2c8bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#24543f 0,var(--bg) 62%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(30px,6vw,46px)*var(--fs))/1.05 Mitr,sans-serif;margin:0}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#e6efe9}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0a1a14;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#21473a;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.env:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #3f6f5b;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.coins{font:600 calc(clamp(30px,8vw,44px)*var(--fs))/1 Mitr;color:var(--gold)}
+.coins small{display:block;font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted);margin-top:4px}
+.prog{font:600 calc(14px*var(--fs)) Mitr;background:#0a1a14;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.item{background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,4vw,28px);text-align:center;box-shadow:0 20px 40px -18px #000c;margin-bottom:14px;position:relative}
+.item small{display:block;font:600 calc(13px*var(--fs)) Mitr;color:#7a6a48}
+.item .emo{font-size:calc(64px*var(--fs));line-height:1.1;margin:6px 0}
+.item .name{font:600 calc(clamp(22px,5vw,30px)*var(--fs))/1.2 Mitr;text-wrap:balance}
+.item .lot{position:absolute;top:14px;right:16px;font:600 calc(13px*var(--fs)) Mitr;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:1px 8px;transform:rotate(6deg)}
+.env{border-radius:20px;background:repeating-linear-gradient(135deg,#efe3c5 0 18px,#f6ecd4 18px 36px);color:var(--ink);min-height:180px;display:grid;place-items:center;text-align:center;padding:22px;cursor:pointer;user-select:none}
+.env.open{background:var(--cream)}
+.env .stamp{font:600 calc(18px*var(--fs)) Mitr;color:var(--red);border:3px solid var(--red);border-radius:8px;padding:3px 12px;transform:rotate(-5deg);display:inline-block;margin-bottom:10px}
+.env .big{font:600 calc(clamp(22px,5.4vw,30px)*var(--fs))/1.2 Mitr;margin:4px 0}
+.env .val{font:600 calc(clamp(40px,11vw,60px)*var(--fs))/1 Mitr;color:var(--red)}
+.env .tip{font-size:calc(15px*var(--fs));color:#5a4a34;max-width:42ch;margin:8px auto 0}
+.env .hint{font-size:calc(13px*var(--fs));color:#8a7a5c;margin-top:8px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#0f2a20;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.steps b.n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:600 14px Mitr}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.clock{font:600 calc(clamp(40px,11vw,60px)*var(--fs))/1 Mitr;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--red)}
+.ans{margin-top:12px;border-radius:14px;background:#0a1a14;border:1px solid var(--line);padding:14px 16px}
+.ans .v{font:600 calc(30px*var(--fs)) Mitr;color:var(--gold)}
+.ans ul{margin:8px 0 0;padding-left:1.1em}
+.ans li{margin-bottom:4px}
+.settle{margin-top:12px;display:grid;gap:10px}
+.settle .row input{flex:1 1 140px}
+.log{margin-top:10px;font-size:calc(14px*var(--fs));color:var(--muted)}
+.log div{padding:4px 0;border-bottom:1px dashed #2a5040}
+.end{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font:600 calc(19px*var(--fs)) Mitr;background:#5a4410}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:560px;background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #e9dcbc;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#2b6b52;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff4d8;border:1.5px dashed #c9962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#e4f5ee;border-color:#2b8a66}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5048;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#07130e;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(520px 380px at 50% 0,rgba(255,230,160,.18),transparent 70%),radial-gradient(760px 440px at 50% -8%,#24543f 0,#0f241c 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#f3c14b;color:#1d1a12;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(243,193,75,.45)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+.th-top{position:relative;z-index:1;height:34px;background:repeating-linear-gradient(90deg,#7d1426 0 22px,#a81e34 22px 44px);border-bottom:4px solid #f3c14b;box-shadow:0 6px 14px rgba(0,0,0,.45)}.th-top::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:4px;background:radial-gradient(circle at 11px 0,#a81e34 10px,transparent 11px) 0 0/22px 14px repeat-x}
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#f3c14b33,#24543f);border:2px solid #f3c14b88;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#e8f6f1;--panel:#e3f2ec;--line:#d8ebe3;--cream:#4c390c;--ink:#1d1a12;--gold:#f3c14b;--red:#d9434f;--mint:#5fd3a5;--muted:#3a5246}
+html.light body{background:radial-gradient(760px 440px at 50% -8%,#d6ede3 0,#e8f6f1 62%);color:#4c390c}
+html.light h1 span{color:#a97907}
+html.light .sub{color:#3a5246}
+html.light .panel{background:#e3f2ec;border:1px solid #d8ebe3}
+html.light #setp summary b{color:#a97907}
+html.light .f label{color:#213528}
+html.light input,html.light select{border:1.5px solid #d8ebe3;background:#ecf8f3;color:#4c390c}
+html.light .btn{border:1.5px solid #d8ebe3;background:#dbeee8;color:#4c390c}
+html.light .btn.go{background:#f3c14b;border-color:#f3c14b;color:#1d1a12}
+html.light .btn.red{background:#d9434f;border-color:#d9434f;color:#1f1f1f}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .env:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #cde2d9}
+html.light .check small{color:#3a5246}
+html.light .coins{color:#a97907}
+html.light .coins small{color:#3a5246}
+html.light .prog{background:#ecf8f3;border:1px solid #d8ebe3}
+html.light .item{background:#f8efd9;color:#1d1a12}
+html.light .item small{color:#7a6a48}
+html.light .item .lot{color:#a41d28;border:2px solid #d9434f}
+html.light .env{background:repeating-linear-gradient(135deg,#efe3c5 0 18px,#f6ecd4 18px 36px);color:#1d1a12}
+html.light .env.open{background:#f8efd9}
+html.light .env .stamp{color:#a41d28;border:3px solid #d9434f}
+html.light .env .val{color:#a41d28}
+html.light .env .tip{color:#5a4a34}
+html.light .env .hint{color:#8a7a5c}
+html.light .steps li{background:#e6f6f0;border:1px solid #d8ebe3}
+html.light .steps b.n{background:#f3c14b;color:#1d1a12}
+html.light .clock.low{color:#a41d28}
+html.light .ans{background:#ecf8f3;border:1px solid #d8ebe3}
+html.light .ans .v{color:#a97907}
+html.light .log{color:#3a5246}
+html.light .log div{border-bottom:1px dashed #d8ebe3}
+html.light .end{background:#f3ead6}
+html.light .modal{background:#000b}
+html.light .mbox{background:#f8efd9;color:#1d1a12}
+html.light .mbox ol li{background:#fff;border:1.5px solid #e9dcbc}
+html.light .mbox ol li b.n{background:#cdebdf;color:#1f1f1f}
+html.light .box{background:#fff4d8;border:1.5px dashed #c9962c}
+html.light .box.alt{background:#e4f5ee;border-color:#c1ecdb}
+html.light .mbox label{color:#4d5048}
+html.light .fsz{background:#eef9f5;border:1px solid #d8ebe3}
+html.light .fsz button{border:0;background:transparent;color:#4c390c}
+html.light body{background:radial-gradient(520px 380px at 50% 0,rgba(255,230,160,.18),transparent 70%),radial-gradient(760px 440px at 50% -8%,#d6ede3 0,#e8f6f1 62%) !important}
+html.light .th-rib{background:#f3c14b;color:#1d1a12}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-top{background:repeating-linear-gradient(90deg,#f0cad1 0 22px,#ebbbc3 22px 44px);border-bottom:4px solid #f3c14b}
+html.light .th-top::after{background:radial-gradient(circle at 11px 0,#ebbbc3 10px,transparent 11px) 0 0/22px 14px repeat-x}
+html.light .th-hero{background:linear-gradient(135deg,#f3c14b33,#d6ede3);border:2px solid #f3c14b88}
+html.light .fsz #thmBtn{font-size:20px}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">🔨</span><span style="left:88%;top:12%;animation-delay:0.9s">💎</span><span style="left:6%;top:44%;animation-delay:1.8s">🏺</span><span style="left:90%;top:50%;animation-delay:2.7s">🖼️</span><span style="left:46%;top:4%;animation-delay:3.6s">💰</span><span style="left:3%;top:82%;animation-delay:4.5s">🎩</span><span style="left:84%;top:86%;animation-delay:5.4s">👑</span><span style="left:52%;top:94%;animation-delay:6.3s">🗿</span></div>
+<div class="th-top" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">🎩 การประมูลราตรีนี้ เริ่มแล้ว!</div>
+<h1>🔨 ประมูลของ<span>ลึกลับ</span></h1>
+      <p class="sub">ทุกคนถือข่าววงในคนละชิ้น และมีนายหน้าเจ้าเล่ห์ที่รู้ราคาจริงปนอยู่ ใช้ข้อมูลกับตรรกะ ไม่ต้องเห็นหน้ากันก็เล่นได้ ทั้งนั่งวงจริงและออนไลน์</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🔨</span><span>🏺</span><span>💎</span><span>🖼️</span><span>🎩</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น BID55"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="len">ความยาวเกม</label><select id="len"><option value="6">6 ล็อต · เกมสั้น</option><option value="8" selected>8 ล็อต · มาตรฐาน</option><option value="12">12 ล็อต · ยาว</option></select></div>
+      <div class="f"><label for="game">เกมที่</label><div class="step"><button class="btn sm" id="gMinus" aria-label="เกมก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="เกมถัดไป">+</button></div></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>รหัส จำนวนผู้เล่น ความยาว และเกมที่ ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <section class="panel">
+    <div class="wallet"><div class="coins" id="coins">🪙 100<small>เงินในกระเป๋าของคุณ</small></div><span class="prog" id="prog">ล็อต 1 / 8</span></div>
+  </section>
+
+  <section class="item" id="item"></section>
+
+  <section class="panel">
+    <h2>🔒 ซองลับของคุณ</h2>
+    <div class="env" id="env" role="button" tabindex="0" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🗣️ ขั้นตอนล็อตนี้</h2>
+    <ol class="steps">
+      <li><b class="n">1</b><span><b>แลกข่าว</b> (2 นาที): ใครจะพูดเบาะแสของตัวเองก็ได้ จะพูดจริงหรือโกหกก็ได้ ระวังนายหน้าที่อยากปั่นราคาให้สูง</span></li>
+      <li><b class="n">2</b><span><b>ยื่นซองราคา</b>: นับ 3 แล้วทุกคน (ยกเว้นนายหน้า) พูดราคาพร้อมกัน หรือพิมพ์ในแชตพร้อมกันถ้าเล่นออนไลน์ ไม่อยากซื้อพูด “ผ่าน” ราคาห้ามเกินเงินที่มี</span></li>
+      <li><b class="n">3</b><span><b>ราคาสูงสุดชนะ</b> ถ้าเสมอกัน คนที่นั่งถัดจากนายหน้าตามเข็มนาฬิกาได้ก่อน จากนั้นกดเฉลยแล้วคิดเงิน</span></li>
+    </ol>
+    <div class="timer"><div class="clock" id="clock">02:00</div><div class="row"><button class="btn go" id="tStart">▶ เริ่มแลกข่าว</button><button class="btn" id="tReset">↺</button></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>📢 เฉลยและคิดเงิน</h2>
+    <button class="btn" id="reveal">👀 เฉลยล็อตนี้</button>
+    <div id="ans"></div>
+    <div id="settle"></div>
+    <div class="log" id="log"></div>
+  </section>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น ประมูลของลึกลับ</h2>
+    <h3>🎯 เป้าหมาย</h3>
+    <div class="box"><p>ทุกคนเริ่มด้วย <b>100 เหรียญ</b> ประมูลของลึกลับที่ไม่มีใครรู้ราคาจริง ยกเว้นนายหน้า จบเกมใคร <b>มีเหรียญมากที่สุด</b> ชนะ</p></div>
+    <h3>🔧 เริ่มเกม (นั่งวงจริงหรือออนไลน์ก็ได้)</h3>
+    <ol>
+      <li><b class="n">1</b><span>ทุกคนเปิดหน้านี้บนมือถือตัวเอง ตั้งค่าให้ตรงกัน เช็ก <b>อีโมจิยืนยัน</b> แล้วเลือก <b>เลขที่นั่งไม่ซ้ำกัน</b> (เล่นออนไลน์ให้ตกลงลำดับที่นั่งในแชต)</span></li>
+      <li><b class="n">2</b><span>เล่นออนไลน์ให้เปิดวิดีโอคอลหรือคอลเสียงใน LINE หรือ Discord แล้วใช้แชตกลุ่มสำหรับยื่นราคาพร้อมกัน</span></li>
+    </ol>
+    <h3>🔒 ซองลับแต่ละล็อต</h3>
+    <div class="box alt">
+      <p>• <b>🦊 นายหน้า</b> (สุ่ม 1 คนต่อล็อต): รู้ <b>ราคาจริง</b> ห้ามประมูล ได้ค่านายหน้าเท่ากับส่วนที่ขายได้ <b>แพงกว่าราคาจริง</b> จึงอยากปั่นราคาให้สูงที่สุด</p>
+      <p>• <b>🔎 คนอื่น ๆ</b>: ได้ <b>เบาะแสจริง</b> คนละหนึ่งข้อ เช่น “ราคาจริงเป็นเลขคู่” หรือ “ราคาจริงมากกว่า 30” เบาะแสในซองเป็นความจริงเสมอ แต่ตอนพูดบอกคนอื่น จะพูดจริงหรือโกหกก็ได้</p>
+      <p>• ของบางชิ้นเป็น <b>ของปลอม</b> (ราคา 0) และบางชิ้น <b>ต้องคำสาป</b> (ราคาติดลบ ใครซื้อไปขาดทุนเพิ่ม!)</p>
+    </div>
+    <h3>💰 คิดเงิน</h3>
+    <div class="box">
+      <p>• <b>คนชนะประมูล</b>: เหรียญ = เหรียญเดิม − ราคาที่จ่าย + ราคาจริงของของ</p>
+      <p>• <b>นายหน้า</b>: ได้เพิ่มเท่ากับ ราคาที่ขายได้ − ราคาจริง (ถ้าขายถูกกว่าราคาจริง ได้ 0)</p>
+      <p>• ถ้าไม่มีใครซื้อ ทุกคนเท่าเดิม</p>
+      <p>• กดเฉลยแล้ว ใส่ราคาที่ชนะ แล้วแต่ละคนกดปุ่มของตัวเอง ระบบคิดเงินให้</p>
+    </div>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box alt">
+      <p>ล็อตนี้คือ <b>🏺 แจกันจากเรือจม</b> ที่นั่ง 3 เป็นนายหน้า รู้ว่าราคาจริงคือ 18</p>
+      <p>ที่นั่ง 1 ได้เบาะแส “ราคาจริงน้อยกว่า 25” แต่โกหกว่า “ของฉันบอกว่ามากกว่า 40!” เพื่อหลอกคนอื่น ส่วนนายหน้าก็เชียร์ว่า “ของดีแน่นอน”</p>
+      <p>ที่นั่ง 2 เชื่อ ยื่นราคา 35 และชนะ → ที่นั่ง 2 ได้ 100 − 35 + 18 = <b>83</b> · นายหน้าได้ 35 − 18 = <b>+17</b></p>
+    </div>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เปิดห้องประมูล 🔨</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const ITEMS=`🏺 แจกันลายครามจากเรือจม|🗺️ แผนที่ขุมทรัพย์ครึ่งแผ่น|💍 แหวนของเศรษฐีนีนิรนาม|📼 วิดีโอเทปไม่มีฉลาก|🧸 ตุ๊กตาหมีตาเดียว|🥚 ไข่ที่อ้างว่าเป็นไข่ไดโนเสาร์|⌚ นาฬิกาพกที่เดินถอยหลัง|🎻 ไวโอลินเก่าไม่มีสาย|📜 จดหมายรักไม่ระบุผู้ส่ง|🖼️ ภาพวาดที่ถูกเก็บไว้ใต้หลังคา|🗝️ กุญแจทองเหลืองไม่รู้ว่าไขอะไร|🎩 หมวกนักมายากลมีกลไกลับ|🪆 ตุ๊กตาซ้อนกันเจ็ดชั้น|🧭 เข็มทิศที่ไม่ชี้ทิศเหนือ|📦 กล่องปิดผนึกจากงานยึดทรัพย์|🍶 ไหเหล้าโบราณยังไม่เปิด|🪙 เหรียญที่ระลึกพิมพ์ผิด|📚 หนังสือมีลายเซ็นใครไม่รู้|🎮 เครื่องเกมรุ่นแรกยังไม่แกะกล่อง|💿 แผ่นเสียงทำมือไม่มีปก|🧳 กระเป๋าเดินทางลืมไว้ที่สนามบิน|🔭 กล้องส่องทางไกลของกัปตันเรือ|🪞 กระจกบานที่ไม่สะท้อนเงา|🕯️ เชิงเทียนเงินจากคฤหาสน์ร้าง|👞 รองเท้าของนักเต้นชื่อดัง|📸 กล้องฟิล์มที่ยังมีฟิล์มค้างอยู่|🧪 ขวดยาเก่าจากร้านขายยาโบราณ|🎲 ลูกเต๋าที่ทอยได้หกทุกครั้ง|🗿 รูปปั้นหินจากเกาะห่างไกล|🛎️ กระดิ่งโรงแรมที่ปิดกิจการ|🎨 จานสีของจิตรกรนิรนาม|📻 วิทยุที่จับคลื่นแปลก ๆ ได้|🪓 ขวานของคนตัดไม้ในนิทาน|🎟️ ตั๋วคอนเสิร์ตที่ไม่เคยจัดขึ้น|💼 กระเป๋าเอกสารล็อกรหัส|🏆 ถ้วยรางวัลไม่สลักชื่อ|🧥 เสื้อโค้ทที่มีกระเป๋าลับ|🪕 แบนโจของนักดนตรีพเนจร|🥇 เหรียญทองการแข่งขันที่ไม่มีใครจำได้|📯 แตรเรือโบราณ|🧩 จิ๊กซอว์หนึ่งพันชิ้นหายไปหนึ่งชิ้น|🛡️ โล่ไม้จากละครเวที|⚱️ โกศสัมฤทธิ์ไม่มีป้าย|🗡️ มีดพกด้ามมุก|🏮 โคมกระดาษจากงานเทศกาล|🧿 เครื่องรางตาสีฟ้า|🪔 ตะเกียงที่อ้างว่ามียักษ์อยู่ข้างใน|🎐 กระดิ่งลมจากวัดบนเขา|📿 สร้อยลูกปัดหลากสี|🪭 พัดงาช้างเทียม|🧶 ไหมพรมถักลายลับ|🖋️ ปากกาหมึกซึมของนักเขียน|📐 ไม้บรรทัดของสถาปนิกดัง|🧮 ลูกคิดของพ่อค้าเก่า|🕰️ นาฬิกาตั้งโต๊ะที่ตีบอกเวลาผิด|🎭 หน้ากากงานเต้นรำ|🪅 ปิญญาต้ายังไม่ถูกตี|🛶 เรือพายจำลองในขวด|🚲 จักรยานของบุรุษไปรษณีย์|📺 ทีวีจอแก้วที่ยังเปิดติด|☎️ โทรศัพท์แบบหมุนสีแดง|💡 หลอดไฟที่ติดไม่เคยดับ|🪀 โยโย่แชมป์ประกวด|🧲 แม่เหล็กอุกกาบาต|💎 ก้อนหินที่อาจเป็นเพชร|🦴 ฟอสซิลไม่ทราบชนิด|🐚 เปลือกหอยร้องเพลงได้|🌵 กระบองเพชรอายุร้อยปี|🍯 โถน้ำผึ้งจากรังลึกลับ|🧂 กระปุกเกลือของเชฟระดับโลก|🍵 กาน้ำชาที่ไม่เคยเย็น|🥢 ตะเกียบงาช้างเทียมคู่หนึ่ง|🎒 เป้ของนักสำรวจที่หายตัวไป|⛏️ จอบของคนขุดทอง|🪤 กับดักหนูยักษ์|🧯 ถังดับเพลิงรุ่นโบราณ|🔔 ระฆังเล็กจากโบสถ์เก่า|🏹 ธนูของนักยิงฝีมือดี|🪁 ว่าวจุฬาไม่มีสาย|🛹 สเก็ตบอร์ดลายเซ็นนักกีฬา|🎳 ลูกโบว์ลิ่งที่กลิ้งโค้งเอง|⚽ ลูกบอลจากนัดชิงที่ไม่มีใครดู|🏓 ไม้ปิงปองของแชมป์ประจำซอย|🎸 กีตาร์ที่สายขาดหนึ่งเส้น|🥁 กลองยาวงานบวช|🎹 เปียโนของเล่นที่เล่นเพลงเองได้|🦜 กรงนกแก้วว่างเปล่า|🐉 รูปปั้นมังกรหยก|🧙 ไม้กายสิทธิ์จากงานคอสเพลย์|📕 สมุดบันทึกเขียนด้วยภาษาลับ|🧾 ใบเสร็จมูลค่าหลักล้าน|🗃️ ตู้เก็บเอกสารล็อกไว้|🪑 เก้าอี้ของผู้กำกับหนัง|🛏️ หมอนของนักนอนหลับมืออาชีพ|🧼 สบู่ก้อนแรกของแบรนด์ดัง|🪥 แปรงสีฟันทองคำ|🎁 กล่องของขวัญที่ห้ามเปิดก่อนปีใหม่`.split('|').map(s=>{const i=s.indexOf(' ');return [s.slice(0,i),s.slice(i+1)]});
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={code:'',players:5,seat:1,len:8,game:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('auc-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('auc-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.players}|${S.len}|g${S.game}`;
+const skey=()=>'auc-g|'+base()+'|s'+S.seat;
+function fresh(){return {lot:1,coins:100,settled:{},log:[]}}
+let G=fresh(),open=false,revealed=false,armed=false,hideT=null;
+function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s)G=Object.assign(fresh(),s)}catch(e){}}
+function store(){try{localStorage.setItem(skey(),JSON.stringify(G))}catch(e){}}
+// clue makers: each returns a TRUE statement about value v
+const CLUES=[
+ (v,r)=>{const lo=v-ri(r,0,18);return `ราคาจริงอยู่ระหว่าง ${lo} ถึง ${lo+18} เหรียญ`},
+ (v,r)=>{const x=v-ri(r,3,15);return `ราคาจริงมากกว่า ${x} เหรียญ`},
+ (v,r)=>{const x=v+ri(r,3,15);return `ราคาจริงน้อยกว่า ${x} เหรียญ`},
+ (v)=>`ราคาจริงเป็นเลข${Math.abs(v)%2?'คี่':'คู่'}`,
+ (v)=>`ราคาจริง${v%5===0?'':'ไม่'}หารด้วย 5 ลงตัว`,
+ (v)=>v<0?'ของชิ้นนี้ต้องคำสาป! ราคาติดลบ':v===0?'ของชิ้นนี้ไม่มีคำสาป (ราคาไม่ติดลบ)':'ของชิ้นนี้ไม่มีคำสาป (ราคาไม่ติดลบ)',
+ (v)=>`หลักหน่วยของราคาจริง${Math.abs(v)%10>=5?'ตั้งแต่ 5 ขึ้นไป':'น้อยกว่า 5'}`,
+ (v,r)=>{const t=ri(r,15,45);return `ราคาจริง${v>=t?'ไม่ต่ำกว่า':'ต่ำกว่า'} ${t} เหรียญ`},
+ (v,r)=>{let x;do{x=v+ri(r,-20,20)}while(x===v);return `ราคาจริงอยู่ห่างจาก ${x} เหรียญ ${Math.abs(v-x)<=10?'ไม่เกิน':'มากกว่า'} 10 เหรียญ`}
+];
+// each pass through all items gets a fresh order; items from the end of the
+// previous pass are pushed back so one game never shows the same item twice
+const DECKS={};
+function deckFor(c){
+  const key=norm(S.code)+'|'+c;if(DECKS[key])return DECKS[key];
+  let d=shuffle(ITEMS.map((_,i)=>i),rng(norm(S.code)+'|items'+(c?'|c'+c:'')));
+  if(c>0){const tail=new Set(deckFor(c-1).slice(-12));d=[...d.filter(i=>!tail.has(i)),...d.filter(i=>tail.has(i))]}
+  return DECKS[key]=d;
+}
+function lot(n){
+  const pos=(S.game-1)*12+(n-1),L=ITEMS.length;
+  const item=ITEMS[deckFor(Math.floor(pos/L))[pos%L]];
+  const r=rng(base()+'|lot'+n);
+  const roll=r();let v,kind;
+  if(roll<0.12){v=0;kind='fake'}else if(roll<0.24){v=-ri(r,5,25);kind='curse'}else{v=ri(r,5,60);kind='real'}
+  const dealer=1+Math.floor(r()*S.players);
+  const types=shuffle(CLUES.map((_,i)=>i),r);
+  const clues={};let k=0;
+  for(let p=1;p<=S.players;p++){if(p===dealer)continue;const f=CLUES[types[k%types.length]];clues[p]=f(v,r);k++}
+  return {item,v,kind,dealer,clues};
+}
+function fillSel(){$('#players').innerHTML=Array.from({length:6},(_,i)=>i+3).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+let left=120,tick=null;
+function drawClock(){const m=Math.floor(left/60),s=left%60;$('#clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('#clock').classList.toggle('low',left<=15);$('#tStart').textContent=tick?'⏸ หยุด':'▶ เริ่มแลกข่าว'}
+function stopT(){clearInterval(tick);tick=null}
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=660;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.2,A.currentTime+t);o.start(A.currentTime+t);o.stop(A.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#len').value=S.len;$('#game').value=S.game;
+  $('#coins').innerHTML=`🪙 ${G.coins}<small>เงินในกระเป๋าของคุณ (ที่นั่ง ${S.seat})</small>`;
+  const done=G.lot>S.len;
+  $('#prog').textContent=done?'จบเกมแล้ว':`ล็อต ${G.lot} / ${S.len}`;
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#item').innerHTML='<small>ล็อตประมูล</small><div class="emo">🔨</div><div class="name">ใส่รหัสแก๊งก่อน</div>';$('#env').className='env';$('#env').innerHTML='<div><span class="stamp">SEALED</span><div class="hint">ตั้งค่าห้องให้ครบก่อน</div></div>';$('#ans').innerHTML='';$('#settle').innerHTML='';$('#log').innerHTML='';return}
+  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกมที่ ${S.game} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  if(done){
+    $('#item').innerHTML=`<small>ปิดห้องประมูล</small><div class="emo">🏁</div><div class="name">จบเกมแล้ว!</div>`;
+    $('#env').className='env open';$('#env').innerHTML=`<div><div class="big">เงินสุดท้ายของคุณ</div><div class="val" style="color:#b8860b">🪙 ${G.coins}</div><div class="tip">ทุกคนประกาศเหรียญของตัวเอง ใครมากที่สุดชนะ แล้วกด “เกมใหม่” เพื่อเล่นต่อด้วยของชุดใหม่</div></div>`;
+    $('#ans').innerHTML=`<div class="end">🏆 นับเหรียญกันเลย!</div>`;$('#settle').innerHTML=`<div class="settle"><button class="btn go" id="newGame">🔁 เกมใหม่</button></div>`;renderLog();$('#reveal').disabled=true;return}
+  $('#reveal').disabled=false;
+  const L=lot(G.lot),dealer=L.dealer===S.seat;
+  $('#item').innerHTML=`<span class="lot">LOT ${G.lot}</span><small>ของประมูลชิ้นนี้</small><div class="emo">${L.item[0]}</div><div class="name">${esc(L.item[1])}</div><small style="margin-top:8px">ราคาจริงอาจอยู่ระหว่าง −25 ถึง 60 เหรียญ</small>`;
+  const env=$('#env');
+  if(!open){env.className='env';env.innerHTML=`<div><span class="stamp">SEALED</span><div style="font:600 calc(18px*var(--fs)) Mitr">👆 แตะเพื่อเปิดซองลับ</div><div class="hint">ล็อต ${G.lot} · ที่นั่ง ${S.seat} · อย่าให้ใครเห็นจอ</div></div>`}
+  else if(dealer){env.className='env open';env.innerHTML=`<div><div style="font-size:calc(44px*var(--fs))">🦊</div><div class="big">คุณคือนายหน้า!</div><div class="tip">ราคาจริงของชิ้นนี้คือ</div><div class="val">${L.v}</div><div class="tip">ห้ามประมูลล็อตนี้ ยิ่งขายได้แพงกว่าราคาจริงเท่าไร คุณยิ่งได้ค่านายหน้ามาก ปั่นราคาให้เนียน!</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  else{env.className='env open';env.innerHTML=`<div><div style="font-size:calc(44px*var(--fs))">🔎</div><div class="big">เบาะแสลับของคุณ</div><div class="tip" style="font:600 calc(20px*var(--fs))/1.35 Mitr;color:var(--ink)">“${esc(L.clues[S.seat])}”</div><div class="tip">เบาะแสนี้เป็นความจริง จะบอกคนอื่นตามจริง โกหก หรือเก็บไว้ก็ได้ ระวังนายหน้าที่รู้ราคาจริงปนอยู่ในวง</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  const label=L.kind==='fake'?'🃏 ของปลอม!':L.kind==='curse'?'💀 ของต้องคำสาป!':'✨ ของแท้';
+  $('#ans').innerHTML=revealed?`<div class="ans"><div>ราคาจริง: <span class="v">${L.v}</span> เหรียญ · ${label}</div><div>🦊 นายหน้าคือ <b>ที่นั่ง ${L.dealer}</b></div><ul>${Object.entries(L.clues).map(([p,c])=>`<li>ที่นั่ง ${p}: ${esc(c)}</li>`).join('')}</ul></div>`:'';
+  $('#reveal').textContent=revealed?'🙈 ซ่อนเฉลย':'👀 เฉลยล็อตนี้';
+  const st=G.settled[G.lot];
+  if(!revealed)$('#settle').innerHTML='';
+  else if(st)$('#settle').innerHTML=`<div class="settle"><p style="margin:0">✅ คิดเงินล็อตนี้แล้ว: ${esc(st)}</p><button class="btn go" id="nextLot">ล็อตถัดไป →</button></div>`;
+  else $('#settle').innerHTML=`<div class="settle"><label for="price" style="font:600 calc(14px*var(--fs)) Mitr">ราคาที่ชนะประมูล (ถ้าไม่มีใครซื้อ เว้นว่างแล้วกด “ไม่มีคนซื้อ”)</label>
+    <div class="row"><input id="price" type="number" inputmode="numeric" min="0" placeholder="เช่น 35"></div>
+    <div class="row">${dealer?`<button class="btn go" id="asDealer">🦊 รับค่านายหน้า</button>`:`<button class="btn go" id="asWinner">🏆 ฉันชนะประมูล</button>`}<button class="btn" id="asOther">${dealer?'ไม่มีคนซื้อ / ขายถูกกว่าราคาจริง':'ฉันไม่ได้ชนะ'}</button><button class="btn" id="unsold">ไม่มีคนซื้อ</button></div></div>`;
+  renderLog();
+}
+function renderLog(){$('#log').innerHTML=G.log.length?'<b>📒 บันทึกของคุณ</b>'+G.log.slice().reverse().map(x=>`<div>${esc(x)}</div>`).join(''):''}
+function settle(text,delta){G.coins+=delta;G.settled[G.lot]=text;G.log.push(`ล็อต ${G.lot}: ${text} (${delta>=0?'+':''}${delta}) → ${G.coins}`);store();render()}
+function resetLot(){open=false;revealed=false;clearTimeout(hideT);stopT();left=120;drawClock()}
+$('#settle').addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;if(!id)return;
+  if(id==='newGame'){S.game++;save();load();resetLot();render();return}
+  if(id==='nextLot'){G.lot++;store();resetLot();render();window.scrollTo({top:0,behavior:'smooth'});return}
+  const L=lot(G.lot),p=parseInt($('#price')?.value);
+  if(id==='unsold'||id==='asOther'){settle(id==='unsold'?'ไม่มีคนซื้อ':'ไม่ได้ซื้อล็อตนี้',0);return}
+  if(isNaN(p)||p<0){$('#price').focus();$('#price').placeholder='ใส่ราคาก่อนนะ';return}
+  if(id==='asWinner'){if(p>G.coins&&!confirm2())return;settle(`ชนะที่ราคา ${p} ได้ของราคาจริง ${L.v}`,L.v-p)}
+  if(id==='asDealer'){settle(`ขายได้ ${p} (ราคาจริง ${L.v})`,Math.max(0,p-L.v))}
+});
+let warned=0;function confirm2(){const now=Date.now();if(now-warned<4000){warned=0;return true}warned=now;$('#price').value='';$('#price').placeholder='ราคาเกินเงินที่มี! แตะอีกครั้งถ้าแน่ใจ';return false}
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();load();resetLot();render()};
+$('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').focus()});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>set('seat',+e.target.value);
+$('#len').onchange=e=>set('len',+e.target.value);
+$('#game').onchange=e=>set('game',Math.max(1,parseInt(e.target.value)||1));
+$('#gMinus').onclick=()=>set('game',Math.max(1,S.game-1));
+$('#gPlus').onclick=()=>set('game',S.game+1);
+$('#newCode').onclick=()=>{const w=['BID','LOT','GAVEL','GOLD','RUBY','JADE','OPAL','COIN'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+function toggle(){if(!ready()||G.lot>S.len)return;open=!open;clearTimeout(hideT);if(open)hideT=setTimeout(()=>{open=false;render()},12000);render()}
+$('#env').onclick=toggle;$('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+$('#reveal').onclick=()=>{if(revealed){revealed=false;render();return}if(!armed){armed=true;$('#reveal').textContent='ยื่นราคากันครบแล้วใช่ไหม? แตะอีกครั้งเพื่อเฉลย';setTimeout(()=>{armed=false;if(!revealed)$('#reveal').textContent='👀 เฉลยล็อตนี้'},3500);return}armed=false;revealed=true;render()};
+$('#tStart').onclick=()=>{if(tick)stopT();else{if(left<=0)left=120;tick=setInterval(()=>{left--;if(left<=0){left=0;stopT();beep()}drawClock()},1000)}drawClock()};
+$('#tReset').onclick=()=>{stopT();left=120;drawClock()};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('auc-skip','1'):localStorage.removeItem('auc-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('auc-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;
+help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('auc-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('auc-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+fillSel();setFs(fs);load();drawClock();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('auc-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>
