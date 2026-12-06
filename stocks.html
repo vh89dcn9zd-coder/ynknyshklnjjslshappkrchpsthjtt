@@ -11,7 +11,7 @@
 /*
 VOICE: ตลาดหุ้นจำลองสุดวุ่น ข่าววงในปลิวว่อน มีคนปั่นข่าวปนอยู่
 IDEA: จอเทรดหุ้นกับกระดาษข่าววงในที่แอบส่งให้กันใต้โต๊ะ
-PICTURE: แผงหุ้น 4 ตัว ราคาตัวใหญ่ ปุ่มซื้อขาย และซองข่าวลับ
+PICTURE: แผงหุ้น 7 ตัว ราคาตัวใหญ่ ปุ่มซื้อขาย และซองข่าวลับ
 COLOUR and TYPE: กรมท่าเข้มแบบจอเทรด เขียวขึ้น แดงลง เหลืองข่าวด่วน / Mitr + IBM Plex Sans Thai
 LAYOUT: ตั้งค่า (ย่อได้) → พอร์ต → ข่าวพาดหัว → ซองข่าวลับ → แผงซื้อขาย → เฉลยรอบ
 */
@@ -74,6 +74,15 @@ input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid va
 .res td.n{text-align:right;white-space:nowrap}
 .u{color:var(--up)}.d{color:var(--down)}
 .pl{font:600 calc(22px*var(--fs)) Mitr;margin:10px 0 0;text-align:center}
+.tmr{margin:0 0 12px}.tmr .tt{display:flex;justify-content:space-between;align-items:center;font:600 calc(18px*var(--fs)) Mitr;margin-bottom:6px}
+.tbar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
+.tmr.hot .tt{color:var(--down)}.tmr.hot .tbar i{background:var(--down)}.tmr.hot{animation:pulse .8s infinite alternate}
+@keyframes pulse{to{opacity:.65}}
+.tmr .btn{width:100%}.tmr small{display:block;color:var(--muted);font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai";margin-top:6px;text-align:center}
+.vote{margin:0 0 12px}.vote label{font:600 calc(15px*var(--fs)) Mitr;display:block;margin-bottom:6px}.vote small{color:var(--muted);display:block;margin-top:4px}
+.shock{font:600 calc(17px*var(--fs)) Mitr;background:linear-gradient(90deg,#ff5d7a,#ffb02e);color:#1a0d00;border-radius:12px;padding:10px 12px;margin-bottom:10px;text-align:center}
+.warn{display:block;margin-top:6px;font:600 calc(14px*var(--fs)) Mitr;color:#b3261e}
+.st .tr span.short{color:var(--down)}
 .log{margin-top:10px;font-size:calc(13px*var(--fs));color:var(--muted)}
 .end{margin-top:12px;border-radius:16px;padding:16px;text-align:center;font:600 calc(19px*var(--fs)) Mitr;background:#3d3410}
 .modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
@@ -205,6 +214,8 @@ document.addEventListener('DOMContentLoaded',__thmLabel)})();
       <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
       <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
       <div class="f"><label for="len">ความยาวเกม</label><select id="len"><option value="6">6 รอบ · สั้น</option><option value="8" selected>8 รอบ · มาตรฐาน</option><option value="10">10 รอบ · ยาว</option></select></div>
+      <div class="f"><label for="nst">จำนวนหุ้นในตลาด</label><select id="nst"><option value="5">5 หุ้น</option><option value="6">6 หุ้น</option><option value="7" selected>7 หุ้น · แนะนำ</option></select></div>
+      <div class="f"><label for="tm">⏱️ เวลาซื้อขายต่อรอบ</label><select id="tm"><option value="0">ไม่จับเวลา</option><option value="60">60 วิ · โหด</option><option value="90" selected>90 วิ · มันส์</option><option value="120">2 นาที</option><option value="180">3 นาที · ชิล</option></select></div>
       <div class="f"><label for="game">เกมที่</label><div class="step"><button class="btn sm" id="gMinus" aria-label="เกมก่อนหน้า">−</button><input id="game" inputmode="numeric" value="1"><button class="btn sm" id="gPlus" aria-label="เกมถัดไป">+</button></div></div>
     </div>
     <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
@@ -213,23 +224,31 @@ document.addEventListener('DOMContentLoaded',__thmLabel)})();
   <section class="panel"><div class="port" id="port"></div></section>
   <div class="head" id="head"></div>
   <section class="panel"><h2>🔒 ซองข่าวลับของคุณ</h2><div class="env" id="env" role="button" tabindex="0" aria-live="polite"></div></section>
-  <section class="panel"><h2>💹 แผงซื้อขาย <small style="font:400 13px 'IBM Plex Sans Thai';color:var(--muted)">(ซื้อขายได้ก่อนเฉลยรอบ)</small></h2><div class="mk" id="mk"></div></section>
-  <section class="panel"><h2>📢 ปิดตลาดรอบนี้</h2><button class="btn" id="reveal">🔔 ปิดตลาดและเฉลย</button><div id="res"></div><div class="log" id="log"></div></section>
+  <section class="panel"><h2>💹 แผงซื้อขาย <small style="font:400 13px 'IBM Plex Sans Thai';color:var(--muted)">(ซื้อขายได้ก่อนเฉลยรอบ)</small></h2><div class="tmr" id="tmr"></div><div class="mk" id="mk"></div></section>
+  <section class="panel"><h2>📢 ปิดตลาดรอบนี้</h2><div class="vote" id="vote"></div><button class="btn" id="reveal">🔔 ปิดตลาดและเฉลย</button><div id="res"></div><div class="log" id="log"></div></section>
 </div>
 
 <div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
   <div class="mbox">
     <h2 id="helpT">📖 วิธีเล่น หุ้นข่าวลือ</h2>
     <h3>🎯 เป้าหมาย</h3>
-    <div class="box"><p>ทุกคนเริ่มด้วย <b>เงินสด 100</b> ซื้อขายหุ้นบริษัทสมมติ 4 ตัว จบเกม <b>ทรัพย์สินรวม</b> (เงินสด + มูลค่าหุ้น) ใครมากที่สุดชนะ</p></div>
+    <div class="box"><p>ทุกคนเริ่มด้วย <b>เงินสด 100</b> ซื้อขายหุ้นบริษัทสมมติ 5–7 ตัว (แนะนำ 7) สุ่มมาจากทั้งหมด 17 บริษัท แต่ละเกมได้ชุดไม่ซ้ำกัน จบเกม <b>ทรัพย์สินรวม</b> (เงินสด + มูลค่าหุ้น) ใครมากที่สุดชนะ</p></div>
     <h3>🔁 แต่ละรอบ</h3>
     <ol>
       <li><b class="n">1</b><span>ทุกคนเห็น <b>ข่าวพาดหัว</b> เดียวกัน บอกแค่ว่าวงการไหนจะมีความเคลื่อนไหวแรง ไม่บอกว่าขึ้นหรือลง</span></li>
       <li><b class="n">2</b><span>แตะเปิด <b>ซองข่าวลับ</b> ส่วนใหญ่จะได้ข่าวของหุ้นหนึ่งตัว มีทั้ง <b>🔒 ข่าวชัวร์</b> (จริงแน่นอน) และ <b>🌫️ ข่าวลือ</b> (มีโอกาสเป็นข่าวปลอมครึ่งหนึ่ง คนถือเองก็ไม่รู้)</span></li>
-      <li><b class="n">3</b><span>หนึ่งคนต่อรอบจะเป็น <b>🦹 นักปั่น</b> เห็นความเคลื่อนไหวจริงของทุกหุ้น แต่ <b>ห้ามซื้อขายรอบนั้น</b> ได้โบนัส <b>3 เงิน ต่อทุกคนที่ขาดทุน</b> ในรอบนั้น จึงอยากปล่อยข่าวหลอก</span></li>
+      <li><b class="n">3</b><span>หนึ่งคนต่อรอบจะเป็น <b>🦹 นักปั่น</b> เห็นความเคลื่อนไหวจริงของทุกหุ้น (รวมการ์ดช็อก) แต่ <b>ห้ามซื้อขายรอบนั้น</b> ได้ <b>+3 ต่อทุกคนที่ขาดทุน</b> แต่ <b>−3 ต่อทุกคนที่โหวตจับถูก</b></span></li>
       <li><b class="n">4</b><span><b>คุยกัน 2–3 นาที</b> จะเล่าข่าวตามจริง โกหก หรือเงียบก็ได้</span></li>
-      <li><b class="n">5</b><span>ทุกคน <b>ซื้อขายในมือถือตัวเอง</b> ที่ราคาปัจจุบัน (ถือได้ไม่เกิน 20 หุ้นต่อตัว) แล้วกด <b>🔔 ปิดตลาด</b> พร้อมกัน ราคาใหม่จะคำนวณให้ทุกเครื่องเหมือนกัน</span></li>
-      <li><b class="n">6</b><span>หลังเฉลย ใครขาดทุนรอบนี้ยกมือ นักปั่นใส่จำนวนคนขาดทุนเพื่อรับโบนัส แล้วกด <b>รอบถัดไป</b></span></li>
+      <li><b class="n">5</b><span>นับ 3-2-1 กด <b>▶️ เริ่มจับเวลา</b> พร้อมกัน แล้ว <b>ซื้อขายในมือถือตัวเอง</b> ให้ทันเวลา (ถือได้ไม่เกิน 20 หุ้นต่อตัว ชอร์ตได้ไม่เกิน 5) หมดเวลาแล้วปุ่มจะล็อก</span></li>
+      <li><b class="n">6</b><span>ทุกคน <b>🕵️ โหวตจับนักปั่น</b> ในเครื่องตัวเอง แล้วกด <b>🔔 ปิดตลาด</b> พร้อมกัน ราคาใหม่ทุกเครื่องเหมือนกัน</span></li>
+      <li><b class="n">7</b><span>หลังเฉลย ใครขาดทุนยกมือ ใครโหวตจับนักปั่นถูกยกมือ นักปั่นใส่ตัวเลขทั้งสองเพื่อคิดโบนัส แล้วกด <b>รอบถัดไป</b></span></li>
+    </ol>
+    <h3>🌶️ กติกาเพิ่มความมันส์</h3>
+    <ol>
+      <li><b class="n">📉</b><span><b>ขายชอร์ต:</b> ถ้าไม่มีหุ้นแล้วกด “ชอร์ต 1” = ขายหุ้นที่ยืมมา ได้เงินตอนนี้ ถ้าราคาลงค่อย “ซื้อคืน” ถูกกว่า = กำไร แต่ถ้าราคาพุ่งจะเจ็บ ตอนจบเกมจะหักหุ้นที่ชอร์ตค้างไว้ตามราคาปิด</span></li>
+      <li><b class="n">⏱️</b><span><b>จับเวลา:</b> ตั้งได้ 60 วิ ถึง 3 นาที หรือปิดได้ในตั้งค่า เครื่องจะสั่นตอนหมดเวลา</span></li>
+      <li><b class="n">🕵️</b><span><b>โหวตจับนักปั่น:</b> ทายถูกได้ +5 นักปั่นที่โดนจับเยอะอาจเสียเงิน</span></li>
+      <li><b class="n">⚡</b><span><b>การ์ดช็อก:</b> บางรอบจะขึ้นเตือน “ลือกันว่าจะมีเหตุการณ์ช็อก” ตอนเฉลยอาจเป็น 💥 ตลาดแตก · 🚀 ตลาดกระทิง · 🔥 หุ้นพุ่ง ×2 · 🌋 บริษัทล้มละลาย · 🔀 สลับราคา · 💸 ปันผล (คนชอร์ตต้องจ่าย) ข่าวในซองไม่รวมการ์ดช็อก มีแค่นักปั่นที่รู้</span></li>
     </ol>
     <h3>🎬 ตัวอย่าง</h3>
     <div class="box alt">
@@ -250,7 +269,8 @@ document.addEventListener('DOMContentLoaded',__thmLabel)})();
 </div>
 <script>
 {
-const STOCKS=[["🧋","ชานมพลังม้า","อาหาร"],["🤖","หุ่นยนต์ใจดี","เทคโนโลยี"],["🛵","ไรเดอร์สายฟ้า","ขนส่ง"],["🌿","สมุนไพรเทวดา","สุขภาพ"]];
+const POOL=[["🧋","ชานมพลังม้า","อาหาร"],["🤖","หุ่นยนต์ใจดี","เทคโนโลยี"],["🛵","ไรเดอร์สายฟ้า","ขนส่ง"],["🌿","สมุนไพรเทวดา","สุขภาพ"],["🎮","เกมเมอร์ล้านวิว","เกม"],["🏝️","ทัวร์เกาะลับ","ท่องเที่ยว"],["☀️","โซลาร์ยิ้มแฉ่ง","พลังงาน"],["👗","แฟชั่นแมวเหมียว","แฟชั่น"],["🏠","คอนโดลอยฟ้า","อสังหาฯ"],["🐶","ร้านหมาแมวแสนรัก","สัตว์เลี้ยง"],["🎬","สตูดิโอหนังผี","บันเทิง"],["🌾","ข้าวหอมทองคำ","เกษตร"],["🐷","แบงก์กระปุกหมู","การเงิน"],["✈️","สายการบินนกน้อย","การบิน"],["💄","บิวตี้ปังปุริเย่","ความงาม"],["📚","ติวเตอร์เทพ","การศึกษา"],["⚽","สโมสรบ้านทุ่ง","กีฬา"]];
+let STOCKS=POOL.slice(0,7);
 const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
 const $=s=>document.querySelector(s);
 function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
@@ -258,37 +278,47 @@ function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|
 function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={code:'',players:5,seat:1,len:8,game:1};
+const S={code:'',players:5,seat:1,len:8,game:1,nst:7,tm:90};
 try{Object.assign(S,JSON.parse(localStorage.getItem('stk-set')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('stk-set',JSON.stringify(S))}catch(e){}};
 const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
 const ready=()=>norm(S.code).length>=3;
-const base=()=>`${norm(S.code)}|${S.players}|${S.len}|g${S.game}`;
+const base=()=>`${norm(S.code)}|${S.players}|${S.len}|n${S.nst}|g${S.game}`;
 const skey=()=>'stk-g|'+base()+'|s'+S.seat;
-function fresh(){return {round:1,cash:100,hold:[0,0,0,0],start:null,revealed:false,bonus:{},log:[]}}
+function fresh(){return {round:1,cash:100,hold:Array(S.nst).fill(0),start:null,revealed:false,bonus:{},log:[],vote:{},div:{},tEnd:null}}
 let G=fresh(),open=false,armed=false,hideT=null;
-function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s)G=Object.assign(fresh(),s)}catch(e){}}
+function load(){G=fresh();try{const s=JSON.parse(localStorage.getItem(skey())||'null');if(s&&s.hold&&s.hold.length===S.nst)G=Object.assign(fresh(),s)}catch(e){}}
 function store(){try{localStorage.setItem(skey(),JSON.stringify(G))}catch(e){}}
 // whole market for this game, identical on every phone
 function market(){
+  STOCKS=shuffle(POOL,rng(base()+'|pick')).slice(0,S.nst);
   const r=rng(base()+'|market');
-  const price=[STOCKS.map(()=>ri(r,8,14))],delta=[];
+  const price=[STOCKS.map(()=>ri(r,8,14))],delta=[],baseD=[],shock=[];
   for(let k=0;k<S.len;k++){
     const d=STOCKS.map(()=>{const x=r();return x<0.12?0:x<0.56?ri(r,1,4):-ri(r,1,4)});
-    if(r()<0.35){const s=ri(r,0,3);d[s]+=d[s]>=0?ri(r,2,3):-ri(r,2,3)} // big event
-    const p=price[k].map((v,i)=>Math.max(1,v+d[i]));
+    if(r()<0.35){const s=ri(r,0,S.nst-1);d[s]+=d[s]>=0?ri(r,2,3):-ri(r,2,3)} // big event
+    let p=price[k].map((v,i)=>Math.max(1,v+d[i]));
+    baseD.push(p.map((v,i)=>v-price[k][i]));
+    const rs=rng(base()+'|shock'+k);let sh=null;
+    if(k>0&&rs()<0.4){
+      const t=[0,0,1,1,2,2,3,4,4,5,5][Math.floor(rs()*11)],x=Math.floor(rs()*S.nst);let y=Math.floor(rs()*(S.nst-1));if(y>=x)y++;
+      sh={t,x,y};
+      if(t===0)p=p.map(v=>Math.max(1,v-3));else if(t===1)p=p.map(v=>v+3);
+      else if(t===2)p[x]=p[x]*2;else if(t===3)p[x]=1;else if(t===4)[p[x],p[y]]=[p[y],p[x]];
+    }
+    shock.push(sh);
     delta.push(p.map((v,i)=>v-price[k][i]));price.push(p);
   }
-  return {price,delta};
+  return {price,delta,baseD,shock};
 }
 function roundInfo(M,n){
-  const d=M.delta[n-1],r=rng(base()+'|round'+n);
+  const d=M.baseD[n-1],r=rng(base()+'|round'+n);
   const big=d.map((v,i)=>[Math.abs(v),i]).sort((a,b)=>b[0]-a[0])[0][1];
   const spinner=1+Math.floor(r()*S.players);
-  const order=shuffle([0,1,2,3],r);const news={};let k=0;
+  const order=shuffle(STOCKS.map((_,i)=>i),r);const news={};let k=0;
   for(let p=1;p<=S.players;p++){
     if(p===spinner)continue;
-    const s=order[k%4];k++;
+    const s=order[k%S.nst];k++;
     const rumor=r()<0.35,fake=rumor&&r()<0.5;
     const shown=fake?(d[s]>0?-ri(r,1,3):d[s]<0?ri(r,1,3):(r()<0.5?3:-3)):d[s];
     const lo=shown>0?Math.max(1,shown-ri(r,0,1)):shown<0?shown-ri(r,0,1):0;
@@ -297,11 +327,14 @@ function roundInfo(M,n){
   }
   return {big,spinner,news};
 }
+const DIV=3;
+function shockTxt(sh){if(!sh)return '';const a=STOCKS[sh.x],b=STOCKS[sh.y];return ['💥 ตลาดแตก! ทุกหุ้นร่วง −3','🚀 ตลาดกระทิง! ทุกหุ้นพุ่ง +3',`🔥 ${a[0]} ${a[1]} ราคาพุ่ง ×2!`,`🌋 ${a[0]} ${a[1]} ล้มละลาย! ราคาเหลือ 1`,`🔀 ${a[0]} ${a[1]} กับ ${b[0]} ${b[1]} สลับราคากัน!`,`💸 ${a[0]} ${a[1]} แจกปันผล ${DIV} ต่อหุ้น! (คนชอร์ตต้องจ่าย)`][sh.t]}
+const tLock=()=>S.tm>0&&(!G.tEnd||Date.now()>G.tEnd);
 const worth=(M,n)=>G.cash+G.hold.reduce((a,h,i)=>a+h*M.price[n-1][i],0);
 function fillSel(){$('#players').innerHTML=Array.from({length:6},(_,i)=>i+3).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
 function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
 function render(){
-  $('#code').value=S.code;$('#players').value=S.players;$('#len').value=S.len;$('#game').value=S.game;
+  $('#code').value=S.code;$('#players').value=S.players;$('#len').value=S.len;$('#nst').value=S.nst;$('#tm').value=S.tm;$('#game').value=S.game;
   if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#port').innerHTML='<div style="grid-column:1/-1">ใส่รหัสแก๊งก่อน (อย่างน้อย 3 ตัวอักษร)</div>';$('#head').textContent='📰 รอเปิดตลาด';$('#env').className='env';$('#env').innerHTML='<div><span class="stamp">CONFIDENTIAL</span><div class="hint">ตั้งค่าห้องให้ครบก่อน</div></div>';$('#mk').innerHTML='';$('#res').innerHTML='';$('#log').innerHTML='';return}
   const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
   $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · เกมที่ ${S.game} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
@@ -316,18 +349,20 @@ function render(){
     $('#res').innerHTML=`<div class="end">🏆 นับทรัพย์สินกันเลย!</div><div class="row" style="margin-top:10px"><button class="btn go" id="newGame">🔁 เกมใหม่ (ตลาดชุดใหม่)</button></div>`;renderLog();return}
   $('#reveal').disabled=false;
   const R=roundInfo(M,n),spin=R.spinner===S.seat,st=STOCKS[R.big];
-  $('#head').innerHTML=`📰 ข่าวพาดหัวรอบ ${n}: มีกระแสแรงในวงการ${st[2]}!<small>ทุกคนเห็นข่าวนี้เหมือนกัน แต่ไม่รู้ว่าขึ้นหรือลง</small>`;
+  $('#head').innerHTML=`📰 ข่าวพาดหัวรอบ ${n}: มีกระแสแรงในวงการ${st[2]}!<small>ทุกคนเห็นข่าวนี้เหมือนกัน แต่ไม่รู้ว่าขึ้นหรือลง</small>${M.shock[n-1]?'<span class="warn">⚡ ลือกันว่ารอบนี้จะมีเหตุการณ์ช็อกตลาด… ไม่มีใครรู้ว่าอะไร ยกเว้นนักปั่น</span>':''}`;
   const env=$('#env');
   if(!open){env.className='env';env.innerHTML=`<div><span class="stamp">CONFIDENTIAL</span><div style="font:600 calc(17px*var(--fs)) Mitr">👆 แตะเพื่อเปิดซองข่าวลับ</div><div class="hint">รอบ ${n} · ที่นั่ง ${S.seat} · อย่าให้ใครเห็นจอ</div></div>`}
-  else if(spin){env.className='env open';env.innerHTML=`<div><div style="font-size:calc(40px*var(--fs))">🦹</div><div class="big">คุณคือนักปั่นรอบนี้!</div><table>${STOCKS.map((s,i)=>`<tr><td>${s[0]} ${s[1]}</td><td style="color:${M.delta[n-1][i]>0?'#13915a':M.delta[n-1][i]<0?'#d23a4a':'#555'}">${M.delta[n-1][i]>0?'+':''}${M.delta[n-1][i]}</td></tr>`).join('')}</table><div class="tip">ห้ามซื้อขายรอบนี้ ได้ 3 เงินต่อทุกคนที่ขาดทุน ปล่อยข่าวหลอกให้เนียน!</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
+  else if(spin){env.className='env open';env.innerHTML=`<div><div style="font-size:calc(40px*var(--fs))">🦹</div><div class="big">คุณคือนักปั่นรอบนี้!</div>${M.shock[n-1]?`<div class="shock" style="margin-top:8px">${shockTxt(M.shock[n-1])}</div>`:''}<table>${STOCKS.map((s,i)=>`<tr><td>${s[0]} ${s[1]}</td><td style="color:${M.delta[n-1][i]>0?'#13915a':M.delta[n-1][i]<0?'#d23a4a':'#555'}">${M.delta[n-1][i]>0?'+':''}${M.delta[n-1][i]}</td></tr>`).join('')}</table><div class="tip">ห้ามซื้อขายรอบนี้ ได้ +3 ต่อทุกคนที่ขาดทุน แต่เสีย −3 ต่อทุกคนที่โหวตจับคุณถูก ตัวเลขนี้รวมการ์ดช็อกแล้ว ปล่อยข่าวหลอกให้เนียน!</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
   else{const nw=R.news[S.seat],s=STOCKS[nw.s];env.className='env open';env.innerHTML=`<div><div style="font-size:calc(40px*var(--fs))">${s[0]}</div><div class="big">${esc(s[1])} ${esc(nw.txt)}</div><span class="tag" style="background:${nw.rumor?'#ffe3a3':'#c9f0dc'}">${nw.rumor?'🌫️ ข่าวลือ (อาจจริงหรือปลอมก็ได้)':'🔒 ข่าวชัวร์ จริงแน่นอน'}</span><div class="tip">จะบอกคนอื่นตามจริง โกหก หรือเก็บไว้ก็ได้ ระวังนักปั่นที่รู้ทุกอย่าง</div><div class="hint">แตะอีกครั้งเพื่อปิด</div></div>`}
-  $('#mk').innerHTML=stockRows(M,curP,G.revealed?M.price[n]:null,spin||G.revealed);
+  $('#mk').innerHTML=stockRows(M,curP,G.revealed?M.price[n]:null,spin||G.revealed||tLock());
+  renderTimer(spin);renderVote(R);
   if(G.revealed){
-    const before=G.hold.reduce((a,h,i)=>a+h*curP[i],0),after=G.hold.reduce((a,h,i)=>a+h*M.price[n][i],0),pl=after-before;
-    $('#res').innerHTML=`<div class="res"><table><tr><th>หุ้น</th><th class="n">ก่อน</th><th class="n">หลัง</th><th class="n">เปลี่ยน</th></tr>${STOCKS.map((s,i)=>{const dd=M.price[n][i]-curP[i];return `<tr><td>${s[0]} ${s[1]}</td><td class="n">${curP[i]}</td><td class="n">${M.price[n][i]}</td><td class="n ${dd>0?'u':dd<0?'d':''}">${dd>0?'+':''}${dd}</td></tr>`}).join('')}</table>
-      <p style="margin:10px 0 4px">🦹 นักปั่นรอบนี้: <b>ที่นั่ง ${R.spinner}</b></p>
+    const sh=M.shock[n-1],dv=G.div[n]||0,before=G.hold.reduce((a,h,i)=>a+h*curP[i],0),after=G.hold.reduce((a,h,i)=>a+h*M.price[n][i],0),pl=after-before+dv;
+    const vt=G.vote[n],vline=spin?'':vt?(vt===R.spinner?'<p class="u" style="font:600 16px Mitr">🎯 โหวตจับนักปั่นถูก! +5</p>':`<p style="font:600 16px Mitr">❌ โหวตผิด (คุณโหวตที่นั่ง ${vt})</p>`):'<p style="color:var(--muted)">คุณไม่ได้โหวตรอบนี้</p>';
+    $('#res').innerHTML=`<div class="res">${sh?`<div class="shock">${shockTxt(sh)}</div>`:''}${dv?`<p class="${dv>0?'u':'d'}" style="font:600 16px Mitr">💸 ปันผล: ${dv>0?'ได้รับ +'+dv:'ต้องจ่าย '+dv} (ถือ ${G.hold[sh.x]} หุ้น)</p>`:''}<table><tr><th>หุ้น</th><th class="n">ก่อน</th><th class="n">หลัง</th><th class="n">เปลี่ยน</th></tr>${STOCKS.map((s,i)=>{const dd=M.price[n][i]-curP[i];return `<tr><td>${s[0]} ${s[1]}</td><td class="n">${curP[i]}</td><td class="n">${M.price[n][i]}</td><td class="n ${dd>0?'u':dd<0?'d':''}">${dd>0?'+':''}${dd}</td></tr>`}).join('')}</table>
+      <p style="margin:10px 0 4px">🦹 นักปั่นรอบนี้: <b>ที่นั่ง ${R.spinner}</b></p>${vline}
       <table>${Object.entries(R.news).map(([p,nw])=>`<tr><td>ที่นั่ง ${p}</td><td>${STOCKS[nw.s][0]} ${esc(nw.txt)}</td><td class="n">${nw.rumor?(nw.fake?'🌫️ ❌ ปลอม':'🌫️ ✅ จริง'):'🔒 ✅'}</td></tr>`).join('')}</table>
-      ${spin?`<div style="margin-top:10px"><label for="losers" style="font:600 14px Mitr">ใส่จำนวนคนที่ขาดทุนรอบนี้ (ให้ทุกคนยกมือ)</label><div class="row" style="margin-top:6px"><input id="losers" type="number" min="0" max="${S.players-1}" inputmode="numeric" style="flex:1" value="${G.bonus[n]??''}"><button class="btn go" id="takeBonus" ${G.bonus[n]!=null?'disabled':''}>รับโบนัส</button></div></div>`:`<p class="pl ${pl>0?'u':pl<0?'d':''}">${pl>0?'📈 รอบนี้คุณกำไร +'+pl:pl<0?'📉 รอบนี้คุณขาดทุน '+pl+' (ยกมือด้วยนะ)':'➖ รอบนี้เสมอตัว'}</p>`}
+      ${spin?`<div style="margin-top:10px"><label for="losers" style="font:600 14px Mitr">😭 จำนวนคนที่ขาดทุนรอบนี้ (ยกมือ) · +3 ต่อคน</label><input id="losers" type="number" min="0" max="${S.players-1}" inputmode="numeric" style="margin:6px 0 10px" value="${G.bonus[n]?.l??''}"><label for="catch" style="font:600 14px Mitr">🕵️ จำนวนคนที่โหวตจับคุณถูก (ยกมือ) · −3 ต่อคน</label><input id="catch" type="number" min="0" max="${S.players-1}" inputmode="numeric" style="margin:6px 0 10px" value="${G.bonus[n]?.c??''}"><button class="btn go" id="takeBonus" style="width:100%" ${G.bonus[n]!=null?'disabled':''}>${G.bonus[n]!=null?'รับแล้ว '+(G.bonus[n].v>=0?'+':'')+G.bonus[n].v:'คิดโบนัสนักปั่น'}</button></div>`:`<p class="pl ${pl>0?'u':pl<0?'d':''}">${pl>0?'📈 รอบนี้คุณกำไร +'+pl:pl<0?'📉 รอบนี้คุณขาดทุน '+pl+' (ยกมือด้วยนะ)':'➖ รอบนี้เสมอตัว'}</p>`}
       <div class="row" style="margin-top:12px"><button class="btn go" id="nextR">รอบถัดไป →</button></div></div>`;
   }else $('#res').innerHTML='';
   $('#reveal').textContent=G.revealed?'✅ ปิดตลาดแล้ว':'🔔 ปิดตลาดและเฉลย';$('#reveal').disabled=G.revealed;
@@ -335,24 +370,49 @@ function render(){
 }
 function stockRows(M,cur,next,lock){
   return STOCKS.map((s,i)=>{const prev=G.round>1&&G.round<=S.len+1?M.price[G.round-2][i]:null,ch=prev!=null?cur[i]-prev:null;
+    const h=G.hold[i];
     return `<div class="st"><span class="em">${s[0]}</span><span class="nm">${s[1]}<small>วงการ${s[2]}</small></span><span class="pr">${cur[i]}${ch!=null?`<em class="${ch>0?'u':ch<0?'d':''}">${ch>0?'▲'+ch:ch<0?'▼'+(-ch):'–'}</em>`:''}</span>
-    <div class="tr"><span>ถืออยู่ ${G.hold[i]} หุ้น</span><div class="row"><button class="btn sm" data-sell="${i}" ${lock||G.hold[i]<1?'disabled':''}>ขาย 1</button><button class="btn sm go" data-buy="${i}" ${lock||G.cash<cur[i]||G.hold[i]>=20?'disabled':''}>ซื้อ 1</button></div></div></div>`}).join('');
+    <div class="tr">${h>0?`<span>ถืออยู่ ${h} หุ้น</span>`:h<0?`<span class="short">📉 ชอร์ตอยู่ ${-h} หุ้น</span>`:'<span>ยังไม่มีหุ้น</span>'}<div class="row"><button class="btn sm" data-sell="${i}" ${lock||h<=-5?'disabled':''}>${h>0?'ขาย 1':'📉 ชอร์ต 1'}</button><button class="btn sm go" data-buy="${i}" ${lock||G.cash<cur[i]||h>=20?'disabled':''}>${h<0?'ซื้อคืน 1':'ซื้อ 1'}</button></div></div></div>`}).join('');
 }
 function renderLog(){$('#log').innerHTML=G.log.length?'<b>📒 บันทึกของคุณ</b>'+G.log.slice().reverse().map(x=>`<div>${esc(x)}</div>`).join(''):''}
 $('#mk').addEventListener('click',e=>{
-  if(!ready()||G.revealed)return;const M=market(),cur=M.price[G.round-1];
+  if(!ready()||G.revealed||tLock())return;const M=market(),cur=M.price[G.round-1];if(roundInfo(M,G.round).spinner===S.seat)return;
   const b=e.target.closest('[data-buy]'),s=e.target.closest('[data-sell]');
   if(b){const i=+b.dataset.buy;if(G.cash>=cur[i]&&G.hold[i]<20){G.cash-=cur[i];G.hold[i]++}}
-  if(s){const i=+s.dataset.sell;if(G.hold[i]>0){G.cash+=cur[i];G.hold[i]--}}
+  if(s){const i=+s.dataset.sell;if(G.hold[i]>-5){G.cash+=cur[i];G.hold[i]--}}
   store();render();
 });
 $('#res').addEventListener('click',e=>{
   const id=e.target.closest('button')?.id;if(!id)return;const M=market(),n=G.round;
-  if(id==='takeBonus'){const v=Math.max(0,Math.min(S.players-1,parseInt($('#losers').value)||0));G.bonus[n]=v;G.cash+=v*3;G.log.push(`รอบ ${n}: นักปั่นได้โบนัส ${v} คน × 3 = +${v*3}`);store();render()}
-  if(id==='nextR'){const after=worth(M,n+1);G.log.push(`รอบ ${n}: ทรัพย์สินรวม ${after}`);G.cash=G.cash;G.round++;G.revealed=false;G.start=null;open=false;store();render();window.scrollTo({top:0,behavior:'smooth'})}
+  if(id==='takeBonus'){const cl=x=>Math.max(0,Math.min(S.players-1,parseInt(x)||0)),l=cl($('#losers').value),c=cl($('#catch').value),v=3*l-3*c;G.bonus[n]={l,c,v};G.cash+=v;G.log.push(`รอบ ${n}: นักปั่น ขาดทุน ${l} คน (+${3*l}) โดนจับ ${c} คน (−${3*c}) = ${v>=0?'+':''}${v}`);store();render()}
+  if(id==='nextR'){const after=worth(M,n+1);G.log.push(`รอบ ${n}: ทรัพย์สินรวม ${after}`);G.cash=G.cash;G.round++;G.revealed=false;G.start=null;G.tEnd=null;open=false;store();render();window.scrollTo({top:0,behavior:'smooth'})}
   if(id==='newGame'){S.game++;save();load();open=false;render()}
 });
-$('#reveal').onclick=()=>{if(G.revealed||!ready())return;if(!armed){armed=true;$('#reveal').textContent='ทุกคนซื้อขายเสร็จแล้วใช่ไหม? แตะอีกครั้ง';setTimeout(()=>{armed=false;if(!G.revealed)$('#reveal').textContent='🔔 ปิดตลาดและเฉลย'},3500);return}armed=false;G.revealed=true;store();render()};
+$('#reveal').onclick=()=>{if(G.revealed||!ready())return;if(!armed){armed=true;$('#reveal').textContent='ทุกคนซื้อขายเสร็จแล้วใช่ไหม? แตะอีกครั้ง';setTimeout(()=>{armed=false;if(!G.revealed)$('#reveal').textContent='🔔 ปิดตลาดและเฉลย'},3500);return}armed=false;G.revealed=true;
+  const M=market(),n=G.round,R=roundInfo(M,n),sh=M.shock[n-1];
+  if(sh&&sh.t===5&&G.hold[sh.x]){const v=DIV*G.hold[sh.x];G.div[n]=v;G.cash+=v;G.log.push(`รอบ ${n}: ปันผล ${STOCKS[sh.x][1]} ${v>0?'+':''}${v}`)}
+  if(R.spinner!==S.seat&&G.vote[n]===R.spinner){G.cash+=5;G.log.push(`รอบ ${n}: โหวตจับนักปั่นถูก +5`)}
+  store();render()};
+function renderTimer(spin){
+  const el=$('#tmr');if(!S.tm||G.revealed||G.round>S.len){el.innerHTML='';el.className='tmr';return}
+  if(!G.tEnd){el.className='tmr';el.innerHTML=`<button class="btn go" id="tStart">▶️ เริ่มจับเวลาซื้อขาย ${S.tm} วิ</button><small>นับ 3-2-1 แล้วทุกคนกดพร้อมกัน · ก่อนกดยังซื้อขายไม่ได้</small>`;return}
+  el.innerHTML='<div class="tt"><span id="tLab"></span><span id="tNum"></span></div><div class="tbar"><i id="tBar"></i></div>';tick();
+}
+let wasLocked=null;
+function tick(){
+  if(!ready()||!S.tm||!G.tEnd||G.revealed){wasLocked=null;return}
+  const left=Math.max(0,G.tEnd-Date.now()),sec=Math.ceil(left/1000),el=$('#tmr');
+  if($('#tNum')){$('#tNum').textContent=sec>0?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'0:00';$('#tLab').textContent=sec>0?'⏱️ เวลาซื้อขาย':'⏰ หมดเวลา! โหวตแล้วกดปิดตลาด';$('#tBar').style.width=(left/(S.tm*1000)*100)+'%';el.className='tmr'+(sec<=10?' hot':'')}
+  const lk=left<=0,was=wasLocked;wasLocked=lk;if(was===false&&lk){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}render()}
+}
+setInterval(tick,250);
+$('#tmr').addEventListener('click',e=>{if(e.target.closest('#tStart')&&!G.tEnd){G.tEnd=Date.now()+S.tm*1000;wasLocked=false;store();render()}});
+function renderVote(R){
+  const el=$('#vote');if(G.revealed||G.round>S.len){el.innerHTML='';return}
+  const v=G.vote[G.round]||'';
+  el.innerHTML=`<label for="voteSel">🕵️ โหวตจับนักปั่น (คิดว่าใครปั่นรอบนี้?)</label><select id="voteSel"><option value="">— ยังไม่โหวต —</option>${Array.from({length:S.players},(_,i)=>i+1).filter(x=>x!==S.seat).map(x=>`<option value="${x}" ${x===v?'selected':''}>ที่นั่ง ${x}</option>`).join('')}</select><small>ทายถูก +5 · ล็อกตอนกดปิดตลาด · นักปั่นก็โหวตได้เพื่อเนียน</small>`;
+}
+$('#vote').addEventListener('change',e=>{if(e.target.id==='voteSel'&&!G.revealed){G.vote[G.round]=+e.target.value||0;if(!G.vote[G.round])delete G.vote[G.round];store()}});
 function toggle(){if(!ready()||G.round>S.len)return;open=!open;clearTimeout(hideT);if(open)hideT=setTimeout(()=>{open=false;render()},15000);render()}
 $('#env').onclick=toggle;$('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
 const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();load();open=false;render()};
@@ -360,6 +420,8 @@ $('#code').addEventListener('input',e=>{set('code',e.target.value);$('#code').fo
 $('#players').onchange=e=>set('players',+e.target.value);
 $('#seat').onchange=e=>set('seat',+e.target.value);
 $('#len').onchange=e=>set('len',+e.target.value);
+$('#nst').onchange=e=>set('nst',+e.target.value);
+$('#tm').onchange=e=>{S.tm=+e.target.value;save();render()};
 $('#game').onchange=e=>set('game',Math.max(1,parseInt(e.target.value)||1));
 $('#gMinus').onclick=()=>set('game',Math.max(1,S.game-1));
 $('#gPlus').onclick=()=>set('game',S.game+1);
