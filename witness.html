@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พยานจากจักรวาลคู่ขนาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: นักสืบสายตรรกะที่รู้ว่ามีพยานคนหนึ่งหลุดมาจากอีกจักรวาล ทุกคนพูดความจริงของตัวเอง แต่ความจริงไม่ตรงกัน
+IDEA: บอร์ดสืบสวนกับเส้นเวลา มีรอยแยกของมิติซ่อนอยู่
+PICTURE: แผนผังห้องเชื่อมกันด้วยเส้น ตารางไทม์ไลน์ตัวละคร×เวลา บัตรคำให้การของพยาน
+COLOUR and TYPE: น้ำเงินอวกาศ ม่วงมิติคู่ขนาน ทองเวลา ชมพูข้อขัดแย้ง / Mitr + IBM Plex Sans Thai
+LAYOUT: ตั้งค่า → คดี (เหตุการณ์+แผนผัง) → คำให้การของฉัน → ตารางจดโน้ต → นาฬิกา → เฉลย
+*/
+:root{--fs:1;color-scheme:dark;--bg:#0d1022;--panel:#161b36;--line:#2b3361;--cream:#eef0ff;--ink:#141733;--gold:#ffd166;--violet:#a78bfa;--pink:#ff6b9a;--mint:#5eead4;--muted:#a3a9d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(760px 440px at 50% -8%,#2a2f6b 0,var(--bg) 62%);color:var(--cream);font:calc(16px*var(--fs))/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,12px) 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{font:600 calc(clamp(28px,6vw,42px)*var(--fs))/1.1 Mitr,sans-serif;margin:0}
+h1 span{color:var(--violet)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:calc(14px*var(--fs))}
+h2{font:600 calc(18px*var(--fs)) Mitr;margin:0 0 10px}
+h2 small{font:400 calc(13px*var(--fs)) "IBM Plex Sans Thai";color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+#setp summary{font:600 calc(16px*var(--fs)) Mitr;cursor:pointer;min-height:30px}
+#setp summary b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.f label{display:block;font:600 calc(14px*var(--fs)) Mitr;margin-bottom:6px;color:#e3e6ff}
+.f.full{grid-column:1/-1}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#0a0d1d;color:var(--cream);font:600 16px "IBM Plex Sans Thai";padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center}
+.btn{font:600 calc(15px*var(--fs)) Mitr;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:#232a52;color:var(--cream);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.vi{background:var(--violet);border-color:var(--violet);color:#1a0f3a}
+.btn.sm{min-height:44px;padding:6px 12px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,input:focus,select:focus,summary:focus-visible,.nc:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 14px;border:1.5px dashed #3e4783;border-radius:12px}
+.check b{font-size:calc(26px*var(--fs));letter-spacing:6px}
+.check small{color:var(--muted)}
+.event{background:linear-gradient(135deg,#3b2a6b,#1d2350);border:1.5px solid var(--violet);border-radius:16px;padding:12px 14px}
+.event b{color:var(--gold);font-family:Mitr}
+.event p{margin:4px 0 0}
+.mapbox{margin-top:12px;background:#0a0d1d;border:1px solid var(--line);border-radius:14px;padding:8px}
+.mapbox svg{width:100%;height:auto;display:block}
+.rule{font-size:calc(13.5px*var(--fs));color:var(--muted);margin:8px 0 0}
+.cast{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cast span{background:#0a0d1d;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:calc(14px*var(--fs))}
+.me{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.me .av{font-size:calc(36px*var(--fs))}
+.me b{font:600 calc(17px*var(--fs)) Mitr;display:block}
+.me small{color:var(--muted)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{background:var(--cream);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:calc(15.5px*var(--fs));border-left:6px solid var(--gold)}
+.facts li b{font-family:Mitr}
+.facts li.neg{border-left-color:var(--mint)}
+.facts li.bad{border-left-color:var(--pink);background:#ffe3ec}
+.facts li .was{display:block;font-size:calc(13px*var(--fs));color:#b0204e;margin-top:2px}
+.ngrid{overflow-x:auto}
+.ngrid table{border-collapse:separate;border-spacing:3px;min-width:100%}
+.ngrid th{font:600 calc(12.5px*var(--fs)) Mitr;color:var(--muted);padding:2px 4px;white-space:nowrap;text-align:center}
+.ngrid th.c{text-align:left}
+.nc{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#0a0d1d;color:var(--cream);font-size:calc(20px*var(--fs));cursor:pointer;padding:0}
+.nc.cul{outline:3px solid var(--pink);outline-offset:-3px}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.clock{font:600 calc(clamp(40px,11vw,60px)*var(--fs))/1 Mitr;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--pink)}
+.ans{margin-top:12px;background:#0a0d1d;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ans .big{font:600 calc(19px*var(--fs))/1.4 Mitr}
+.ans .big b{color:var(--gold)}
+.record{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.record span{background:#0a0d1d;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font:600 calc(14px*var(--fs)) Mitr}
+.note{font-size:calc(13px*var(--fs));color:var(--muted);margin:8px 0 0}
+.modal{position:fixed;inset:0;z-index:40;background:#000b;backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.modal.show{display:grid;justify-items:center;align-items:start}
+.mbox{width:100%;max-width:600px;background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,28px);animation:pop .3s ease}
+.mbox h2{font:600 calc(25px*var(--fs)) Mitr;margin:0 0 10px}
+.mbox h3{font:600 calc(17px*var(--fs)) Mitr;margin:16px 0 8px}
+.mbox ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mbox ol li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;background:#fff;border:1.5px solid #dcdcf0;border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs))}
+.mbox ol li b.n{width:30px;height:30px;border-radius:50%;background:#5b45c9;color:#fff;display:grid;place-items:center;font:600 15px Mitr}
+.box{background:#fff6da;border:1.5px dashed #c9962c;border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box.alt{background:#ece8ff;border-color:#6d5bd0}
+.box.no{background:#ffe9ef;border-color:#d0566f}
+.mbox .close{width:100%;margin-top:16px}
+.mbox label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:calc(14px*var(--fs));color:#4d5070;cursor:pointer}
+.mbox label input{width:20px;height:20px;min-height:20px}
+.fsz{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:4px;padding:5px;background:#080a18;border:1px solid var(--line);border-radius:999px}
+.fsz button{font:600 16px Mitr,sans-serif;min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.fsz button:disabled{opacity:.35}
+.fsz #fsv{min-width:62px;font-size:15px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- theme layer ---- */
+body{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff9,transparent),radial-gradient(1px 1px at 70% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff7,transparent),radial-gradient(600px 300px at 80% 110%,rgba(167,139,250,.18),transparent 70%),radial-gradient(760px 440px at 50% -8%,#2a2f6b 0,#0d1022 62%) !important;background-attachment:scroll !important}
+.th-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.th-deco span{position:absolute;font-size:clamp(22px,5vw,40px);opacity:.2;animation:th-float 9s ease-in-out infinite}
+.wrap{position:relative;z-index:1}
+.th-rib{display:inline-block;font:600 calc(12px*var(--fs)) Mitr;letter-spacing:.5px;padding:3px 14px;border-radius:999px;background:#a78bfa;color:#1a0f3a;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+h1{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 26px rgba(167,139,250,.55)}
+.panel{border-width:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+.btn{border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn:disabled{box-shadow:none}
+@keyframes th-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes th-rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.4}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+@keyframes th-tw{0%,100%{opacity:.06;transform:scale(.8)}50%{opacity:.45;transform:scale(1.15)}}
+
+@media(prefers-reduced-motion:reduce){.th-deco span,.th-run{animation:none!important}}
+.th-hero{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;margin:4px 0 14px;padding:10px 8px;border-radius:20px;background:linear-gradient(135deg,#a78bfa33,#2a2f6b);border:2px solid #a78bfa88;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.th-hero span{font-size:calc(clamp(30px,9vw,46px)*var(--fs));line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));animation:th-hop 2.6s ease-in-out infinite}
+.th-hero span:nth-child(2){animation-delay:.25s}.th-hero span:nth-child(3){animation-delay:.5s}.th-hero span:nth-child(4){animation-delay:.75s}.th-hero span:nth-child(5){animation-delay:1s}
+@keyframes th-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-9px) rotate(-6deg)}}
+.th-deco span{opacity:.28}
+@media(prefers-reduced-motion:reduce){.th-hero span{animation:none!important}}
+
+/* ---- generated light mode ---- */
+html.light{color-scheme:light;--bg:#e9ebf7;--panel:#e1e4f3;--line:#d1d5eb;--cream:#000847;--ink:#141733;--gold:#ffd166;--violet:#a78bfa;--pink:#ff6b9a;--mint:#5eead4;--muted:#2c3362}
+html.light body{background:radial-gradient(760px 440px at 50% -8%,#cdd0eb 0,#e9ebf7 62%);color:#000847}
+html.light h1 span{color:#230283}
+html.light .sub{color:#2c3362}
+html.light h2 small{color:#2c3362}
+html.light .panel{background:#e1e4f3;border:1px solid #d1d5eb}
+html.light #setp summary b{color:#996b00}
+html.light .f label{color:#00084e}
+html.light input,html.light select{border:1.5px solid #d1d5eb;background:#eaedf8;color:#000847}
+html.light .btn{border:1.5px solid #d1d5eb;background:#d7daee;color:#000847}
+html.light .btn.go{background:#ffd166;border-color:#ffd166;color:#141733}
+html.light .btn.vi{background:#a78bfa;border-color:#a78bfa;color:#1a0f3a}
+html.light .btn:focus-visible,html.light input:focus,html.light select:focus,html.light summary:focus-visible,html.light .nc:focus-visible{outline:3px solid #ffe08a}
+html.light .check{border:1.5px dashed #c5c9e3}
+html.light .check small{color:#2c3362}
+html.light .event{background:linear-gradient(135deg,#d5cdeb,#d7daf1);border:1.5px solid #a78bfa}
+html.light .event b{color:#996b00}
+html.light .mapbox{background:#eaedf8;border:1px solid #d1d5eb}
+html.light .rule{color:#2c3362}
+html.light .cast span{background:#eaedf8;border:1px solid #d1d5eb}
+html.light .me small{color:#2c3362}
+html.light .facts li{background:#eef0ff;color:#141733;border-left:6px solid #ffd166}
+html.light .facts li.neg{border-left-color:#5eead4}
+html.light .facts li.bad{border-left-color:#ff6b9a;background:#ffe3ec}
+html.light .facts li .was{color:#b0204e}
+html.light .ngrid th{color:#2c3362}
+html.light .nc{border:1px solid #d1d5eb;background:#eaedf8;color:#000847}
+html.light .nc.cul{outline:3px solid #ff6b9a}
+html.light .clock.low{color:#960030}
+html.light .ans{background:#eaedf8;border:1px solid #d1d5eb}
+html.light .ans .big b{color:#996b00}
+html.light .record span{background:#eaedf8;border:1px solid #d1d5eb}
+html.light .note{color:#2c3362}
+html.light .modal{background:#000b}
+html.light .mbox{background:#eef0ff;color:#141733}
+html.light .mbox ol li{background:#fff;border:1.5px solid #dcdcf0}
+html.light .mbox ol li b.n{background:#5b45c9;color:#1f1f1f}
+html.light .box{background:#fff6da;border:1.5px dashed #c9962c}
+html.light .box.alt{background:#ece8ff;border-color:#6d5bd0}
+html.light .box.no{background:#ffe9ef;border-color:#d0566f}
+html.light .mbox label{color:#4d5070}
+html.light .fsz{background:#eceef9;border:1px solid #d1d5eb}
+html.light .fsz button{border:0;background:transparent;color:#000847}
+html.light body{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff9,transparent),radial-gradient(1px 1px at 70% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff7,transparent),radial-gradient(600px 300px at 80% 110%,rgba(167,139,250,.18),transparent 70%),radial-gradient(760px 440px at 50% -8%,#cdd0eb 0,#e9ebf7 62%) !important}
+html.light .th-rib{background:#a78bfa;color:#1a0f3a}
+html.light .panel{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%)}
+html.light .th-hero{background:linear-gradient(135deg,#a78bfa33,#cdd0eb);border:2px solid #a78bfa88}
+html.light .fsz #thmBtn{font-size:20px}
+.mapbox .lab{fill:var(--cream)}
+</style>
+<script>
+(function(){var A='light',D='dark',m=null;try{m=localStorage.getItem('gang-theme')}catch(e){}
+var r=document.documentElement;if(m===A)r.classList.add(A);
+window.__thm=function(){var on=r.classList.toggle(A);try{localStorage.setItem('gang-theme',on?A:D)}catch(e){}__thmLabel()};
+window.__thmLabel=function(){var b=document.getElementById('thmBtn');if(!b)return;var dark=(A==='light')!==r.classList.contains(A);b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด');b.title=b.getAttribute('aria-label')};
+document.addEventListener('DOMContentLoaded',__thmLabel)})();
+</script>
+
+</head>
+<body>
+<div class="th-deco" aria-hidden="true"><span style="left:4%;top:8%;animation-delay:0.0s">🕰️</span><span style="left:88%;top:12%;animation-delay:0.9s">🌀</span><span style="left:6%;top:44%;animation-delay:1.8s">🔍</span><span style="left:90%;top:50%;animation-delay:2.7s">🪐</span><span style="left:46%;top:4%;animation-delay:3.6s">⏳</span><span style="left:3%;top:82%;animation-delay:4.5s">🗝️</span><span style="left:84%;top:86%;animation-delay:5.4s">🌌</span><span style="left:52%;top:94%;animation-delay:6.3s">🕵️</span></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="th-rib">🌀 รอยแยกมิติเปิดแล้ว!</div>
+<h1>🕰️ พยานจาก<span>จักรวาลคู่ขนาน</span></h1>
+      <p class="sub">4–8 คน ทุกคนเป็นพยานที่เห็นเหตุการณ์คนละท่อน แต่มีหนึ่งคนหลุดมาจากอีกจักรวาล ข้อมูลผิดแบบเนียน ๆ และไม่รู้ตัว ใช้ตรรกะจับข้อขัดแย้ง แล้วไขคดีให้ได้</p>
+    </div>
+    <button class="btn go" id="helpBtn" style="white-space:nowrap;flex:none">📖 วิธีเล่น</button>
+  </header>
+  <div class="th-hero" aria-hidden="true"><span>🕰️</span><span>🌀</span><span>🕵️</span><span>🔍</span><span>⏳</span></div>
+
+
+  <details class="panel" id="setp" open>
+    <summary id="sum">⚙️ ตั้งค่าห้อง</summary>
+    <div class="grid2">
+      <div class="f full"><label for="code">รหัสแก๊ง (ทุกเครื่องใช้รหัสเดียวกัน)</label><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="16" autocomplete="off" placeholder="เช่น RIFT42"><button class="btn sm" id="newCode">🎲 สุ่ม</button></div></div>
+      <div class="f"><label for="players">จำนวนผู้เล่น</label><select id="players"></select></div>
+      <div class="f"><label for="seat">เลขที่นั่งของฉัน</label><select id="seat"></select></div>
+      <div class="f"><label for="mins">เวลาสืบสวน</label><select id="mins"><option value="0">ไม่จับเวลา</option><option value="8">8 นาที</option><option value="10" selected>10 นาที</option><option value="12">12 นาที</option></select></div>
+      <div class="f"><label for="cno">คดีที่</label><div class="step"><button class="btn sm" id="cMinus" aria-label="คดีก่อนหน้า">−</button><input id="cno" inputmode="numeric" value="1"><button class="btn sm" id="cPlus" aria-label="คดีถัดไป">+</button></div></div>
+    </div>
+    <div class="check"><span><small>รหัสยืนยัน ต้องตรงกันทุกเครื่อง</small><br><b id="fp">—</b></span><small>ทุกค่ายกเว้นเลขที่นั่ง ต้องเหมือนกันทุกเครื่อง</small></div>
+  </details>
+
+  <div id="main"></div>
+</div>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="mbox">
+    <h2 id="helpT">📖 วิธีเล่น พยานจากจักรวาลคู่ขนาน</h2>
+    <h3>🎯 เป้าหมาย (ทั้งวงเป็นทีมเดียวกัน)</h3>
+    <div class="box"><p>ทุกคนได้ <b>คำให้การ</b> คนละชุด เช่น “21:15 เห็น แม่ครัวมะลิ อยู่ที่ห้องสมุด” แต่มี <b>1 คนเป็นพยานจากจักรวาลคู่ขนาน</b> ข้อมูลบางข้อของคนนั้นผิด และ <b>เจ้าตัวก็ไม่รู้</b> ทีมต้องหา <b>พยานผิดจักรวาล</b> แล้วใช้ข้อมูลจริงหา <b>คนร้าย</b></p></div>
+    <h3>🔁 ขั้นตอน</h3>
+    <ol>
+      <li><b class="n">1</b><span>ตั้งค่าให้ตรงกัน แต่ละคนเลือกเลขที่นั่งไม่ซ้ำกัน ทุกเครื่องจะเห็น <b>เหตุการณ์</b> และ <b>แผนผังห้อง</b> เดียวกัน</span></li>
+      <li><b class="n">2</b><span>ผลัดกัน <b>อ่านคำให้การของตัวเองตามจริงทุกข้อ</b> ห้ามแต่งเพิ่ม ห้ามโกหก ถ้าเล่นออนไลน์กด 📋 คัดลอกไปวางในแชตได้</span></li>
+      <li><b class="n">3</b><span>ช่วยกันต่อไทม์ไลน์ในตาราง แล้วมองหา <b>ข้อขัดแย้ง</b></span></li>
+      <li><b class="n">4</b><span>นับ 3 แล้ว <b>ชี้พร้อมกัน</b> ว่าใครคือพยานผิดจักรวาล จากนั้นตัดคำให้การของคนนั้นทิ้ง แล้วระบุ <b>คนร้าย</b></span></li>
+      <li><b class="n">5</b><span>กด <b>👀 เปิดเฉลย</b> ดูไทม์ไลน์จริง และข้อที่ผิดของพยานคนนั้น <b>ทีมชนะ</b> ถ้าตอบถูกทั้งสองอย่าง</span></li>
+    </ol>
+    <h3>🧠 ข้อขัดแย้งมี 3 แบบ</h3>
+    <div class="box alt">
+      <p>① <b>ชนกันตรง ๆ</b>: สองคนบอกว่าคนเดียวกัน เวลาเดียวกัน แต่อยู่คนละห้อง</p>
+      <p>② <b>วาร์ปไม่ได้</b>: ทุก 15 นาที แต่ละคนเดินได้แค่ <b>ห้องที่มีเส้นเชื่อม</b> บนแผนผัง หรืออยู่ที่เดิม ถ้า 21:15 อยู่ห้อง A แต่ 21:30 ไปโผล่ห้อง C ที่ไม่ติดกัน แปลว่ามีข้อมูลผิด</p>
+      <p>③ <b>ขัดกับคำว่า “ไม่ได้อยู่”</b>: คนหนึ่งบอกว่า X ไม่ได้อยู่ห้องครัว อีกคนบอกว่าเห็น X ในห้องครัว เวลาเดียวกัน</p>
+    </div>
+    <div class="box no"><p>💡 แค่ข้อขัดแย้งเดียวยังไม่พอ เพราะไม่รู้ว่าใครผิด ต้องหา <b>คนที่ไปขัดกับคนอื่นหลายคน</b> พยานผิดจักรวาลจะเป็นคนเดียวที่ตัดออกแล้ว ทุกอย่างลงตัวพอดี</p></div>
+    <h3>🎬 ตัวอย่าง</h3>
+    <div class="box">
+      <p>ที่นั่ง 2: “21:30 เห็นพ่อบ้านอยู่ที่ห้องดนตรี” · ที่นั่ง 4: “21:30 เห็นพ่อบ้านอยู่ที่สวนกุหลาบ” → ชนกัน! ยังไม่รู้ว่าใครผิด</p>
+      <p>ที่นั่ง 1: “21:45 เห็นจิตรกรอยู่ที่ห้องครัว” · ที่นั่ง 4: “22:00 เห็นจิตรกรอยู่ที่สวนกุหลาบ” แต่ห้องครัวไม่มีทางเชื่อมไปสวนกุหลาบ → วาร์ปไม่ได้!</p>
+      <p>ที่นั่ง 4 ไปขัดกับทั้งที่นั่ง 1 และ 2 → ที่นั่ง 4 น่าจะมาจากจักรวาลคู่ขนาน</p>
+    </div>
+    <p style="font-size:14px;color:#4d5070;margin:12px 0 0">เล่นได้ไม่จำกัด กด + ที่ “คดีที่” จะได้สถานที่ ตัวละคร ไทม์ไลน์ และพยานผิดจักรวาลชุดใหม่ทั้งหมด มี 8 สถานที่วนกันไป</p>
+    <button class="btn go close" id="helpClose">เข้าใจแล้ว เริ่มสืบ 🕵️</button>
+    <label><input type="checkbox" id="helpSkip"> ไม่ต้องแสดงหน้านี้ตอนเปิดเกม</label>
+  </div>
+</div>
+
+<div class="fsz" role="group" aria-label="ปรับขนาดตัวอักษร">
+  <button id="thmBtn" onclick="__thm()" aria-label="สลับโหมดมืด/สว่าง" style="font-size:20px">🌙</button>
+  <button id="fsm" aria-label="ลดขนาดตัวอักษร">A−</button>
+  <button id="fsv" title="กลับเป็น 100%">100%</button>
+  <button id="fsp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+</div>
+<script>
+{
+const RING=[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2]],LINE=[[0,1],[1,2],[2,3],[3,4]],STAR=[[0,1],[0,2],[0,3],[0,4],[1,2],[3,4]];
+const SCENES=[
+{e:'🏰',n:'คฤหาสน์ริมทะเลสาบ',g:RING,rooms:[['🛋️','ห้องโถง'],['📚','ห้องสมุด'],['🍳','ห้องครัว'],['🎹','ห้องดนตรี'],['🌹','สวนกุหลาบ']],chars:[['👴','ท่านเกษม'],['👩‍🍳','แม่ครัวมะลิ'],['🤵','พ่อบ้านสมชาย'],['👩‍🎨','จิตรกรพลอย'],['🧑‍🎓','หลานชายภูมิ'],['👒','คุณนายดารา']],items:['💍 แหวนเพชรประจำตระกูล','🗝️ กุญแจตู้เซฟ','📜 พินัยกรรมฉบับจริง','🖼️ ภาพวาดชิ้นเล็ก']},
+{e:'🚢',n:'เรือสำราญราตรี',g:STAR,rooms:[['🍽️','ห้องอาหาร'],['🎰','คาสิโน'],['🌊','ดาดฟ้าเรือ'],['⚙️','ห้องเครื่อง'],['🧭','ห้องกัปตัน']],chars:[['👨‍✈️','กัปตันณรงค์'],['💃','นักร้องลำไย'],['🕴️','เศรษฐีวิทย์'],['🧑‍🔧','ช่างเครื่องต้น'],['👩‍💼','ผู้จัดการแพร'],['🧳','นักท่องเที่ยวเจมส์']],items:['💎 สร้อยไพลิน','📦 กล่องเอกสารลับ','🪙 ชิปคาสิโนทองคำ','🧭 เข็มทิศโบราณ']},
+{e:'🏨',n:'โรงแรมบนดอย',g:RING,rooms:[['🛎️','ล็อบบี้'],['🍜','ห้องอาหาร'],['💆','สปา'],['🏊','สระว่ายน้ำ'],['🗂️','ห้องประชุม']],chars:[['🧑‍💼','ผู้จัดการบอย'],['🧖','หมอนวดนุ่น'],['👨‍🍳','เชฟก้อง'],['🧗','นักปีนเขามายด์'],['📸','บล็อกเกอร์ฟ้า'],['👵','ยายจันทร์']],items:['⌚ นาฬิกาเรือนทอง','💻 แล็ปท็อปงานลับ','🔑 คีย์การ์ดห้องสวีต','📷 กล้องฟิล์มหายาก']},
+{e:'🏥',n:'โรงพยาบาลเวรดึก',g:STAR,rooms:[['🚑','ห้องฉุกเฉิน'],['🛏️','วอร์ดอายุรกรรม'],['💊','ห้องยา'],['🛋️','ห้องพักแพทย์'],['🍱','โรงอาหาร']],chars:[['🧑‍⚕️','หมอเวรกานต์'],['👩‍⚕️','พยาบาลน้ำฝน'],['🧑‍🦽','คนไข้ลุงชม'],['🧑‍🔬','นักเทคนิคการแพทย์เบียร์'],['🧹','แม่บ้านสาย'],['🎓','อินเทิร์นโอม']],items:['🔐 กุญแจตู้ยาควบคุม','📋 แฟ้มประวัติคนไข้','🩺 หูฟังของหัวหน้าแผนก','💉 กล่องวัคซีนพิเศษ']},
+{e:'🎓',n:'คณะช่วงสอบปลายภาค',g:RING,rooms:[['📚','ห้องสมุด'],['🧪','ห้องแล็บ'],['🍛','โรงอาหาร'],['🪑','ห้องพักอาจารย์'],['🎤','ห้องประชุมใหญ่']],chars:[['👨‍🏫','อาจารย์ชาญ'],['👩‍🎓','ประธานรุ่นมิ้นต์'],['🧑‍💻','เด็กคอมเกม'],['🧹','ลุงภารโรงแดง'],['🏃','นักกีฬาตั้ม'],['🎸','ประธานชมรมดนตรีโบ']],items:['📝 ข้อสอบปลายภาค','🏆 ถ้วยรางวัลคณะ','🔬 กล้องจุลทรรศน์ตัวใหม่','💾 แฟลชไดรฟ์โปรเจกต์']},
+{e:'🎪',n:'งานวัดกลางคืน',g:STAR,rooms:[['🎡','ชิงช้าสวรรค์'],['🎯','ซุ้มยิงปืน'],['🎭','เวทีลิเก'],['🍢','ร้านลูกชิ้น'],['👻','บ้านผีสิง']],chars:[['🤹','พิธีกรหนุ่ม'],['👸','นางเอกลิเกสร้อย'],['🧑‍🍳','แม่ค้าหมูปิ้งนวล'],['👦','เด็กชายต้นกล้า'],['🧓','ลุงคุมเครื่องเล่น'],['🕵️','นักสืบสมัครเล่นแจ๊ค']],items:['🧸 ตุ๊กตาหมีรางวัลใหญ่','💰 กล่องเงินบริจาค','👑 มงกุฎนางเอกลิเก','🎟️ ม้วนตั๋วเครื่องเล่น']},
+{e:'🚂',n:'รถไฟตู้นอนสายเหนือ',g:LINE,rooms:[['🚂','หัวรถจักร'],['🍵','ตู้เสบียง'],['🛏️','ตู้นอน 1'],['🛌','ตู้นอน 2'],['🧳','ตู้สัมภาระ']],chars:[['👨‍✈️','พนักงานขับรถไฟเอก'],['🧑‍🍳','พ่อครัวตู้เสบียงจุ่น'],['👩‍🦳','คุณยายเพ็ญ'],['🎒','แบ็กแพ็กเกอร์ลีโอ'],['👮','ตำรวจรถไฟนพ'],['🧑‍🎤','นักร้องอินดี้เบลล์']],items:['💼 กระเป๋าเอกสารสีดำ','📿 สร้อยพระเก่า','🗺️ แผนที่ขุมทรัพย์','🎻 ไวโอลินราคาแพง']},
+{e:'🏛️',n:'พิพิธภัณฑ์ยามดึก',g:RING,rooms:[['🦖','ห้องไดโนเสาร์'],['🏺','ห้องอียิปต์'],['💎','ห้องอัญมณี'],['🎁','ร้านของที่ระลึก'],['🖥️','ห้องควบคุม']],chars:[['💂','ยามบุญมี'],['👩‍🔬','ภัณฑารักษ์ก้อย'],['🧑‍🏫','ไกด์นำชมเต้ย'],['🧑‍🎨','ศิลปินรับเชิญเจน'],['🧹','พนักงานทำความสะอาดหมี'],['🕶️','แขกวีไอพีลึกลับ']],items:['💠 เพชรสีน้ำเงิน','🏺 แจกันโบราณ','🦴 ฟอสซิลไข่ไดโนเสาร์','👑 มงกุฎจำลองฟาโรห์']}
+];
+const ROLES=['🕯️ แขกที่มาร่วมงาน','📷 ช่างภาพประจำงาน','🧹 พนักงานทำความสะอาด','🎻 นักดนตรีในงาน','🧳 แขกที่มาค้างคืน','🐈 แมวที่พูดได้','📻 คนฟังวิทยุสมัครเล่น','👻 วิญญาณเจ้าถิ่น','🛰️ ดาวเทียมสอดแนม','🦉 นกฮูกขี้สงสัย'];
+const FP=['🍉','🚀','🐙','🎲','🌵','🦊','🍩','⚡','🐢','🎈','🍄','🦄','🔔','🐳','🌶️','🧲'];
+const $=s=>document.querySelector(s);
+function hash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0)}
+function rng(str){let a=hash(str)%4294967296>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={code:'',players:5,seat:1,mins:10,cno:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('wit-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wit-set',JSON.stringify(S))}catch(e){}};
+const norm=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+const ready=()=>norm(S.code).length>=3;
+const base=()=>`${norm(S.code)}|${S.players}|c${S.cno}`;
+const NS=6,NC=5; // time slots, characters
+// ---------- logic ----------
+function adjOf(g){const a=[...Array(5)].map((_,i)=>new Set([i]));g.forEach(([x,y])=>{a[x].add(y);a[y].add(x)});return a}
+function possible(facts,c,adj){ // rooms each slot can be for character c, given facts
+  const allow=[...Array(NS)].map(()=>new Set([0,1,2,3,4]));
+  for(const f of facts){if(f.c!==c)continue;if(f.t==='pos'){for(const r of [...allow[f.s]])if(r!==f.r)allow[f.s].delete(r)}else allow[f.s].delete(f.r)}
+  const fw=[allow[0]];for(let s=1;s<NS;s++){const n=new Set();for(const r of allow[s])for(const p of fw[s-1])if(adj[p].has(r)){n.add(r);break}fw.push(n)}
+  const out=[...Array(NS)];out[NS-1]=fw[NS-1];for(let s=NS-2;s>=0;s--){const n=new Set();for(const r of fw[s])for(const q of out[s+1])if(adj[r].has(q)){n.add(r);break}out[s]=n}
+  return out;
+}
+const sat=(facts,adj)=>[...Array(NC)].every((_,c)=>possible(facts,c,adj)[0].size>0);
+function walk(r,adj,len){const p=[Math.floor(r()*5)];for(let s=1;s<len;s++){const prev=p[s-1];if(r()<.35)p.push(prev);else{const n=[...adj[prev]].filter(x=>x!==prev);p.push(n[Math.floor(r()*n.length)])}}return p}
+function makeCase(){
+  const r=rng(base()+'|case'),P=S.players;
+  const off=Math.floor(rng(norm(S.code)+'|scene')()*SCENES.length),sc=SCENES[(S.cno-1+off)%SCENES.length];
+  const adj=adjOf(sc.g),chars=shuffle(sc.chars,r).slice(0,NC),item=sc.items[Math.floor(r()*sc.items.length)];
+  const startH=19+Math.floor(r()*4),times=[...Array(NS)].map((_,s)=>{const m=startH*60+s*15;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`});
+  const K=P<=4?6:P<=6?5:4;
+  for(let tries=0;tries<600;tries++){
+    const T=[...Array(NC)].map(()=>walk(r,adj,NS));
+    const ev=[];for(let s=1;s<NS-1;s++)for(let room=0;room<5;room++){const who=T.map((p,c)=>p[s]===room?c:-1).filter(x=>x>=0);if(who.length===1)ev.push([s,room,who[0]])}
+    if(!ev.length)continue;
+    const [Ts,R,cul]=ev[Math.floor(r()*ev.length)];
+    const fake=1+Math.floor(r()*P),honest=[...Array(P)].map((_,i)=>i+1).filter(x=>x!==fake);
+    // alternate universe timeline: a few cells changed, still walkable
+    const A=T.map(p=>p.slice()),altered=[];
+    const okAt=(c,s,room)=>(s===0||adj[A[c][s-1]].has(room))&&(s===NS-1||adj[room].has(A[c][s+1]));
+    const inno=shuffle([...Array(NC)].map((_,i)=>i).filter(c=>c!==cul&&T[c][Ts]!==R),r);
+    for(const c of inno){if(okAt(c,Ts,R)){A[c][Ts]=R;altered.push([c,Ts]);break}}
+    const want=K>=5?3:2;let guard=0;
+    while(altered.length<want&&guard++<80){const c=Math.floor(r()*NC),s=Math.floor(r()*NS);if(altered.some(([a,b])=>a===c&&Math.abs(b-s)<=1))continue;if(c===cul&&s===Ts)continue;
+      const opts=[0,1,2,3,4].filter(x=>x!==T[c][s]&&okAt(c,s,x));if(!opts.length)continue;A[c][s]=opts[Math.floor(r()*opts.length)];altered.push([c,s])}
+    if(altered.length<2)continue;
+    const facts={};honest.forEach(h=>facts[h]=[]);facts[fake]=[];
+    const key=f=>`${f.t}${f.c}.${f.s}.${f.r}`;const used=new Set();
+    const give=(h,f)=>{if(used.has(key(f)))return false;used.add(key(f));facts[h].push(f);return true};
+    const H=shuffle(honest,r);let hi=0;const nextH=()=>{const h=H[hi%H.length];hi++;return h};
+    // contradiction facts: each altered cell clashes with a different honest witness
+    for(const [c,s] of altered){
+      const ar=A[c][s],tr=T[c][s],kind=r();let f=null;
+      const nb=[s-1,s+1].filter(x=>x>=0&&x<NS&&!adj[T[c][x]].has(ar));
+      if(kind<.4&&nb.length){const x=nb[Math.floor(r()*nb.length)];f={t:'pos',c,s:x,r:T[c][x]}}
+      else if(kind<.65)f={t:'neg',c,s,r:ar};
+      else f={t:'pos',c,s,r:tr};
+      give(nextH(),f);
+    }
+    // facts that pin down the culprit
+    give(nextH(),{t:'pos',c:cul,s:Ts,r:R});
+    for(let c=0;c<NC;c++)if(c!==cul){if(r()<.5)give(nextH(),{t:'pos',c,s:Ts,r:T[c][Ts]});else give(nextH(),{t:'neg',c,s:Ts,r:R})}
+    // fill honest quotas with true facts
+    for(const h of honest){let g=0;while(facts[h].length<K&&g++<200){const c=Math.floor(r()*NC),s=Math.floor(r()*NS);
+      if(r()<.78)give(h,{t:'pos',c,s,r:T[c][s]});else{const rr=[0,1,2,3,4].filter(x=>x!==T[c][s]);give(h,{t:'neg',c,s,r:rr[Math.floor(r()*rr.length)]})}}}
+    if(honest.some(h=>facts[h].length>K+1))continue;
+    // fake witness: altered cells + ordinary-looking facts from the alternate timeline
+    for(const [c,s] of altered)facts[fake].push({t:'pos',c,s,r:A[c][s],bad:true,was:T[c][s]});
+    let g=0;while(facts[fake].length<K&&g++<200){const c=Math.floor(r()*NC),s=Math.floor(r()*NS);if(A[c][s]!==T[c][s])continue;if(facts[fake].some(f=>f.c===c&&f.s===s))continue;
+      if(r()<.8)facts[fake].push({t:'pos',c,s,r:A[c][s]});else{const rr=[0,1,2,3,4].filter(x=>x!==A[c][s]&&x!==T[c][s]);facts[fake].push({t:'neg',c,s,r:rr[Math.floor(r()*rr.length)]})}}
+    // verify the puzzle is fair
+    const all=Object.values(facts).flat(),hon=honest.flatMap(h=>facts[h]);
+    if(sat(all,adj))continue;
+    if(!sat(hon,adj))continue;
+    if(honest.some(h=>sat(Object.entries(facts).filter(([k])=>+k!==h).flatMap(([,v])=>v),adj)))continue;
+    const pc=[...Array(NC)].map((_,c)=>possible(hon,c,adj)[Ts]);
+    if(!(pc[cul].size===1&&pc[cul].has(R)))continue;
+    if(pc.some((s,c)=>c!==cul&&s.has(R)))continue;
+    Object.values(facts).forEach(v=>v.sort((a,b)=>a.s-b.s||a.c-b.c));
+    const roles=shuffle(ROLES,r);
+    return {sc,adj,chars,item,times,T,Ts,R,cul,fake,facts,roles,altered,K};
+  }
+  return null;
+}
+// ---------- view ----------
+let C=null,revealed=false,armed='',notes={},startAt=null,tick=null,rec={win:0,lose:0};
+const nkey=()=>'wit-n|'+base()+'|s'+S.seat;
+function load(){C=ready()?makeCase():null;revealed=false;notes={};startAt=null;try{notes=JSON.parse(localStorage.getItem(nkey())||'{}')}catch(e){}try{startAt=JSON.parse(localStorage.getItem('wit-t|'+base())||'null')}catch(e){}try{rec=Object.assign({win:0,lose:0},JSON.parse(localStorage.getItem('wit-rec|'+norm(S.code))||'{}'))}catch(e){}}
+const saveNotes=()=>{try{localStorage.setItem(nkey(),JSON.stringify(notes))}catch(e){}};
+const rm=i=>C.sc.rooms[i],ch=i=>C.chars[i];
+function factText(f,html=true){const c=ch(f.c),room=rm(f.r),b=x=>html?`<b>${esc(x)}</b>`:x;
+  return f.t==='pos'?`⏰ ${C.times[f.s]} · เห็น ${c[0]} ${b(c[1])} อยู่ที่ ${room[0]} ${b(room[1])}`:`⏰ ${C.times[f.s]} · มั่นใจว่า ${c[0]} ${b(c[1])} ไม่ได้อยู่ที่ ${room[0]} ${b(room[1])}`}
+function mapSVG(){
+  const sc=C.sc,line=sc.g===LINE;const pos=line?[0,1,2,3,4].map(i=>[40+i*80,60]):[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*2*Math.PI/5;return [200+120*Math.cos(a),118+92*Math.sin(a)]});
+  const H=line?120:236;let s=`<svg viewBox="0 0 400 ${H}" role="img" aria-label="แผนผังห้องและทางเชื่อม">`;
+  sc.g.forEach(([a,b])=>{s+=`<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" opacity=".7"/>`});
+  sc.rooms.forEach((rr,i)=>{const [x,y]=pos[i];s+=`<circle cx="${x}" cy="${y}" r="24" fill="#1d2350" stroke="#ffd166" stroke-width="2.5"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22">${rr[0]}</text><text x="${x}" y="${y+42}" text-anchor="middle" font-size="13" font-family="Mitr" class="lab">${esc(rr[1])}</text>`});
+  return s+'</svg>';
+}
+function fillSel(){$('#players').innerHTML=Array.from({length:5},(_,i)=>i+4).map(n=>`<option value="${n}">${n} คน</option>`).join('');seatOpts()}
+function seatOpts(){if(S.seat>S.players)S.seat=1;$('#seat').innerHTML=Array.from({length:S.players},(_,i)=>`<option value="${i+1}">ที่นั่ง ${i+1}</option>`).join('');$('#seat').value=S.seat}
+function clock(){const el=$('#clock');if(!el)return;const total=S.mins*60,left=startAt?Math.max(0,total-Math.floor((Date.now()-startAt)/1000)):total;el.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;el.classList.toggle('low',!!startAt&&left<=60);const b=$('#tStart');if(b){b.disabled=!!startAt;b.textContent=startAt?(left?'⏱️ กำลังจับเวลา':'⌛ หมดเวลา! โหวตเลย'):'▶ เริ่มจับเวลา'}}
+function render(){
+  $('#code').value=S.code;$('#players').value=S.players;$('#mins').value=S.mins;$('#cno').value=S.cno;
+  if(!ready()){$('#fp').textContent='—';$('#sum').textContent='⚙️ ตั้งค่าห้อง';$('#main').innerHTML='<section class="panel"><p class="note" style="margin:0">ใส่รหัสแก๊งก่อน (อย่างน้อย 3 ตัวอักษร)</p></section>';return}
+  const fr=rng(base()+'|fp'),fp=[0,1,2].map(()=>FP[Math.floor(fr()*FP.length)]).join('');$('#fp').textContent=fp;
+  $('#sum').innerHTML=`⚙️ แก๊ง <b>${esc(norm(S.code))}</b> · คดีที่ ${S.cno} · ที่นั่ง ${S.seat}/${S.players} · <b style="letter-spacing:3px">${fp}</b> <small style="color:var(--muted);font-weight:400">(แตะเพื่อแก้ไข)</small>`;
+  if(!C){$('#main').innerHTML='<section class="panel"><p class="note" style="margin:0">สร้างคดีนี้ไม่สำเร็จ ลองกด + ไปคดีถัดไป</p></section>';return}
+  const sc=C.sc,my=C.facts[S.seat]||[],role=C.roles[(S.seat-1)%C.roles.length];
+  let h=`<section class="panel"><h2>${sc.e} คดีที่ ${S.cno}: ${esc(sc.n)}</h2>
+    <div class="event">🚨 <b>${esc(C.item)}</b> หายไปจาก ${rm(C.R)[0]} <b>${esc(rm(C.R)[1])}</b> ตอน <b>${C.times[C.Ts]}</b>
+      <p>กล้องจับได้ว่าตอนนั้นมีคน <b>อยู่ในห้องนั้นคนเดียว</b> คนนั้นคือคนร้าย! (ไทม์ไลน์ ${C.times[0]}–${C.times[NS-1]} ทุก 15 นาที)</p></div>
+    <div class="cast">${C.chars.map(c=>`<span>${c[0]} ${esc(c[1])}</span>`).join('')}</div>
+    <div class="mapbox">${mapSVG()}</div>
+    <p class="rule">🚶 ทุก 15 นาที แต่ละคน <b>อยู่ที่เดิม</b> หรือ <b>เดินไปห้องที่มีเส้นเชื่อม</b> ได้เท่านั้น ห้ามวาร์ปข้ามห้อง</p></section>`;
+  h+=`<section class="panel"><div class="me"><span class="av">${role.split(' ')[0]}</span><div><b>คุณคือพยานที่นั่ง ${S.seat}: ${esc(role.split(' ').slice(1).join(' '))}</b><small>อ่านทุกข้อให้วงฟังตามจริง ห้ามแต่งเพิ่ม</small></div></div>
+    <ul class="facts">${my.map(f=>`<li class="${f.t==='neg'?'neg':''} ${revealed&&f.bad?'bad':''}">${factText(f)}${revealed&&f.bad?`<span class="was">❌ ในจักรวาลจริง ตอนนั้นอยู่ที่ ${rm(f.was)[0]} ${esc(rm(f.was)[1])}</span>`:''}</li>`).join('')}</ul>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="copy">📋 คัดลอกคำให้การไปวางในแชต</button></div></section>`;
+  h+=`<section class="panel"><h2>🗒️ ตารางจดไทม์ไลน์ <small>(แตะช่องเพื่อวนเลือกห้อง · จดในเครื่องตัวเอง)</small></h2><div class="ngrid"><table><tr><th class="c">ใคร \\ เวลา</th>${C.times.map(t=>`<th>${t}</th>`).join('')}</tr>
+    ${C.chars.map((c,ci)=>`<tr><th class="c">${c[0]} ${esc(c[1].length>9?c[1].slice(0,9)+'…':c[1])}</th>${C.times.map((t,s)=>{const v=revealed?C.T[ci][s]:notes[ci+'.'+s];const lab=v==null||v===''?'·':(v==='x'?'❓':rm(v)[0]);return `<td><button class="nc ${revealed&&s===C.Ts&&ci===C.cul?'cul':''}" data-n="${ci}.${s}" ${revealed?'disabled':''} aria-label="${esc(c[1])} เวลา ${t}">${lab}</button></td>`}).join('')}</tr>`).join('')}</table></div>
+    <p class="note">${revealed?'กำลังแสดง <b>ไทม์ไลน์จริง</b> กรอบชมพู = คนร้าย':sc.rooms.map(rr=>rr.join(' ')).join(' · ')+' · ❓ = ไม่แน่ใจ'}</p>${!revealed?'<div class="row" style="margin-top:8px"><button class="btn sm" id="clearN">ล้างโน้ต</button></div>':''}</section>`;
+  if(S.mins)h+=`<section class="panel"><div class="timer"><div class="clock" id="clock">--:--</div><div class="row"><button class="btn go" id="tStart">▶ เริ่มจับเวลา</button><button class="btn sm" id="tReset">↺</button></div></div></section>`;
+  h+=`<section class="panel"><h2>🗳️ โหวตและเฉลย</h2><p class="note" style="margin-top:0">นับ 3 แล้วชี้พร้อมกันว่าใครคือ <b>พยานผิดจักรวาล</b> จากนั้นตัดคำให้การของคนนั้นทิ้ง แล้วช่วยกันระบุ <b>คนร้าย</b></p>
+    <div class="row" style="margin-top:10px"><button class="btn vi" id="reveal">${revealed?'🙈 ซ่อนเฉลย':armed==='rv'?'โหวตกันแล้วใช่ไหม? แตะอีกครั้ง':'👀 เปิดเฉลย'}</button><button class="btn go" id="nextC">คดีถัดไป →</button></div>
+    ${revealed?`<div class="ans"><div class="big">🌀 พยานผิดจักรวาล: <b>ที่นั่ง ${C.fake}</b> (${esc(C.roles[(C.fake-1)%C.roles.length])})</div><div class="big">🦹 คนร้าย: <b>${ch(C.cul)[0]} ${esc(ch(C.cul)[1])}</b> อยู่ใน${esc(rm(C.R)[1])}คนเดียวตอน ${C.times[C.Ts]}</div>
+      <p class="note">ข้อมูลที่ผิดของพยานผิดจักรวาล:</p><ul class="facts">${C.facts[C.fake].filter(f=>f.bad).map(f=>`<li class="bad">${factText(f)}<span class="was">❌ จริง ๆ อยู่ที่ ${rm(f.was)[0]} ${esc(rm(f.was)[1])}</span></li>`).join('')}</ul>
+      <p class="note">ทีมตอบถูกทั้งสองข้อไหม?</p><div class="row"><button class="btn sm" id="recW">🏆 ถูกทั้งคู่</button><button class="btn sm" id="recL">😵 พลาด</button></div></div>`:''}
+    <div class="record"><span>🏆 ชนะ ${rec.win}</span><span>😵 พลาด ${rec.lose}</span></div></section>`;
+  $('#main').innerHTML=h;clock();
+}
+$('#main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!ready()||!C)return;
+  if(b.dataset.n){const k=b.dataset.n,seq=['',0,1,2,3,4,'x'];const cur=notes[k]??'';const i=seq.indexOf(cur);notes[k]=seq[(i+1)%seq.length];if(notes[k]==='')delete notes[k];saveNotes();render();return}
+  if(b.id==='clearN'){if(armed!=='cl'){armed='cl';b.textContent='แตะอีกครั้งเพื่อล้าง';setTimeout(()=>{if(armed==='cl'){armed='';render()}},3000);return}armed='';notes={};saveNotes();render();return}
+  if(b.id==='copy'){const txt=`🕰️ คำให้การ พยานที่นั่ง ${S.seat} (คดีที่ ${S.cno})\n`+(C.facts[S.seat]||[]).map(f=>factText(f,false)).join('\n');const done=()=>{b.textContent='✅ คัดลอกแล้ว';setTimeout(()=>b.textContent='📋 คัดลอกคำให้การไปวางในแชต',1800)};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('คัดลอกข้อความนี้',txt)})}catch(err){prompt('คัดลอกข้อความนี้',txt)}return}
+  if(b.id==='reveal'){if(revealed){revealed=false;render();return}if(armed!=='rv'){armed='rv';render();setTimeout(()=>{if(armed==='rv'){armed='';render()}},3500);return}armed='';revealed=true;render();return}
+  if(b.id==='recW'||b.id==='recL'){rec[b.id==='recW'?'win':'lose']++;try{localStorage.setItem('wit-rec|'+norm(S.code),JSON.stringify(rec))}catch(err){}b.parentElement.innerHTML='<span class="note">บันทึกแล้ว ✅</span>';const r=$('.record');if(r)r.innerHTML=`<span>🏆 ชนะ ${rec.win}</span><span>😵 พลาด ${rec.lose}</span>`;return}
+  if(b.id==='nextC'){set('cno',S.cno+1);window.scrollTo({top:0,behavior:'smooth'});return}
+  if(b.id==='tStart'){startAt=Date.now();try{localStorage.setItem('wit-t|'+base(),JSON.stringify(startAt))}catch(err){}clock();return}
+  if(b.id==='tReset'){startAt=null;try{localStorage.removeItem('wit-t|'+base())}catch(err){}clock();return}
+});
+tick=setInterval(()=>{if(startAt)clock()},1000);
+const set=(k,v)=>{S[k]=v;if(k==='players')seatOpts();save();armed='';load();render()};
+$('#code').addEventListener('change',e=>set('code',e.target.value));
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();set('code',e.target.value)}});
+$('#players').onchange=e=>set('players',+e.target.value);
+$('#seat').onchange=e=>set('seat',+e.target.value);
+$('#mins').onchange=e=>set('mins',+e.target.value);
+$('#cno').onchange=e=>set('cno',Math.max(1,parseInt(e.target.value)||1));
+$('#cMinus').onclick=()=>set('cno',Math.max(1,S.cno-1));
+$('#cPlus').onclick=()=>set('cno',S.cno+1);
+$('#newCode').onclick=()=>{const w=['RIFT','TIME','ECHO','NOVA','LOOP','WARP','MIRROR','ORBIT'];set('code',w[Math.floor(Math.random()*w.length)]+(10+Math.floor(Math.random()*90)))};
+const help=$('#help');
+function showHelp(){help.classList.add('show');help.scrollTop=0;setTimeout(()=>$('#helpClose').focus({preventScroll:true}),50)}
+function hideHelp(){help.classList.remove('show');try{$('#helpSkip').checked?localStorage.setItem('wit-skip','1'):localStorage.removeItem('wit-skip')}catch(e){}}
+$('#helpBtn').onclick=()=>{try{$('#helpSkip').checked=localStorage.getItem('wit-skip')==='1'}catch(e){}showHelp()};
+$('#helpClose').onclick=hideHelp;help.addEventListener('click',e=>{if(e.target===help)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.classList.contains('show'))hideHelp()});
+let fs=100;try{fs=+localStorage.getItem('wit-fs')||100}catch(e){}
+function setFs(v){fs=Math.min(160,Math.max(80,v));document.documentElement.style.setProperty('--fs',fs/100);$('#fsv').textContent=fs+'%';$('#fsm').disabled=fs<=80;$('#fsp').disabled=fs>=160;try{localStorage.setItem('wit-fs',fs)}catch(e){}}
+$('#fsm').onclick=()=>setFs(fs-10);$('#fsp').onclick=()=>setFs(fs+10);$('#fsv').onclick=()=>setFs(100);
+fillSel();setFs(fs);load();render();if(ready())$('#setp').open=false;
+let skip=false;try{skip=localStorage.getItem('wit-skip')==='1'}catch(e){}
+if(!skip)showHelp();
+}
+</script>
+<a href="./" aria-label="กลับไปหน้าเลือกเกม" style="position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;height:54px;padding:0 16px;border-radius:999px;background:#0b0d1c;color:#fff;border:1px solid #ffffff40;font:600 15px Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0004">🏠 เมนู</a>
+</body>
+</html>
